@@ -16,7 +16,7 @@
          الرابط تكسر كاش المستند والأصول معاً. لا يتكرر لنفس النسخة. */
       (function () {
         try {
-          var B = "2026-12-27-grandfusion1";
+          var B = "2026-12-27-darkfix2";
           if (localStorage.getItem("ac-build") === B) return;
           var keepNames = { "ac-mylist": 1, "ac-poll": 1, "ac-poll-map": 1, "ac-seen-news": 1, "ac-seen-chars": 1, "ac-last-visit": 1, "ac-sugg-draft": 1, "ac-notif-readall": 1 };
           var keepRe = /token|session|auth|member|user|live|login/i;
@@ -55,7 +55,7 @@
          وبنفس صيغة التخزين (JSON) التي يستخدمها store(). */
       (function () {
         try {
-          var MIGK = "ac-theme-migv", MIGV = "grandfusion-2026-12-27-1";
+          var MIGK = "ac-theme-migv", MIGV = "darkfix2-2026-12-27-1";
           if (localStorage.getItem(MIGK) !== JSON.stringify(MIGV)) {
             localStorage.setItem("ac-theme", JSON.stringify("night"));
             localStorage.setItem(MIGK, JSON.stringify(MIGV));
@@ -65,7 +65,7 @@
     </script>
 <meta name="google-site-verification" content="Zpv-RfkSFHEDZd9iAFFLpZVq3DWKFEv1OrpEDS3BvyM" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#12081f" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="icon" href="data:," />
@@ -269,7 +269,7 @@
         --emerald: #0fbf8a; --emerald-deep: #0a9d6e; --violet: #a06bff; --gold: #d4af37; --gold2: #f0cd85;
         --crimson: #c81e3a; --moon: #d9dee8;
         --chip: #221240; --shadow: rgba(3,0,12,.6);
-        --mosaic-a: #1c1038; --mosaic-b: #0fbf8a; --mosaic-c: #d4af37; --mosaic-d: #a06bff;
+        --mosaic-a: #1c1038; --mosaic-b: #0fbf8a; --mosaic-c: #d4af37; --mosaic-d: #a06bff; color-scheme: dark;
       }
       [data-theme="dawn"] {
         --bg: #f4efe4; --bg2: #efe7d6; --panel: #fffdf6; --panel2: #faf5e9;
@@ -919,15 +919,15 @@
          الأسود العميق، مؤطّرة بقوسَي بوابة النور المتداخلين حول
          ميدالية النجمة الثمانية المركزية.
          ============================================================ */
-      .theater-sec { position: relative; overflow: clip; background: #04060d; color: #eef2f8; padding: 46px 0 36px; }
-      .hero-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-      .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
-      .hero-art::after {
-        content: ""; position: absolute; inset: 0;
-        background:
-          linear-gradient(180deg, rgba(3,6,12,.68) 0%, rgba(3,6,12,.44) 26%, rgba(3,6,12,.42) 48%, rgba(4,6,13,.87) 76%, #04060d 100%),
-          radial-gradient(95% 62% at 50% 26%, transparent 40%, rgba(3,6,12,.58) 100%);
-      }
+      .theater-sec { position: relative; overflow: clip; color: #eef2f8; padding: 46px 0 36px; background:
+        radial-gradient(680px 300px at 50% -120px, rgba(217,222,232,.16), transparent 64%),
+        radial-gradient(1150px 520px at 50% -100px, rgba(160,107,255,.26), transparent 66%),
+        radial-gradient(560px 300px at 92% 26%, rgba(212,175,55,.11), transparent 62%),
+        radial-gradient(560px 300px at 6% 26%, rgba(212,175,55,.09), transparent 62%),
+        linear-gradient(#180b31, #12081f); }
+      /* أُزيلت طبقة فنّ البطل المفروشة (hero-art) جذرياً (٢٠٢٦-١٢-٢٧):
+         خلفية المسرح تدرّج CSS ليلي خالص بلا أي صورة مفروشة، والبوستر
+         يُعرض داخل إطار المسرح الذهبي (.stage) فقط بذوبان داكن. */
       .hero-arches { position: absolute; z-index: 1; top: 0; left: 50%; transform: translateX(-50%); width: min(920px, 165vw); height: auto; pointer-events: none; }
       .theater-sec .wrap { position: relative; z-index: 2; }
       .theater-sec .medallion { margin: 36px 0 4px; }
@@ -1214,23 +1214,21 @@
 
       /* ——— خلفيات متحركة ومتجاوبة (تحويلات خفيفة فقط) ——— */
       #star-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
-      .hero-art img { animation: ac-kb 38s ease-in-out infinite alternate; will-change: transform; }
-      @keyframes ac-kb { from { transform: scale(1.03) translate(0, 0); } to { transform: scale(1.12) translate(-1.4%, 1.6%); } }
       .mosaic { animation: ac-mosaic 14s linear infinite; }
       @keyframes ac-mosaic { from { background-position: 0 0, 12px 0; } to { background-position: 48px 0, 60px 0; } }
       .dam-star { animation: ac-breathe 4.6s ease-in-out infinite; }
       @keyframes ac-breathe { 0%, 100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.22); opacity: 1; } }
       .hero-arches { animation: ac-arch 7s ease-in-out infinite alternate; }
       @keyframes ac-arch { from { opacity: .88; } to { opacity: 1; } }
-      html.fx-paused .hero-art img, html.fx-paused .mosaic, html.fx-paused .dam-star, html.fx-paused .hero-arches { animation-play-state: paused !important; }
-      html[data-motion="reduce"] .hero-art img, html[data-motion="reduce"] .mosaic, html[data-motion="reduce"] .dam-star, html[data-motion="reduce"] .hero-arches { animation: none !important; }
+      html.fx-paused .mosaic, html.fx-paused .dam-star, html.fx-paused .hero-arches { animation-play-state: paused !important; }
+      html[data-motion="reduce"] .mosaic, html[data-motion="reduce"] .dam-star, html[data-motion="reduce"] .hero-arches { animation: none !important; }
       .char-card:active { transform: scale(.98); }
       .follow-card:active { transform: scale(.99); border-color: var(--gold); }
       @media (prefers-reduced-motion: reduce) {
-        .hero-art img, .mosaic, .dam-star, .hero-arches { animation: none !important; }
+        .mosaic, .dam-star, .hero-arches { animation: none !important; }
       }
       /* ——— أداء التمرير: إيقاف اللوحات والحركات الثقيلة أثناء التمرير النشط ——— */
-      html.fx-scroll .hero-art img, html.fx-scroll .mosaic, html.fx-scroll .dam-star, html.fx-scroll .hero-arches { animation-play-state: paused !important; }
+      html.fx-scroll .mosaic, html.fx-scroll .dam-star, html.fx-scroll .hero-arches { animation-play-state: paused !important; }
       html.fx-scroll .mosaic, html.fx-scroll .tabbar::before, html.fx-scroll .drawer::before,
       html.fx-scroll .ep-card::before, html.fx-scroll .char-card::before, html.fx-scroll .back-card::before,
       html.fx-scroll .news-card::before, html.fx-scroll .prev-card::before, html.fx-scroll .explore-card::before,
@@ -1265,7 +1263,6 @@
 
       /* ——— ١) العمق: الأقواس أبعد وأخفّ وأضبابية، والميدالية أصغر
          وأهدأ ظلاً، وفنّ البطل أعمق إعتاماً، وأقواس المسرح أخفت ——— */
-      .hero-art img { filter: brightness(.93) saturate(.95); }
       .hero-arches {
         width: min(840px, 148vw); opacity: .5; filter: blur(1.1px);
         transform: translateX(-50%) translate3d(var(--pax, 0px), var(--pay, 0px), 0) scale(.95);
@@ -1330,8 +1327,6 @@
       html[data-divider="none"] .char-detail::before, html[data-divider="none"] .bot-panel::before { display: none; }
 
       /* ——— ٣) شدة حركة الخلفية: إيقاع فنّ البطل ——— */
-      html[data-bgfx="calm"] .hero-art img { animation-duration: 66s; }
-      html[data-bgfx="lively"] .hero-art img { animation-duration: 22s; }
       html[data-bgfx="calm"] .hero-arches { animation-duration: 20s; }
       html[data-bgfx="lively"] .hero-arches { animation-duration: 8s; }
 
@@ -1537,11 +1532,6 @@
       .ep-prog i { display: block; height: 100%; width: 0; background: var(--emerald); border-radius: 99px; }
 
       /* ——— الاندماجي فقط ——— */
-      /* ذوبان البوستر نحو بنفسجي المنتصف بدل الأسود السينمائي */
-      html[data-theme="night"] .hero-art::after { background:
-        linear-gradient(180deg, rgba(18,8,31,.66) 0%, rgba(18,8,31,.42) 26%, rgba(18,8,31,.40) 48%, rgba(18,8,31,.86) 76%, #12081f 100%),
-        radial-gradient(95% 62% at 50% 26%, transparent 40%, rgba(18,8,31,.55) 100%); }
-
       /* إطار ذهبي هندسي رفيع بزخارف زوايا حول قسم المسرح كله (نفس تقنية زوايا المسرح الداخلية) */
       html[data-theme="night"] .theater-sec::before { content: ""; position: absolute; inset: 12px; z-index: 1; pointer-events: none; opacity: .9;
         border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); border-radius: 20px; background-repeat: no-repeat;
@@ -1744,16 +1734,7 @@
          يذوب في البنفسجي الليلي الاندماجي فقط، ولا يملك أي ثيم أو طبقة
          أو حالة طقس أن يغسله بلون فاتح أبداً. القواعد التالية مقصودة
          أن تتفوّق على أي قاعدة ثيم سابقة أو لاحقة. ——— */
-      .theater-sec { background:
-        radial-gradient(680px 300px at 50% -120px, rgba(217,222,232,.16), transparent 64%),
-        radial-gradient(1150px 520px at 50% -100px, rgba(160,107,255,.26), transparent 66%),
-        radial-gradient(560px 300px at 92% 26%, rgba(212,175,55,.11), transparent 62%),
-        radial-gradient(560px 300px at 6% 26%, rgba(212,175,55,.09), transparent 62%),
-        linear-gradient(#180b31, #12081f) !important; }
       .stage { background: #000 !important; }
-      .hero-art::after { background:
-        linear-gradient(180deg, rgba(18,8,31,.66) 0%, rgba(18,8,31,.42) 26%, rgba(18,8,31,.40) 48%, rgba(18,8,31,.86) 76%, #12081f 100%),
-        radial-gradient(95% 62% at 50% 26%, transparent 40%, rgba(18,8,31,.55) 100%) !important; }
       .coming-veil { background: linear-gradient(180deg, rgba(18,8,31,.34), rgba(18,8,31,.62) 52%, rgba(15,5,28,.93)) !important; }
     </style>
     <style>
@@ -1903,6 +1884,117 @@
       .set-grp-reset.armed { border-color: #e5484d; color: #e5484d; }
       /* استقرار تخطيط إضافي للأقسام الطويلة تحت خط الطيّ */
       #community, #faq, #follow { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+      /* ===== الدمج الأعظم — مرحلة التفاصيل (٢): مطابقة اللوحات عنصراً بعنصر ===== */
+      /* رؤوس مجموعات الإعدادات: ميدالية أيقونة ذهبية + عنوان فرعي + سهم طيّ */
+      .set-group > h3::before { display: none; }
+      .set-group > h3 { cursor: pointer; }
+      .set-h3-ic { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--gold);
+        border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line));
+        background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--gold) 22%, transparent), color-mix(in srgb, var(--panel2) 85%, transparent)); }
+      .set-h3-t { display: flex; flex-direction: column; gap: 1px; line-height: 1.35; }
+      .set-h3-t small { color: var(--muted); font-size: .76rem; font-weight: 400; font-family: "IBM Plex Sans Arabic", sans-serif; }
+      .set-chev { margin-inline-start: auto; flex: 0 0 auto; color: var(--gold); display: grid; place-items: center; transition: transform .25s ease; }
+      .set-group.collapsed .set-chev { transform: rotate(90deg); }
+      .set-group.collapsed > *:not(h3) { display: none !important; }
+      /* مفاتيح اللوحة: مسار زمردي ومقبض ذهبي */
+      .ac-switch { width: 54px; height: 31px; border-radius: 999px; padding: 0; cursor: pointer; position: relative; flex: 0 0 auto;
+        border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); background: color-mix(in srgb, var(--panel2) 82%, #000 8%);
+        transition: background .25s ease, border-color .25s ease; }
+      .ac-switch span { position: absolute; top: 50%; inset-inline-start: 3px; transform: translateY(-50%); width: 23px; height: 23px; border-radius: 50%;
+        background: #cfc8bb; transition: inset-inline-start .25s ease, background .25s ease; }
+      .ac-switch[aria-checked="true"] { background: linear-gradient(90deg, #0aa873, var(--emerald)); border-color: color-mix(in srgb, var(--gold) 65%, transparent); }
+      .ac-switch[aria-checked="true"] span { inset-inline-start: calc(100% - 26px);
+        background: radial-gradient(circle at 35% 32%, #fff6d8, var(--gold));
+        box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold) 72%, #000 8%), 0 2px 6px rgba(0,0,0,.4); }
+      .ac-switch:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      html[data-notif="off"] #ac-bell { display: none !important; }
+      /* نقاط ألوان السمات والألوان: دوائر بحلقة ذهبية وعلامة ✓ للمختار */
+      .theme-grid { gap: 12px; }
+      .theme-grid button { flex-direction: column; align-items: center; gap: 7px; padding: 10px 6px; }
+      .theme-grid button .swatch { width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto; position: relative;
+        border: 2px solid color-mix(in srgb, var(--line) 85%, transparent); }
+      .theme-grid button.on .swatch { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4.5px var(--gold); }
+      .theme-grid button.on .swatch::after, .accent-grid button.on .swatch::after { content: "\2713"; position: absolute; inset: 0; display: grid; place-items: center;
+        font-size: 17px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+      .accent-grid button { flex-direction: column; align-items: center; gap: 6px; }
+      .accent-grid button .swatch { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; position: relative;
+        border: 2px solid color-mix(in srgb, var(--line) 85%, transparent); }
+      .accent-grid button.on .swatch { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4.5px var(--gold); }
+      .accent-grid button.on .swatch::after { font-size: 14px; }
+      .set-version { text-align: center; color: var(--muted); font-size: .82rem; margin: 20px 0 2px; }
+      /* زر الخروج القرمزي (لوحة ٣) */
+      html[data-theme="night"] [data-logout] { background: linear-gradient(180deg, #d92642, #a3122a) !important; border-color: #7e0d20 !important;
+        color: #fff !important; font-weight: 800; box-shadow: 0 8px 20px -8px rgba(200,30,58,.65); }
+      /* شريط أفاتار الشخصيات البيضاوي + مرشّحات (لوحة ٢) */
+      .char-strip { display: flex; gap: 16px; overflow-x: auto; padding: 10px 2px 18px; scrollbar-width: thin; }
+      .char-strip button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--ink);
+        display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 0 0 auto; }
+      .cs-ava { width: 66px; height: 78px; border-radius: 50%; padding: 3px; position: relative; display: block;
+        background: conic-gradient(from 210deg, var(--violet), var(--gold), var(--violet)); }
+      .char-strip button:nth-child(3n+2) .cs-ava { background: conic-gradient(from 210deg, #c81e3a, var(--gold), #c81e3a); }
+      .char-strip button:nth-child(3n) .cs-ava { background: conic-gradient(from 210deg, var(--gold), var(--emerald), var(--gold)); }
+      .cs-ava img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+      .cs-ava::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 8px; height: 8px;
+        transform: translateX(-50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 7px rgba(212,175,55,.85); }
+      .cs-name { font-size: .8rem; font-weight: 700; margin-top: 9px; }
+      .char-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+      .char-filters button { border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 999px;
+        padding: 7px 18px; font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; }
+      html[data-theme="night"] .char-filters button.on { background: linear-gradient(180deg, #e9c766, var(--gold)); color: #241a04; border-color: var(--gold); }
+      /* بطاقات الشخصيات: إطارات ملوّنة بالتناوب + معيّن سفلي (لوحة ٢) */
+      .char-card { position: relative; padding-bottom: 22px; }
+      .char-card::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 7px; height: 7px;
+        transform: translateX(-50%) rotate(45deg); background: var(--gold); opacity: .85; }
+      html[data-theme="night"] .char-card:nth-child(3n+1) { border-color: color-mix(in srgb, #c81e3a 55%, var(--line)); }
+      html[data-theme="night"] .char-card:nth-child(3n+2) { border-color: color-mix(in srgb, var(--emerald) 55%, var(--line)); }
+      html[data-theme="night"] .char-card:nth-child(3n) { border-color: color-mix(in srgb, var(--violet) 62%, var(--line)); }
+      html[data-theme="night"] .char-card.on { border-color: var(--gold); box-shadow: 0 0 0 1.5px var(--gold), var(--card-shadow-hover); }
+      /* صفحة الشخصية: هلال خفيف + اسم ذهبي + إطار مخروطي + حقائق كرقائق (لوحة ٢) */
+      html[data-theme="night"] .char-detail { position: relative; overflow: hidden; }
+      html[data-theme="night"] .char-detail::before { content: ""; position: absolute; top: -80px; inset-inline-end: -46px; width: 220px; height: 220px;
+        border-radius: 50%; background: radial-gradient(circle, rgba(217,222,232,.20), transparent 65%); pointer-events: none; }
+      html[data-theme="night"] .char-detail h3 { color: var(--gold); font-size: 1.65rem; }
+      html[data-theme="night"] .char-detail img { border: 3px solid transparent;
+        background: linear-gradient(#160b2c, #160b2c) padding-box, conic-gradient(from 210deg, var(--gold), var(--violet), var(--emerald), var(--gold)) border-box; }
+      html[data-theme="night"] .char-fact { background: rgba(24,12,46,.5); border-color: color-mix(in srgb, var(--gold) 30%, var(--line)); border-radius: 14px; }
+      html[data-theme="night"] .char-quote { color: var(--gold2); }
+      /* بانر الأخبار القمري الدمشقي + رقائق التصنيف (لوحة ٢) */
+      .news-banner { position: relative; height: 108px; border-radius: 18px; margin-bottom: 16px; overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+        background: radial-gradient(130px 130px at 84% -34px, rgba(217,222,232,.45), transparent 62%),
+          url("assets/bg-pattern.svg") center / 340px repeat, linear-gradient(180deg, #1d0f38, #12081f); }
+      .news-banner .nb-moon { position: absolute; top: 14px; inset-inline-end: 26px; width: 44px; height: 44px; border-radius: 50%;
+        background: radial-gradient(circle at 38% 35%, #fdfdff, #c9d2e4 70%, #aeb9cf); box-shadow: 0 0 26px rgba(217,222,232,.55); }
+      .news-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+        background: linear-gradient(180deg, transparent, rgba(10,4,20,.55)); }
+      html[data-theme="night"] .news-card h3 { color: var(--gold); }
+      .news-card .tag.t-emerald { background: color-mix(in srgb, var(--emerald) 20%, var(--chip)); color: var(--emerald); }
+      .news-card .tag.t-crimson { background: color-mix(in srgb, #c81e3a 20%, var(--chip)); color: #ff8296; }
+      .news-card .tag.t-gold { background: color-mix(in srgb, var(--gold) 20%, var(--chip)); color: var(--gold2); }
+      /* زوايا المسرح المعيّنة الذهبية فوق الإطار القائم (لوحة ١) */
+      html[data-theme="night"] .stage::before { background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='3.6' y='3.6' width='6.8' height='6.8' fill='%23d4af37' transform='rotate(45 7 7)'/%3E%3C/svg%3E") left 5px top 5px / 14px 14px,
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='3.6' y='3.6' width='6.8' height='6.8' fill='%23d4af37' transform='rotate(45 7 7)'/%3E%3C/svg%3E") right 5px top 5px / 14px 14px,
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='3.6' y='3.6' width='6.8' height='6.8' fill='%23d4af37' transform='rotate(45 7 7)'/%3E%3C/svg%3E") left 5px bottom 5px / 14px 14px,
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='3.6' y='3.6' width='6.8' height='6.8' fill='%23d4af37' transform='rotate(45 7 7)'/%3E%3C/svg%3E") right 5px bottom 5px / 14px 14px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 2px 26px; }
+      /* ملف العضو: حلقة مخروطية + تاج + رقائق إحصاء (لوحة ٣ — deploy) */
+      .prof-ava { position: relative; border-radius: 50%; padding: 3px; display: inline-grid; place-items: center; flex: 0 0 auto;
+        background: conic-gradient(from 210deg, var(--violet), var(--gold), var(--violet)); }
+      .prof-ava svg { border-radius: 50%; display: block; }
+      .prof-ava::after { content: ""; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 17px; height: 12px;
+        background: var(--gold); clip-path: polygon(0 100%, 0 32%, 26% 64%, 50% 0, 74% 64%, 100% 32%, 100% 100%);
+        filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+      .prof-head { padding-bottom: 10px; }
+      .prof-stats span { border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); border-radius: 999px;
+        padding: 5px 12px; background: color-mix(in srgb, var(--panel) 70%, transparent); }
 </style>
   </head>
   <body>
@@ -1925,7 +2017,7 @@
     <header class="topbar">
       <div class="wrap topbar-in">
         <button class="brand view-link" data-view="home" aria-label="أنمي كلاس — العودة إلى الرئيسية">
-          <span class="brand-frame"><img src="assets/logo.webp?acv=20261227gf1" alt="" width="96" height="96" decoding="async" /></span>
+          <span class="brand-frame"><img src="assets/logo.webp?acv=20261227df2" alt="" width="96" height="96" decoding="async" /></span>
           <span class="brand-txt"><span class="brand-name">أنمي كلاس</span></span>
         </button>
         <button class="navbtn view-link on" data-view="home">الرئيسية</button>
@@ -1943,7 +2035,6 @@
     <div class="view active" id="view-home">
     <!-- مسرح الإعلان -->
     <div class="theater-sec" id="theater">
-      <div class="hero-art" aria-hidden="true"><img src="assets/hero-art.webp?acv=20261227gf1" alt="" fetchpriority="high" decoding="async" /></div>
       <svg class="hero-arches" viewBox="0 0 900 430" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <g fill="none" stroke-linecap="round">
           <path d="M205,430 L205,205 C205,105 275,48 355,40 C435,48 505,105 505,205 L505,430" stroke="#d9a94f" stroke-width="2.6" opacity=".85"/>
@@ -1968,7 +2059,7 @@
               </g>
               <g fill="#d9a94f"><circle cx="50" cy="6" r="2.1"/><circle cx="50" cy="94" r="2.1"/><circle cx="6" cy="50" r="2.1"/><circle cx="94" cy="50" r="2.1"/><circle cx="18.9" cy="18.9" r="1.6"/><circle cx="81.1" cy="18.9" r="1.6"/><circle cx="18.9" cy="81.1" r="1.6"/><circle cx="81.1" cy="81.1" r="1.6"/></g>
             </svg>
-            <img src="assets/logo.webp?acv=20261227gf1" alt="" width="148" height="148" decoding="async" />
+            <img src="assets/logo.webp?acv=20261227df2" alt="" width="148" height="148" decoding="async" />
           </div>
         </div>
         <div class="badge-row"><span class="show-badge">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span></div>
@@ -2013,7 +2104,7 @@
             <path d="M9.5,56 L9.5,27 C9.5,16.5 29,10.5 50,8.6 C71,10.5 90.5,16.5 90.5,27 L90.5,56" fill="none" stroke="#1fd68a" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity=".8"/>
             <circle cx="50" cy="3.4" r="1.5" fill="#d9a94f" vector-effect="non-scaling-stroke"/>
           </svg>
-          <img class="coming-poster" src="assets/coming-poster.jpg?acv=20261227gf1" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" loading="lazy" decoding="async" />
+          <img class="coming-poster" src="assets/coming-poster.jpg?acv=20261227df2" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" loading="lazy" decoding="async" />
           <div class="coming-veil">
             <span class="coming-soon">قريباً</span>
             <p class="coming-line">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</p>
@@ -2166,6 +2257,7 @@
           <svg class="star-ic" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d9a94f" stroke-width="6"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g></svg>
           <h2>الأخبار</h2>
         </div>
+        <div class="news-banner" aria-hidden="true"><span class="nb-moon"></span></div>
         <div class="news-grid">
           <article class="news-card">
             <span class="tag">قريباً</span>
@@ -2242,7 +2334,7 @@
         <p class="sec-desc">كل ما يخص المنصة وتخصيصك في مكان واحد — تُحفظ اختياراتك على جهازك فقط وتُطبَّق فوراً.</p>
 
         <div class="set-group">
-          <h3>المظهر والثيمات</h3>
+          <h3>المظهر</h3>
           <button class="chip-btn set-grp-reset" type="button" data-grp-reset="appearance">إعادة ضبط هذه المجموعة</button>
           <div class="set-row stack">
             <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span><div class="set-meta"><b>ثيم المنصة</b><small>جوّ الألوان العام للمنصة — يُحفظ اختيارك على جهازك.</small></div></div>
@@ -2275,6 +2367,16 @@
                         </div>
               <div class="set-actions"><button class="chip-btn" id="accent-reset">إعادة تعيين اللون الافتراضي</button></div>
             </div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span>
+            <div class="set-meta"><b>الوضع الداكن</b><small>مظهر فاخر دائماً — يثبّت ثيم الليل «الدمج الأعظم» على المنصة كلها.</small></div>
+            <div class="set-ctl"><button type="button" class="ac-switch" id="set-darkpin-sw" role="switch" aria-checked="true" aria-label="الوضع الداكن"><span></span></button></div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.4" y="7.4" width="9.2" height="9.2" transform="rotate(45 12 12)"/></svg></span>
+            <div class="set-meta"><b>تأثيرات الزخرفة الذهبية</b><small>النجوم والفواصل الهندسية الذهبية خلف المحتوى في المنصة كلها.</small></div>
+            <div class="set-ctl"><button type="button" class="ac-switch" id="set-orn-sw" role="switch" aria-checked="true" aria-label="تأثيرات الزخرفة الذهبية"><span></span></button></div>
           </div>
         </div>
 
@@ -2393,13 +2495,18 @@
         </div>
 
         <div class="set-group">
-          <h3>الصوت</h3>
+          <h3>التشغيل</h3>
           <button class="chip-btn set-grp-reset" type="button" data-grp-reset="sound">إعادة ضبط هذه المجموعة</button>
           <div class="set-row stack">
             <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg></span><div class="set-meta"><b>نغمة المنصة</b><small>لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</small></div></div>
             <div class="set-ctl">
               <button class="tune-btn" id="tune-btn-2" aria-pressed="false"><svg class="ac-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg><span id="tune-btn-txt-2">تشغيل النغمة</span></button>
             </div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.4v13.2L18.6 12z"/></svg></span>
+            <div class="set-meta"><b>تشغيل تلقائي للحلقة التالية</b><small>عند انتهاء حلقة يفتح المشغّل الحلقة التالية تلقائياً إن كانت متاحة.</small></div>
+            <div class="set-ctl"><button type="button" class="ac-switch" id="set-autoplay-sw" role="switch" aria-checked="true" aria-label="تشغيل تلقائي للحلقة التالية"><span></span></button></div>
           </div>
         </div>
 
@@ -2430,7 +2537,7 @@
         </div>
 
         <div class="set-group" data-acct-sec hidden>
-          <h3>حسابي</h3>
+          <h3>الحساب</h3>
           <div data-acct-box></div>
         </div>
 
@@ -2440,7 +2547,7 @@
         </div>
 
         <div class="set-group" id="set-app-group">
-          <h3>تحميل التطبيق</h3>
+          <h3>التنزيلات</h3>
           <div class="app-dl">
             <div class="app-dl-main">
               <a class="app-dl-btn" href="https://drive.google.com/file/d/1NyaX2xFWt6jXxhgD0wAo5C1CC7PzDyYl/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>تحميل تطبيق أنمي كلاس</a>
@@ -2450,8 +2557,38 @@
           </div>
         </div>
 
+                <div class="set-group">
+          <h3>اللغة</h3>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.3 3.8 5.2 3.8 8.6s-1.3 6.3-3.8 8.6c-2.5-2.3-3.8-5.2-3.8-8.6s1.3-6.3 3.8-8.6z"/></svg></span>
+            <div class="set-meta"><b>واجهة المنصة</b><small>العربية — واجهة المنصة ونصوصها بالعربية دائماً.</small></div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-5 4.5z"/></svg></span>
+            <div class="set-meta"><b>حوار المسلسل</b><small>اليابانية كاملة في كل الحلقات.</small></div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M6.5 10h4M6.5 14h7M14 10h3.5"/></svg></span>
+            <div class="set-meta"><b>الترجمة المرافقة</b><small>عربية كبيرة وواضحة مرافقة لكل مشهد.</small></div>
+          </div>
+        </div>
+
         <div class="set-group">
-          <h3>بياناتي على هذا الجهاز</h3>
+          <h3>المساعدة والدعم</h3>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.4v1.4"/><circle cx="12" cy="17" r=".4" fill="currentColor"/></svg></span>
+            <div class="set-meta"><b>الأسئلة الشائعة</b><small>مواعيد العرض والحلقات وكل ما يخص المنصة والمسلسل.</small></div>
+            <div class="set-ctl"><button class="chip-btn view-link" type="button" data-view="news" data-scroll="faq">فتح الأسئلة</button></div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg></span>
+            <div class="set-meta"><b>تابعنا وتواصل معنا</b><small>صفحة «أنمي على طريقتنا» على فيسبوك و@anmie_class على إنستغرام.</small></div>
+            <div class="set-ctl"><button class="chip-btn view-link" type="button" data-view="home" data-scroll="follow">قسم المتابعة</button></div>
+          </div>
+        </div>
+
+<div class="set-group">
+          <h3>الخصوصية</h3>
           <p class="set-note" style="margin:0 0 4px" id="set-mylist-info">في قائمتك حالياً ٠ حلقات محفوظة على هذا الجهاز.</p>
           <p class="set-note" style="margin:0 0 4px" id="set-perf-info">أداء هذا الجهاز: يُقاس زمن تحميل الصفحة محلياً ويظهر هنا بعد اكتمال التحميل.</p>
           <div class="set-actions">
@@ -2465,6 +2602,7 @@
           <p class="set-note">اختصارات لوحة المفاتيح (للحاسوب): «/» أو Ctrl+K للبحث الفوري، الأرقام ١–٦ للتنقل بين أقسام المنصة، حرف T للمسرح، وEsc لإغلاق النوافذ.</p>
           <p class="set-note">المسح وإعادة التعيين يخصان هذا الجهاز فقط، ولا يمسّان المنصة ولا أي حساب لك في أي مكان آخر.</p>
         </div>
+        <p class="set-version">أنمي كلاس — هوية «الدمج الأعظم» • بناء ٢٧ كانون الأول ٢٠٢٦</p>
 
       </div>
     </section>
@@ -2709,7 +2847,7 @@
         var d = document.createElement("article");
         d.className = "ep-card teaser-card";
         d.innerHTML =
-          '<img src="assets/coming-poster.jpg?acv=20261227gf1" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" decoding="async" />' +
+          '<img src="assets/coming-poster.jpg?acv=20261227df2" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" decoding="async" />' +
           '<div class="ep-top"><span class="ep-num">إعلان الحلقة الأولى</span><span class="status soon">قريباً</span></div>' +
           "<h3>إعلان «نور الشام: ملوك الظلال»</h3>" +
           '<p class="t-goal">يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام، وتليه الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ في التوقيت نفسه.</p>' +
@@ -4649,5 +4787,183 @@
         })();
       })();
     </script>
+
+<script>
+/* ===== الدمج الأعظم — مرحلة التفاصيل (٢): رؤوس الإعدادات، مفاتيح اللوحة، شريط الشخصيات ومرشّحاتها، رقائق الأخبار، التشغيل التلقائي ===== */
+(function () {
+  function store(k, v) { try { if (v === undefined) { var x = localStorage.getItem(k); return x ? JSON.parse(x) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function setSw(el, on) { if (el) el.setAttribute("aria-checked", on ? "true" : "false"); }
+  function swState(el) { return el && el.getAttribute("aria-checked") === "true"; }
+
+  /* ---------- رؤوس مجموعات الإعدادات: أيقونة ذهبية + عنوان فرعي + طيّ ---------- */
+  var IC = {
+    user: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20a7.4 7.4 0 0 1 14.4 0"/></svg>',
+    bell: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>',
+    dl: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>',
+    play: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10 8.6v6.8L15.4 12z"/></svg>',
+    moon: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg>',
+    shapes: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg>',
+    cloud: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.7a4.1 4.1 0 0 0 .7-8.13A6.1 6.1 0 0 0 5.6 11.6 3.6 3.6 0 0 0 7 18.5z"/></svg>',
+    book: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>',
+    shield: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9.3 12l2 2 3.6-3.8"/></svg>',
+    globe: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.3 3.8 5.2 3.8 8.6s-1.3 6.3-3.8 8.6c-2.5-2.3-3.8-5.2-3.8-8.6s1.3-6.3 3.8-8.6z"/></svg>',
+    ques: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.3A2.6 2.6 0 1 1 12 12.4v1.4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>',
+    bulb: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1.1 2.1h-4.8c-.1-1.1-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg>',
+    mark: '<svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg>',
+    chev: '<svg class="ac-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg>'
+  };
+  var GICON = { "الحساب": "user", "الإشعارات": "bell", "التنزيلات": "dl", "التشغيل": "play", "المظهر": "moon",
+    "الأيقونات": "shapes", "الخلفية والطقس": "cloud", "القراءة والحركة": "book", "الخصوصية": "shield",
+    "اللغة": "globe", "المساعدة والدعم": "ques", "اقتراحاتك": "bulb", "ملفي": "user", "مكتبتي": "mark" };
+  var GSUB = { "الحساب": "الملف الشخصي • العضوية • الأمان", "الإشعارات": "تنبيهات الحلقات والتوصيات",
+    "التنزيلات": "التطبيق • التثبيت على الجهاز", "التشغيل": "نغمة المنصة والتشغيل التلقائي",
+    "المظهر": "الثيمات • الألوان • الزخرفة", "الأيقونات": "لون الأيقونات وأسلوبها وحجمها",
+    "الخلفية والطقس": "الطقس والنجوم والزخارف والتوهج", "القراءة والحركة": "حجم الخط وتقليل الحركة",
+    "الخصوصية": "بياناتك على هذا الجهاز فقط", "اللغة": "العربية • حوار ياباني • ترجمة عربية",
+    "المساعدة والدعم": "الأسئلة الشائعة والتواصل", "اقتراحاتك": "ما أرسلته إلينا من اقتراحات",
+    "ملفي": "الاسم والصورة والنقاط والشارات", "مكتبتي": "المفضلة والمشاهدة لاحقاً والتقدّم" };
+  var COLLAPSE0 = { "الأيقونات": 1, "الخلفية والطقس": 1, "القراءة والحركة": 1, "الخصوصية": 1 };
+  $$("#view-settings .set-group").forEach(function (g) {
+    var h = g.querySelector(":scope > h3");
+    if (!h || h.getAttribute("data-gf2")) return;
+    var title = h.textContent.trim();
+    h.setAttribute("data-gf2", "1");
+    h.innerHTML = '<span class="set-h3-ic">' + (IC[GICON[title]] || IC.shapes) + '</span>' +
+      '<span class="set-h3-t">' + title + (GSUB[title] ? "<small>" + GSUB[title] + "</small>" : "") + '</span>' +
+      '<span class="set-chev">' + IC.chev + "</span>";
+    if (COLLAPSE0[title]) g.classList.add("collapsed");
+    h.addEventListener("click", function () { g.classList.toggle("collapsed"); });
+  });
+
+  /* ---------- مفتاح الوضع الداكن: يثبّت ثيم الليل عبر آلية الثيمات القائمة ---------- */
+  var swDark = $("#set-darkpin-sw");
+  function darkState() { return store("ac-darkpin") !== "off" && document.documentElement.getAttribute("data-theme") === "night"; }
+  if (swDark) {
+    setSw(swDark, darkState());
+    swDark.addEventListener("click", function () {
+      if (swState(swDark)) { store("ac-darkpin", "off"); setSw(swDark, false); }
+      else {
+        store("ac-darkpin", "on"); setSw(swDark, true);
+        var nb = $('[data-set-theme="night"]'); if (nb) nb.click();
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("[data-set-theme]") : null;
+      if (t && t.getAttribute("data-set-theme") !== "night" && store("ac-darkpin") !== "off") {
+        store("ac-darkpin", "off"); setSw(swDark, false);
+      }
+    });
+  }
+
+  /* ---------- مفتاح الزخرفة الذهبية: يقود أزرار [data-ornset] القائمة نفسها ---------- */
+  var swOrn = $("#set-orn-sw");
+  function ornSync() { setSw(swOrn, store("ac-ornaments") !== "off"); }
+  if (swOrn) {
+    ornSync();
+    swOrn.addEventListener("click", function () {
+      var target = swState(swOrn) ? "off" : "on";
+      var b = document.querySelector('[data-ornset="' + target + '"]');
+      if (b) b.click();
+      setTimeout(ornSync, 30);
+    });
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("[data-ornset]")) setTimeout(ornSync, 30);
+    });
+  }
+
+  /* ---------- مفتاح التشغيل التلقائي + الانتقال للحلقة التالية عند انتهاء الفيديو ---------- */
+  var swAuto = $("#set-autoplay-sw");
+  if (swAuto) {
+    setSw(swAuto, store("ac-autoplay-next") !== "off");
+    swAuto.addEventListener("click", function () {
+      var on = !swState(swAuto);
+      store("ac-autoplay-next", on ? "on" : "off");
+      setSw(swAuto, on);
+    });
+  }
+  var curEp = 0, origOpen = window.openPlayer;
+  if (typeof origOpen === "function") {
+    window.openPlayer = function (n) { curEp = +n || 0; return origOpen(n); };
+  }
+  document.addEventListener("ended", function (ev) {
+    if (!ev.target || ev.target.tagName !== "VIDEO") return;
+    if (store("ac-autoplay-next") === "off") return;
+    if (curEp >= 1 && curEp < 24) {
+      var nx = curEp + 1;
+      setTimeout(function () { if (window.openPlayer) window.openPlayer(nx); }, 900);
+    }
+  }, true);
+
+  /* ---------- مفتاح تنبيهات المنصة (deploy): يخفي جرس التنبيهات وشاراته ---------- */
+  var swNotif = $("#set-notif-sw");
+  if (swNotif) {
+    function notifApply() {
+      var on = store("ac-notif-enabled") !== "off";
+      document.documentElement.setAttribute("data-notif", on ? "on" : "off");
+      setSw(swNotif, on);
+    }
+    notifApply();
+    swNotif.addEventListener("click", function () {
+      var on = !swState(swNotif);
+      store("ac-notif-enabled", on ? "on" : "off");
+      notifApply();
+    });
+  }
+
+  /* ---------- شريط أفاتار الشخصيات ومرشّحاتها (من بيانات البطاقات الحقيقية) ---------- */
+  var grid = document.getElementById("char-grid");
+  if (grid) {
+    var cards = $$(".char-card", grid);
+    var GRP = { "ريان النور": "crew", "ميرا السهم": "crew", "جود الحصن": "crew", "سامي الشرارة": "crew",
+      "الأمير زين": "shadow", "إمبراطور الكسوف": "shadow", "الحكيم ناصر": "mentor" };
+    cards.forEach(function (c) {
+      var n = c.querySelector("h3") ? c.querySelector("h3").textContent.trim() : "";
+      c.setAttribute("data-grp", GRP[n] || "crew");
+    });
+    if (cards.length && grid.parentNode) {
+      var strip = document.createElement("div");
+      strip.className = "char-strip";
+      cards.forEach(function (c) {
+        var img = c.querySelector("img");
+        var nm = c.querySelector("h3") ? c.querySelector("h3").textContent.trim() : "";
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("data-grp", c.getAttribute("data-grp"));
+        b.setAttribute("aria-label", "عرض شخصية " + nm);
+        b.innerHTML = '<span class="cs-ava"><img src="' + (img ? img.getAttribute("src") : "") + '" alt="" loading="lazy" /></span><span class="cs-name">' + nm + "</span>";
+        b.addEventListener("click", function () { c.click(); });
+        strip.appendChild(b);
+      });
+      var filters = document.createElement("div");
+      filters.className = "char-filters";
+      filters.setAttribute("role", "group");
+      filters.setAttribute("aria-label", "تصفية الشخصيات");
+      [["all", "الكل"], ["crew", "الطاقم"], ["shadow", "الظل"], ["mentor", "المرشد"]].forEach(function (f, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f[1];
+        if (i === 0) b.className = "on";
+        b.addEventListener("click", function () {
+          $$(".char-filters button").forEach(function (x) { x.classList.toggle("on", x === b); });
+          var v = f[0];
+          cards.forEach(function (c) { c.style.display = (v === "all" || c.getAttribute("data-grp") === v) ? "" : "none"; });
+          $$(".char-strip button").forEach(function (s) { s.style.display = (v === "all" || s.getAttribute("data-grp") === v) ? "" : "none"; });
+        });
+        filters.appendChild(b);
+      });
+      grid.parentNode.insertBefore(strip, grid);
+      grid.parentNode.insertBefore(filters, grid);
+    }
+  }
+
+  /* ---------- رقائق تصنيف الأخبار حسب نوعها القائم ---------- */
+  $$(".news-card .tag").forEach(function (t) {
+    var x = t.textContent.trim();
+    t.classList.add(x === "قريباً" ? "t-emerald" : (x === "الحلقة القادمة" ? "t-crimson" : "t-gold"));
+  });
+})();
+</script>
 </body>
 </html>
