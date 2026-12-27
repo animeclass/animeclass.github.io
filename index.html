@@ -5,7 +5,7 @@
 <script>
 /* ===== حارس النسخة — أول سطر تنفيذي: بناء جديد يصفّر إرث المظهر ويفرض الليلي ===== */
 (function () {
-  var BUILD = "2026-12-27-rebuild5";
+  var BUILD = "2026-12-27-rebuild6";
   try {
     var prev = localStorage.getItem("ac2_build");
     if (prev !== BUILD) {
@@ -161,7 +161,7 @@ a { color: #0FBF8A; }
     radial-gradient(1100px 480px at 82% -8%, rgba(123, 79, 208, .34), rgba(123, 79, 208, 0) 62%),
     radial-gradient(760px 420px at 8% 12%, rgba(15, 191, 138, .13), rgba(15, 191, 138, 0) 60%),
     radial-gradient(900px 620px at 50% 118%, rgba(212, 175, 55, .12), rgba(212, 175, 55, 0) 62%),
-    linear-gradient(180deg, #170B2C 0%, #12081F 46%, #0D0518 100%);
+    linear-gradient(180deg, rgba(23, 11, 44, .50) 0%, rgba(18, 8, 31, .58) 46%, rgba(13, 5, 24, .78) 100%);
   border-bottom: 1px solid rgba(212, 175, 55, .3);
 }
 .theater::before {
@@ -264,7 +264,9 @@ a { color: #0FBF8A; }
   .poster-frame { width: min(300px, 82vw, 46vh); margin-top: 24px; }
   .poster-frame img { width: 100%; aspect-ratio: 4 / 5; max-height: 54vh; object-fit: cover; object-position: 50% 28%; }
 }
-.poster-tag { position: absolute; bottom: 22px; inset-inline-start: 22px; padding: 5px 14px; border-radius: 999px;
+/* شارة «قريباً»: عنصر ثابت في التدفق أسفل إطار البوستر مباشرة (قرار حمودة 2026-12-27) —
+   لا تطفو فوق الصورة أبداً، فلا تتداخل مع سطر الشعار داخل البوستر ولا مع أي نص، بكل المقاسات والثيمات */
+.poster-tag { display: block; width: fit-content; margin: 14px auto 0; padding: 5px 16px; border-radius: 999px;
   background: rgba(18, 8, 31, .85); border: 1px solid rgba(212, 175, 55, .6); color: #F0CD85; font-weight: 700; font-size: .85rem;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .date-lines { margin: 26px auto 0; display: grid; gap: 8px; max-width: 640px; }
@@ -315,16 +317,77 @@ a { color: #0FBF8A; }
 .bn-center:active .bn-ring { transform: scale(.93); }
 @media (max-width: 560px) { .th-moon { width: 62px; height: 62px; top: 96px; } .th-lantern.r { display: none; } .acct-chip .acct-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { .th-lantern { animation: none; } .cd-num.flip { animation: none; } }
-/* ---------- خلفية الفرقة المختارة (الوحش بالنص والشخصيات قدّامه) ----------
-   طبقة ثابتة تحت المحتوى عبر body::before، وتعتيم متدرّج بألوان حرفية فقط:
-   أفتح في الأعلى حيث المشهد، ويشتدّ نزولاً حتى يستقرّ بنفسجياً مصمتاً أسفل
-   الشاشة حيث النصوص والبطاقات. الأنماط الاختيارية (body::after) تبقى فوقها. */
-html[data-theme="night"] body::before {
+/* ---------- خلفية الفرقة المختارة (الإمبراطور بالنص والشخصيات قدّامه) ----------
+   طبقة ثابتة تحت المحتوى عبر body::before في كل الثيمات بلا استثناء (قرار حمودة
+   2026-12-27): تبديل الثيم يبدّل لون طبقة التعتيم فوق الصورة فقط ولا يزيل الصورة
+   أبداً. القاعدة العامة (html body::before) تحمل تعتيم «ليلي» الأصلي وتتفوّق
+   بتخصّصها على تدرّج body::before العام في main-css، ولكل ثيم آخر قاعدة معايرة
+   بلون الثيم الحرفي: الداكنة بتدرّج من لونها يشتدّ نزولاً حتى يصمت حيث النصوص،
+   والفاتحة (فجر/لؤلؤي/رملي) بغسول فاتح من لونها يُبقي الصورة ظاهرة بنعومة أعلى
+   الشاشة ويصمت أسفلها حيث النصوص الداكنة. كل الألوان حرفية بلا var() هنا.
+   الأنماط الاختيارية (body::after) تبقى فوقها. */
+html body::before {
   background:
     radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
     radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
-    linear-gradient(180deg, rgba(18, 8, 31, .26) 0%, rgba(18, 8, 31, .44) 30%, rgba(18, 8, 31, .72) 56%, rgba(18, 8, 31, .91) 79%, #12081F 97%),
+    linear-gradient(180deg, rgba(18, 8, 31, .20) 0%, rgba(18, 8, 31, .30) 30%, rgba(18, 8, 31, .48) 58%, rgba(18, 8, 31, .70) 84%, rgba(18, 8, 31, .93) 100%),
     url("assets/bg-ensemble.webp") center top / cover no-repeat #12081F;
+}
+html[data-theme="abyss"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(5, 10, 22, .20) 0%, rgba(5, 10, 22, .30) 30%, rgba(5, 10, 22, .48) 58%, rgba(5, 10, 22, .70) 84%, rgba(5, 10, 22, .93) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #050A16;
+}
+html[data-theme="emerald"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(10, 33, 23, .20) 0%, rgba(10, 33, 23, .30) 30%, rgba(10, 33, 23, .48) 58%, rgba(10, 33, 23, .70) 84%, rgba(10, 33, 23, .93) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #0A2117;
+}
+html[data-theme="eclipse"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(26, 16, 48, .20) 0%, rgba(26, 16, 48, .30) 30%, rgba(26, 16, 48, .48) 58%, rgba(26, 16, 48, .70) 84%, rgba(26, 16, 48, .93) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #1A1030;
+}
+html[data-theme="royal"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(31, 17, 56, .20) 0%, rgba(31, 17, 56, .30) 30%, rgba(31, 17, 56, .48) 58%, rgba(31, 17, 56, .70) 84%, rgba(31, 17, 56, .93) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #1F1138;
+}
+html[data-theme="harbor"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(10, 34, 56, .20) 0%, rgba(10, 34, 56, .30) 30%, rgba(10, 34, 56, .48) 58%, rgba(10, 34, 56, .70) 84%, rgba(10, 34, 56, .93) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #0A2238;
+}
+html[data-theme="dawn"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(244, 239, 228, .30) 0%, rgba(244, 239, 228, .44) 30%, rgba(244, 239, 228, .64) 58%, rgba(244, 239, 228, .84) 84%, rgba(244, 239, 228, .96) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #F4EFE4;
+}
+html[data-theme="pearl"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(246, 244, 238, .30) 0%, rgba(246, 244, 238, .44) 30%, rgba(246, 244, 238, .64) 58%, rgba(246, 244, 238, .84) 84%, rgba(246, 244, 238, .96) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #F6F4EE;
+}
+html[data-theme="sand"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(243, 234, 210, .30) 0%, rgba(243, 234, 210, .44) 30%, rgba(243, 234, 210, .64) 58%, rgba(243, 234, 210, .84) 84%, rgba(243, 234, 210, .96) 100%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #F3EAD2;
 }
 </style>
 <style id="main-css">
@@ -736,6 +799,11 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
 .nb-lock-box .nb-date { color: #F0CD85; font-weight: 800; font-size: 1.05rem; line-height: 1.9; }
 .nb-lock-box p { color: #AEB6C6; }
 .nb-ch-art { width: 100%; height: auto; border-radius: 12px; margin: 0 0 14px; border: 1px solid rgba(212, 175, 55, .35); }
+/* صفحة مرسومة بقلم الرصاص: لوح ورقي دافئ داخل صفحة الدفتر، اللوحة مرقّمة وشرحها سطر واحد تحتها */
+.nb-draw { background: #F3EDDF; border-radius: 8px 12px 12px 8px; padding: 10px 10px 12px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(120, 100, 60, .35); }
+.nb-draw img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.nb-plate-no { display: inline-block; margin: 1px 2px 9px; padding: 1px 11px; border: 1.6px solid #6B5B3E; border-radius: 999px; color: #6B5B3E; font-weight: 800; font-size: .78rem; }
+.nb-draw .nb-cap { margin: 10px 4px 2px; color: #3A3247; line-height: 1.9; font-size: .93rem; }
 .nb-nav { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .nb-ind { margin: 0 auto; color: #AEB6C6; font-size: .88rem; font-weight: 700; }
 @media (max-width: 600px) {
@@ -810,8 +878,8 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
         </div>
         <div class="poster-frame">
           <img src="assets/coming-poster.jpg" alt="البوستر الرسمي لمسلسل نور الشام: ملوك الظلال" width="640" height="900" fetchpriority="high" />
-          <span class="poster-tag">قريباً</span>
         </div>
+        <span class="poster-tag">قريباً</span>
         <div class="hero-cta">
           <button class="play-ring" id="hero-play" type="button" aria-label="تشغيل الإعلان — قريباً">
             <svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6L18.4 12z" fill="#D9DEE8"/></svg>
@@ -1449,7 +1517,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     stars = [];
     for (var i = 0; i < dens; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .4, p: Math.random() * 6.28, sp: .008 + Math.random() * .02 });
     drops = [];
-    for (var j = 0; j < 90; j++) drops.push({ x: Math.random() * W, y: Math.random() * -H, s: 2 + Math.random() * 3.4, len: 9 + Math.random() * 12, dr: Math.random() * 1.4 - .7 });
+    for (var j = 0; j < (W < 640 ? 60 : 90); j++) drops.push({ x: Math.random() * W, y: Math.random() * -H, s: 2 + Math.random() * 3.4, len: 9 + Math.random() * 12, dr: Math.random() * 1.4 - .7, ph: Math.random() * 6.28, rot: Math.random() * 6.28, rs: (Math.random() - .5) * .012 });
   }
   var WXMODES = ["off", "snow", "rain"], WXLABELS = { off: "الطقس: صافٍ", snow: "الطقس: ثلج", rain: "الطقس: مطر" }, WXICONS = { off: "☾", snow: "❄", rain: "☂" };
   function wxMode() { return lsGet("ac2_weather", "off"); }
@@ -1476,8 +1544,21 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
       for (var j = 0; j < drops.length; j++) {
         var d = drops[j];
         if (mode === "snow") {
-          d.y += d.s * .45; d.x += Math.sin((t / 900) + j) * .4;
-          wctx.beginPath(); wctx.arc(d.x, d.y, d.s * .8, 0, 6.29); wctx.fillStyle = "rgba(240,244,252,.85)"; wctx.fill();
+          /* بلّورات ثلج مرسومة لا نقاط (قرار حمودة 2026-12-27): نجمة سداسية الأذرع بفروع
+             صغيرة، تمايل جانبي ناعم أثناء السقوط، دوران بطيء، وميض متلألئ خفيف */
+          d.y += d.s * .45; d.x += Math.sin((t / 1100) + d.ph) * .5; d.rot += d.rs;
+          var fr = d.s * 1.8, fa = .45 + .4 * Math.abs(Math.sin(t / 640 + d.ph * 3));
+          wctx.save(); wctx.translate(d.x, d.y); wctx.rotate(d.rot);
+          wctx.strokeStyle = "rgba(240,244,252," + fa.toFixed(3) + ")"; wctx.lineWidth = 1.1; wctx.lineCap = "round";
+          wctx.beginPath();
+          for (var k = 0; k < 6; k++) {
+            var aa = k * 1.0472, cx = Math.cos(aa), sy = Math.sin(aa);
+            wctx.moveTo(0, 0); wctx.lineTo(cx * fr, sy * fr);
+            var bx = cx * fr * .6, by = sy * fr * .6, bl = fr * .36, a1 = aa + .72, a2 = aa - .72;
+            wctx.moveTo(bx, by); wctx.lineTo(bx + Math.cos(a1) * bl, by + Math.sin(a1) * bl);
+            wctx.moveTo(bx, by); wctx.lineTo(bx + Math.cos(a2) * bl, by + Math.sin(a2) * bl);
+          }
+          wctx.stroke(); wctx.restore();
         } else {
           d.y += d.s * 5.2; d.x += d.dr;
           wctx.beginPath(); wctx.moveTo(d.x, d.y); wctx.lineTo(d.x + d.dr * 2, d.y + d.len);
@@ -2151,28 +2232,29 @@ window.AC2_DATA = (function () {
 </script>
 <script>
 /* ================= دفتر نور الشام =================
-   بنية البيانات الواحدة لفصول الدفتر: نشر فصل أي حلقة = ملء خاناتها هنا
-   (open/text/arts) ثم إعادة نشر index.html — الإجراء الكامل في NOTEBOOK-PUBLISHING.md.
+   بنية البيانات الواحدة لفصول الدفتر: نشر فصل أي حلقة = ملء صفحاته المرسومة هنا
+   (open/pages) ثم إعادة نشر index.html — الإجراء الكامل في NOTEBOOK-PUBLISHING.md
+   والدليل الأسلوبي للرسم في NOTEBOOK-PENCIL-STYLE.md.
    الفصول كلها فارغة ومقفلة الآن؛ الفتح الزمني محسوب من مواعيد النزول. */
 (function () {
   "use strict";
   var A = window.AC2; if (!A) return;
   var $ = A.$;
 
-  /* لكل حلقة: open = نُشر فصلها يدوياً، text = نص الأحداث (HTML)، arts = روابط رسوم الحلقة */
+  /* لكل حلقة: open = نُشر فصلها يدوياً، pages = صفحاتها المرسومة بقلم الرصاص [{ img, cap }] بتسلسل أحداثها */
   var NOTEBOOK_CHAPTERS = [
-    { n: 1, open: false, text: "", arts: [] }, { n: 2, open: false, text: "", arts: [] },
-    { n: 3, open: false, text: "", arts: [] }, { n: 4, open: false, text: "", arts: [] },
-    { n: 5, open: false, text: "", arts: [] }, { n: 6, open: false, text: "", arts: [] },
-    { n: 7, open: false, text: "", arts: [] }, { n: 8, open: false, text: "", arts: [] },
-    { n: 9, open: false, text: "", arts: [] }, { n: 10, open: false, text: "", arts: [] },
-    { n: 11, open: false, text: "", arts: [] }, { n: 12, open: false, text: "", arts: [] },
-    { n: 13, open: false, text: "", arts: [] }, { n: 14, open: false, text: "", arts: [] },
-    { n: 15, open: false, text: "", arts: [] }, { n: 16, open: false, text: "", arts: [] },
-    { n: 17, open: false, text: "", arts: [] }, { n: 18, open: false, text: "", arts: [] },
-    { n: 19, open: false, text: "", arts: [] }, { n: 20, open: false, text: "", arts: [] },
-    { n: 21, open: false, text: "", arts: [] }, { n: 22, open: false, text: "", arts: [] },
-    { n: 23, open: false, text: "", arts: [] }, { n: 24, open: false, text: "", arts: [] }
+    { n: 1, open: false, pages: [] }, { n: 2, open: false, pages: [] },
+    { n: 3, open: false, pages: [] }, { n: 4, open: false, pages: [] },
+    { n: 5, open: false, pages: [] }, { n: 6, open: false, pages: [] },
+    { n: 7, open: false, pages: [] }, { n: 8, open: false, pages: [] },
+    { n: 9, open: false, pages: [] }, { n: 10, open: false, pages: [] },
+    { n: 11, open: false, pages: [] }, { n: 12, open: false, pages: [] },
+    { n: 13, open: false, pages: [] }, { n: 14, open: false, pages: [] },
+    { n: 15, open: false, pages: [] }, { n: 16, open: false, pages: [] },
+    { n: 17, open: false, pages: [] }, { n: 18, open: false, pages: [] },
+    { n: 19, open: false, pages: [] }, { n: 20, open: false, pages: [] },
+    { n: 21, open: false, pages: [] }, { n: 22, open: false, pages: [] },
+    { n: 23, open: false, pages: [] }, { n: 24, open: false, pages: [] }
   ];
   var NB_HEROES = [
     { name: "ريان النور", img: "assets/nb-avatar-rayan.webp" },
@@ -2183,6 +2265,29 @@ window.AC2_DATA = (function () {
     { name: "الحكيم ناصر", img: "assets/nb-avatar-nasser.webp" },
     { name: "إمبراطور الكسوف", img: "assets/nb-avatar-emperor.webp" }
   ];
+  /* دراسات التعريف المرسومة: سكتشات قلم رصاص عريض بأسلوب الـsettei الياباني للشخصيات
+     المعلنة فقط وحركاتها المميزة المعلنة — لا أحداث ولا حرق لأي حلقة */
+  var NB_SKETCHES = [
+    { name: "ريان النور", img: "assets/nb-sketch-rayan.webp", cap: "ضربة الشبرية الذهبية — قوس الحركة يرسم مسار النصل من الكتف حتى الامتداد الكامل." },
+    { name: "ميرا السهم", img: "assets/nb-sketch-mira.webp", cap: "شدّ القوس إلى آخره — وقفة الرامية الثابتة وخطّ النظر على امتداد السهم." },
+    { name: "جود الحصن", img: "assets/nb-sketch-joud.webp", cap: "درع المقلاة النحاسية مرفوعاً — وقفة الحصن التي لا تتزحزح، وأقواس الصدّ مرسومة أمامه." },
+    { name: "سامي الشرارة", img: "assets/nb-sketch-sami.webp", cap: "إشارة الانطلاق لطائرته النحاسية — دوائر الدوّارات ترسم إيقاع طيرانها حولها." },
+    { name: "الأمير زين", img: "assets/nb-sketch-zain.webp", cap: "لهب الظل في الكفّ المرفوعة — تهشير كثيف متقاطع يبني اللهب، وعيناه بدرجة رصاص داكنة واحدة." },
+    { name: "الحكيم ناصر", img: "assets/nb-sketch-nasser.webp", cap: "وقفة الحكيم متكئاً على عصا الهلال — سكون كامل: لا أسهم حركة حول من لا يحتاجها." },
+    { name: "إمبراطور الكسوف", img: "assets/nb-sketch-emperor.webp", cap: "ظلّ بلا ملامح تحت التاج المكسور وحلقة الكسوف — أثقل تهشير في الدفتر كله." },
+    { name: "أدوات الأبطال", img: "assets/nb-sketch-props.webp", cap: "دراسات الأدوات بدوائر بنائها: الشبرية، القوس والسهم، الطائرة النحاسية، رأس العصا، المقلاة، والتاج المكسور." }
+  ];
+  function drawCard(img, cap, plate, total, alt) {
+    return "<div class=\"nb-draw\"><span class=\"nb-plate-no\">لوحة " + A.arN(plate) + " من " + A.arN(total) + "</span>" +
+      "<img loading=\"lazy\" src=\"" + A.esc(img) + "\" alt=\"" + A.esc(alt) + "\" />" +
+      "<p class=\"nb-cap\">" + A.esc(cap) + "</p></div>";
+  }
+  function pageSketch(sk, i) {
+    return "<h3>" + A.esc(sk.name) + " — دراسة بقلم الرصاص</h3>" + drawCard(sk.img, sk.cap, i + 1, NB_SKETCHES.length, "سكتش قلم رصاص: " + sk.name);
+  }
+  function pageChapterDraw(ch, pg, pi) {
+    return "<h3>الحلقة " + A.arN(ch.n) + "</h3>" + drawCard(pg.img, pg.cap, pi + 1, ch.pages.length, "لوحة مرسومة من الحلقة " + A.arN(ch.n));
+  }
 
   /* موعد نزول الحلقة ١: الأربعاء ٢٠٢٧-٠١-٠٦ ٢٠:٠٠ بتوقيت الشام، ثم أسبوعياً */
   function damascusUTC(y, mo, d, h, mi) {
@@ -2198,7 +2303,7 @@ window.AC2_DATA = (function () {
     return new Intl.DateTimeFormat("ar", { timeZone: "Asia/Damascus", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(ms));
   }
   function nbReleased(n) { return Date.now() >= nbRelease(n); }
-  function nbPublished(ch) { return !!(ch.open && (ch.text || (ch.arts && ch.arts.length))); }
+  function nbPublished(ch) { return !!(ch.open && ch.pages && ch.pages.length); }
 
   var LOCK_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg>';
 
@@ -2210,7 +2315,7 @@ window.AC2_DATA = (function () {
     NB_HEROES.forEach(function (hr) {
       h += "<div class=\"nb-hero\"><img loading=\"lazy\" src=\"" + hr.img + "\" alt=\"" + A.esc(hr.name) + "\" /><span>" + A.esc(hr.name) + "</span></div>";
     });
-    return h + "</div>";
+    return h + "</div><p>وقبل الفهرس، ثماني صفحات مرسومة بقلم الرصاص العريض على طريقة أوراق الإنتاج اليابانية — خطوط بناء وأسهم حركة وهوامش — فيها دراسات الأبطال السبعة بحركاتهم المميزة المعلنة وأدواتهم، لتتعرّف عليهم قبل أن تبدأ الحكاية.</p>";
   }
   function idxRow(n) {
     var ch = NOTEBOOK_CHAPTERS[n - 1];
@@ -2227,11 +2332,6 @@ window.AC2_DATA = (function () {
   function pageChapter(n) {
     var ch = NOTEBOOK_CHAPTERS[n - 1];
     var head = "<h3>الحلقة " + A.arN(n) + "</h3>";
-    if (nbPublished(ch)) {
-      var h = head;
-      (ch.arts || []).forEach(function (src) { h += "<img class=\"nb-ch-art\" loading=\"lazy\" src=\"" + A.esc(src) + "\" alt=\"رسم من الحلقة " + A.arN(n) + "\" />"; });
-      return h + "<div class=\"nb-ch-text\">" + ch.text + "</div>";
-    }
     if (!nbReleased(n)) {
       return head + "<div class=\"nb-lock-box\"><div class=\"nb-lock-ic\">" + LOCK_SVG + "</div>" +
         "<p class=\"nb-date\">يُفتح مع نزول الحلقة<br />" + A.esc(nbDateStr(nbRelease(n))) + " — ٢٠:٠٠ بتوقيت الشام</p>" +
@@ -2243,13 +2343,18 @@ window.AC2_DATA = (function () {
       "<button class=\"btn gold\" type=\"button\" data-nav=\"library\">إلى المكتبة</button></div>";
   }
 
-  /* الصفحات: ٠ تعريف — ١ فهرس ١–١٢ — ٢ فهرس ١٣–٢٤ — ٣..٢٦ فصول الحلقات */
-  var PAGES = [
-    function () { return pageIntro(); },
-    function () { return pageIndex(1, 12, "فهرس الحلقات — الجزء الأول"); },
-    function () { return pageIndex(13, 24, "فهرس الحلقات — الجزء الثاني"); }
-  ];
-  NOTEBOOK_CHAPTERS.forEach(function (ch) { PAGES.push(function () { return pageChapter(ch.n); }); });
+  /* الصفحات: ٠ تعريف — ١..٨ دراسات الرصاص — ٩ فهرس ١–١٢ — ١٠ فهرس ١٣–٢٤ — ثم فصول الحلقات:
+     الفصل المنشور يتوسّع إلى لوحاته المرسومة صفحةً صفحة، وغير المنشور صفحة قفل واحدة */
+  var PAGES = [ function () { return pageIntro(); } ];
+  NB_SKETCHES.forEach(function (sk, i) { PAGES.push(function () { return pageSketch(sk, i); }); });
+  PAGES.push(function () { return pageIndex(1, 12, "فهرس الحلقات — الجزء الأول"); });
+  PAGES.push(function () { return pageIndex(13, 24, "فهرس الحلقات — الجزء الثاني"); });
+  var CH_FIRST = {};
+  NOTEBOOK_CHAPTERS.forEach(function (ch) {
+    CH_FIRST[ch.n] = PAGES.length;
+    if (nbPublished(ch)) ch.pages.forEach(function (pg, pi) { PAGES.push(function () { return pageChapterDraw(ch, pg, pi); }); });
+    else PAGES.push(function () { return pageChapter(ch.n); });
+  });
 
   var closedEl = $("#nb-closed"), openWrap = $("#nb-openwrap"), pageEl = $("#nb-page"),
       indEl = $("#nb-ind"), prevBtn = $("#nb-prev"), nextBtn = $("#nb-next"),
@@ -2273,7 +2378,7 @@ window.AC2_DATA = (function () {
     prevBtn.disabled = cur <= 0; nextBtn.disabled = cur >= PAGES.length - 1;
     A.lsSet("ac2_nb_page", cur);
     pageEl.querySelectorAll("[data-nb-ch]").forEach(function (b) {
-      b.addEventListener("click", function () { goTo(2 + (+b.getAttribute("data-nb-ch")), true); });
+      b.addEventListener("click", function () { goTo(CH_FIRST[+b.getAttribute("data-nb-ch")], true); });
     });
   }
   function goTo(idx, forward) {
