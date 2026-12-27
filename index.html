@@ -5,7 +5,7 @@
 <script>
 /* ===== حارس النسخة — أول سطر تنفيذي: بناء جديد يصفّر إرث المظهر ويفرض الليلي ===== */
 (function () {
-  var BUILD = "2026-12-27-rebuild6";
+  var BUILD = "2026-12-27-rebuild12";
   try {
     var prev = localStorage.getItem("ac2_build");
     if (prev !== BUILD) {
@@ -23,11 +23,23 @@
   window.__AC2_BUILD__ = BUILD;
 })();
 </script>
+<script>
+/* ===== اللغة المحفوظة: تُقرأ قبل أول رسم حتى لا يومض النص بلغة خاطئة ===== */
+(function () {
+  var l = "ar";
+  try { var v = localStorage.getItem("ac2_lang"); if (v) { try { l = JSON.parse(v) || "ar"; } catch (e) { l = v; } } } catch (e) {}
+  if (l !== "en") l = "ar";
+  window.__AC2_LANG__ = l;
+  var h = document.documentElement;
+  h.setAttribute("data-lang", l);
+  if (l === "en") { h.setAttribute("lang", "en"); h.setAttribute("dir", "ltr"); }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#12081F" />
 <title>أنمي كلاس — نور الشام: ملوك الظلال | Anime Class</title>
-<meta name="description" content="منصة أنمي كلاس — بيت مسلسل الأنمي الأصلي «نور الشام: ملوك الظلال»: ٢٤ حلقة في جزأين، حوار ياباني وترجمة عربية. إعلان الحلقة الأولى الأحد ٣ كانون الثاني ٢٠٢٧ والحلقة الأولى الأربعاء ٦ كانون الثاني ٢٠٢٧، ٢٠:٠٠ بتوقيت الشام." />
+<meta name="description" content="منصة أنمي كلاس — بيت مسلسل الأنمي الأصلي «نور الشام: ملوك الظلال»: ٢٤ حلقة في جزأين، حوار ياباني وترجمة عربية. الإعلان الكامل للمسلسل الأحد ٣ كانون الثاني ٢٠٢٧، وإعلان الحلقة الأولى الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه، ٢٠:٠٠ بتوقيت الشام." />
 <meta name="keywords" content="أنمي كلاس, Anime Class, نور الشام, ملوك الظلال, أنمي عربي, مسلسل أنمي" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="أنمي كلاس" />
@@ -35,13 +47,13 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="أنمي كلاس" />
 <meta property="og:title" content="أنمي كلاس — نور الشام: ملوك الظلال" />
-<meta property="og:description" content="مسلسل أنمي أصلي من جزأين و٢٤ حلقة، بحوار ياباني وترجمة عربية كبيرة واضحة. إعلان الحلقة الأولى الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام." />
+<meta property="og:description" content="مسلسل أنمي أصلي من جزأين و٢٤ حلقة، بحوار ياباني وترجمة عربية كبيرة واضحة. الإعلان الكامل للمسلسل الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام." />
 <meta property="og:url" content="https://animeclass.github.io/" />
 <meta property="og:image" content="https://animeclass.github.io/assets/coming-poster.jpg" />
 <meta property="og:locale" content="ar_AR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="أنمي كلاس — نور الشام: ملوك الظلال" />
-<meta name="twitter:description" content="مسلسل أنمي أصلي من جزأين و٢٤ حلقة. إعلان الحلقة الأولى الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام." />
+<meta name="twitter:description" content="مسلسل أنمي أصلي من جزأين و٢٤ حلقة. الإعلان الكامل للمسلسل الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام." />
 <meta name="twitter:image" content="https://animeclass.github.io/assets/coming-poster.jpg" />
 <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -69,8 +81,15 @@
     },
     {
       "@type": "Event",
-      "name": "إعلان الحلقة الأولى — نور الشام: ملوك الظلال",
+      "name": "الإعلان الكامل للمسلسل — نور الشام: ملوك الظلال",
       "startDate": "2027-01-03T20:00:00+03:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": { "@type": "VirtualLocation", "url": "https://animeclass.github.io/" }
+    },
+    {
+      "@type": "Event",
+      "name": "إعلان الحلقة الأولى — نور الشام: ملوك الظلال",
+      "startDate": "2027-01-06T12:00:00+03:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "location": { "@type": "VirtualLocation", "url": "https://animeclass.github.io/" }
     },
@@ -91,6 +110,26 @@
 @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/font-ibm-plex-sans-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/font-ibm-plex-sans-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root { color-scheme: dark; }
+
+/* ===== مبدّل اللغة + شارة «شام ستوديو» + سطر البوستر (rebuild7) ===== */
+.lang-btn { width: auto; min-width: 44px; padding: 0 10px; border-radius: 999px; font-weight: 800; font-size: .8rem; letter-spacing: .03em; }
+.brand-studio { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: .82rem; color: #D4AF37; white-space: nowrap; line-height: 1.2; padding-inline-start: 12px; border-inline-start: 1px solid rgba(212,175,55,.35); cursor: default; }
+.poster-line { margin: 12px auto 0; max-width: 640px; padding: 0 14px; text-align: center; font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 1.28rem; line-height: 1.9; color: #F3E9CF; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+html[data-lang="en"] body { font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+html[data-lang="en"] .kf, html[data-lang="en"] h1, html[data-lang="en"] h2, html[data-lang="en"] h3, html[data-lang="en"] .brand-name, html[data-lang="en"] .poster-line { font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; }
+html[dir="ltr"] .sw[aria-checked="true"]::after { transform: translateX(22px); }
+@media (max-width: 640px) { .brand-studio { font-size: .72rem; padding-inline-start: 9px; } }
+@media (max-width: 560px) {
+  .topbar-in { padding: 10px 12px; gap: 8px; }
+  .brand { gap: 8px; } .brand-mark { width: 38px; height: 38px; } .brand-name { font-size: 1.06rem; }
+  .top-btn { width: 40px; height: 40px; } .lang-btn { min-width: 42px; padding: 0 8px; }
+  .brand-studio { font-size: .68rem; }
+  .poster-line { font-size: 1.05rem; }
+}
+@media (max-width: 430px) {
+  .brand-sub { display: none; } .acct-chip .acct-name { display: none; } .acct-chip { padding: 5px; }
+  .brand-studio { font-size: .62rem; padding-inline-start: 7px; }
+}
 </style>
 <style id="critical-css">
 /* ============================================================
@@ -741,7 +780,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
 .nb-promo p { margin: 0; color: #AEB6C6; line-height: 1.8; font-size: .92rem; }
 .nb-promo .btn { flex: 0 0 auto; }
 @media (max-width: 560px) { .nb-promo { flex-wrap: wrap; } .nb-promo .btn { width: 100%; } }
-.nb-stage { perspective: 1500px; max-width: 560px; margin: 8px auto 0; }
+.nb-stage { perspective: 2200px; max-width: 960px; margin: 8px auto 0; }
 .nb-closed { text-align: center; padding: 18px 0 6px; }
 .nb-cover-btn { border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-block;
   transform-origin: right center; -webkit-transform-origin: right center; }
@@ -762,22 +801,42 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   border: 1px solid rgba(212, 175, 55, .5); border-radius: 999px; padding: 7px 18px; background: rgba(30, 18, 51, .65); }
 .nb-open { animation: nbIn .5s ease both; }
 @keyframes nbIn { from { opacity: 0; transform: scale(.965); } to { opacity: 1; transform: scale(1); } }
-.nb-book { position: relative; border-radius: 14px 20px 20px 14px; min-height: 480px;
-  background: linear-gradient(160deg, #221340, #180C2C 60%, #1E1233);
-  border: 1px solid rgba(212, 175, 55, .5);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .88), inset 0 1px 0 rgba(217, 222, 232, .1), inset -14px 0 28px -18px rgba(0, 0, 0, .8);
-  padding: 26px 24px 30px; overflow: hidden; }
-.nb-book::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 12px;
-  background: linear-gradient(90deg, rgba(212, 175, 55, .28), rgba(212, 175, 55, 0)); pointer-events: none; }
-.nb-page { transform-origin: right center; -webkit-transform-origin: right center; }
-.nb-page.out-next { animation: nbOutNext .24s ease-in forwards; }
-.nb-page.in-next { animation: nbInNext .34s ease-out both; }
-.nb-page.out-prev { animation: nbOutPrev .24s ease-in forwards; }
-.nb-page.in-prev { animation: nbInPrev .34s ease-out both; }
-@keyframes nbOutNext { to { transform: rotateY(-16deg) translateX(-14px); opacity: 0; } }
-@keyframes nbInNext { from { transform: rotateY(13deg) translateX(10px); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
-@keyframes nbOutPrev { to { transform: rotateY(16deg) translateX(14px); opacity: 0; } }
-@keyframes nbInPrev { from { transform: rotateY(-13deg) translateX(-10px); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+.nb-book { position: relative; border-radius: 12px 18px 18px 12px;
+  background: linear-gradient(160deg, #2A1A47, #1B1030 60%, #241640);
+  border: 1px solid rgba(212, 175, 55, .55);
+  box-shadow: 0 34px 64px -20px rgba(0, 0, 0, .9), 0 18px 30px -18px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(217, 222, 232, .12);
+  padding: 16px; }
+.nb-book::before, .nb-book::after { content: ""; position: absolute; top: 10px; bottom: 10px; width: 6px;
+  background: repeating-linear-gradient(to bottom, #E7DFC9 0 2px, #B9AE8F 2px 3px); opacity: .45; pointer-events: none; }
+.nb-book::before { inset-inline-start: 4px; }
+.nb-book::after { inset-inline-end: 4px; }
+.nb-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; perspective: 2000px; }
+.nb-leaf { position: relative; min-height: 520px; padding: 26px 24px 30px; overflow: hidden;
+  background: linear-gradient(165deg, #2B1A4A, #211339 55%, #291B47);
+  box-shadow: inset 0 1px 0 rgba(217, 222, 232, .07); }
+.nb-leaf-a { border-start-start-radius: 7px; border-end-start-radius: 7px; }
+.nb-leaf-b { border-start-end-radius: 7px; border-end-end-radius: 7px; }
+.nb-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 110px; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.34) 42%, rgba(0,0,0,.52) 50%, rgba(0,0,0,.34) 58%, rgba(0,0,0,0) 100%); }
+.nb-spine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(212, 175, 55, .22); }
+.nb-flip { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 6; transform-style: preserve-3d; pointer-events: none; }
+.nb-face { position: absolute; inset: 0; padding: 26px 24px 30px; overflow: hidden;
+  background: linear-gradient(165deg, #2B1A4A, #211339 55%, #291B47);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.nb-face-back { transform: rotateY(180deg); }
+html[dir="rtl"] .nb-flip.side-b { left: 0; right: auto; transform-origin: right center; }
+html[dir="ltr"] .nb-flip.side-b { right: 0; left: auto; transform-origin: left center; }
+html[dir="rtl"] .nb-flip.side-a { right: 0; left: auto; transform-origin: left center; }
+html[dir="ltr"] .nb-flip.side-a { left: 0; right: auto; transform-origin: right center; }
+html[dir="rtl"] .nb-flip.turn-fwd { animation: nbTurnFwdR .58s cubic-bezier(.45, .05, .35, 1) forwards; }
+html[dir="ltr"] .nb-flip.turn-fwd { animation: nbTurnFwdL .58s cubic-bezier(.45, .05, .35, 1) forwards; }
+html[dir="rtl"] .nb-flip.turn-bwd { animation: nbTurnBwdR .58s cubic-bezier(.45, .05, .35, 1) forwards; }
+html[dir="ltr"] .nb-flip.turn-bwd { animation: nbTurnBwdL .58s cubic-bezier(.45, .05, .35, 1) forwards; }
+@keyframes nbTurnFwdR { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+@keyframes nbTurnFwdL { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes nbTurnBwdR { from { transform: rotateY(-180deg); } to { transform: rotateY(0deg); } }
+@keyframes nbTurnBwdL { from { transform: rotateY(180deg); } to { transform: rotateY(0deg); } }
+.nb-blank { min-height: 100%; border-radius: 6px; background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(212, 175, 55, .07), rgba(212, 175, 55, 0) 70%); }
 .nb-page h3 { margin: 0 0 12px; font-size: 1.25rem; color: #F0CD85; }
 .nb-page p { line-height: 2; color: #E7EAF1; margin: 0 0 12px; }
 .nb-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; margin-top: 16px; }
@@ -809,11 +868,28 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
 @media (max-width: 600px) {
   .bottomnav { padding: 9px 6px 7px; }
   .bn-item { min-width: 0; flex: 1 1 0; font-size: .66rem; padding: 5px 1px; }
-  .nb-book { min-height: 430px; padding: 22px 17px 26px; }
+  .nb-book { padding: 9px; }
+  .nb-leaf { min-height: 400px; padding: 15px 11px 18px; }
+  .nb-face { padding: 15px 11px 18px; }
+  .nb-leaf h3, .nb-face h3 { font-size: .98rem; margin-bottom: 8px; }
+  .nb-leaf p, .nb-face p { line-height: 1.85; }
+  .nb-draw { padding: 6px 6px 8px; }
+  .nb-draw .nb-cap { font-size: .78rem; line-height: 1.8; }
+  .nb-plate-no { font-size: .68rem; padding: 1px 8px; margin-bottom: 6px; }
+  .nb-heroes { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 9px; }
+  .nb-hero img { width: 52px; height: 52px; }
+  .nb-hero span { font-size: .72rem; }
+  .nb-idx { gap: 6px; }
+  .nb-idx-row { padding: 8px 9px; font-size: .82rem; border-radius: 10px; }
+  .nb-idx-row .nb-st { font-size: .66rem; padding: 2px 8px; }
+  .nb-lock-box { padding: 20px 4px 6px; }
+  .nb-lock-ic { width: 54px; height: 54px; margin-bottom: 10px; }
+  .nb-lock-box .nb-date { font-size: .9rem; }
+  .nb-spine { width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nb-cover-frame { animation: none; }
-  .nb-cover-btn.opening, .nb-page.out-next, .nb-page.in-next, .nb-page.out-prev, .nb-page.in-prev, .nb-open { animation-duration: .01s; }
+  .nb-cover-btn.opening, .nb-flip, .nb-open { animation-duration: .01s !important; }
 }
 </style>
 </head>
@@ -837,7 +913,9 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
       </span>
       <span><span class="brand-name">أنمي كلاس</span><span class="brand-sub">ANIME CLASS</span></span>
     </a>
+    <span class="brand-studio">شام ستوديو</span>
     <div class="top-actions">
+      <button class="top-btn lang-btn" id="lang-btn" type="button" aria-label="Switch to English"><span id="lang-btn-txt">EN</span></button>
       <button class="top-btn" id="search-btn" type="button" aria-label="بحث (Ctrl+K)">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       </button>
@@ -862,7 +940,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
         <div class="medallion" aria-hidden="true">
           <div class="star8"><span class="star8-in"><img src="assets/logo.webp" alt="" width="74" height="74" decoding="async" /></span></div>
         </div>
-        <span class="ann-card"><span class="dot" aria-hidden="true"></span>إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span>
+        <span class="ann-card"><span class="dot" aria-hidden="true"></span>الإعلان الكامل للمسلسل: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span>
         <h1 class="series-title">نور الشام: ملوك الظلال</h1>
         <p class="series-lat" lang="en" dir="ltr">NOOR AL-SHAM : SHADOW KINGS</p>
         <p class="series-sub">シャームの光 ―影の王たち―</p>
@@ -879,6 +957,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
         <div class="poster-frame">
           <img src="assets/coming-poster.jpg" alt="البوستر الرسمي لمسلسل نور الشام: ملوك الظلال" width="640" height="900" fetchpriority="high" />
         </div>
+        <p class="poster-line">ستغرب الشمس، وسيركع العالم لظلامي.</p>
         <span class="poster-tag">قريباً</span>
         <div class="hero-cta">
           <button class="play-ring" id="hero-play" type="button" aria-label="تشغيل الإعلان — قريباً">
@@ -894,11 +973,12 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
           <a class="live-cta" href="https://animeclass.rf.gd/" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة</a>
         </div>
         <div class="date-lines">
-          <p class="date-line"><span class="dl-star" aria-hidden="true"></span><span>إعلان الحلقة الأولى: <b>الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</b></span></p>
+          <p class="date-line"><span class="dl-star" aria-hidden="true"></span><span>الإعلان الكامل للمسلسل: <b>الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</b></span></p>
+          <p class="date-line"><span class="dl-star" aria-hidden="true"></span><span>إعلان الحلقة الأولى: <b>الأربعاء ٦ كانون الثاني ٢٠٢٧ — ١٢:٠٠ ظهراً بتوقيت الشام</b></span></p>
           <p class="date-line"><span class="dl-star" aria-hidden="true"></span><span>الحلقة الأولى: <b>الأربعاء ٦ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</b></span></p>
         </div>
         <div class="cd-box" id="cd-box">
-          <p class="cd-label"><span class="dl-star" aria-hidden="true"></span><span id="cd-label-txt">العدّ التنازلي حتى إعلان الحلقة الأولى</span><span class="dl-star" aria-hidden="true"></span></p>
+          <p class="cd-label"><span class="dl-star" aria-hidden="true"></span><span id="cd-label-txt">العدّ التنازلي حتى الإعلان الكامل للمسلسل</span><span class="dl-star" aria-hidden="true"></span></p>
           <div class="cd-row" role="timer" aria-label="العدّ التنازلي حتى أقرب موعد عرض">
             <div class="cd-cell"><span class="cd-num" id="cd-d">٠٠</span><span class="cd-lab">يوم</span></div>
             <div class="cd-cell"><span class="cd-num" id="cd-h">٠٠</span><span class="cd-lab">ساعة</span></div>
@@ -1118,11 +1198,11 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
           <h2>الأسئلة الشائعة</h2>
         </div>
         <details class="faq"><summary>ما هو مسلسل «نور الشام: ملوك الظلال»؟</summary><div class="ans">مسلسل أنمي أصلي من جزأين و٢٤ حلقة: فتى حارة لا يقوى إلا حين يحمي غيره، يواجه مع طاقمه إمبراطوراً يريد إطفاء شمس العالم — والخير ينتصر في النهاية بالرحمة لا بالإبادة.</div></details>
-        <details class="faq"><summary>متى تُعرض الحلقات؟</summary><div class="ans">إعلان الحلقة الأولى يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، والحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.</div></details>
+        <details class="faq"><summary>متى تُعرض الحلقات؟</summary><div class="ans">الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وإعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً، والحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.</div></details>
         <details class="faq"><summary>كم عدد الحلقات وكم مدة كل حلقة؟</summary><div class="ans">٢٤ حلقة في جزأين (١٢ حلقة في كل جزء)، ومدة كل حلقة عشرون دقيقة.</div></details>
         <details class="faq"><summary>بأي لغة الحوار والترجمة؟</summary><div class="ans">الحوار باليابانية كاملة، مع ترجمة عربية كبيرة وواضحة مرافقة لكل مشهد.</div></details>
         <details class="faq"><summary>أين أتابع جديد المسلسل والمنصة؟</summary><div class="ans">عبر صفحة «أنمي على طريقتنا» على فيسبوك و@anmie_class على إنستغرام — الروابط في قسم «تابعنا» أسفل الصفحة.</div></details>
-        <details class="faq"><summary>متى يُعرض إعلان الحلقة الأولى؟</summary><div class="ans">يُعرض إعلان الحلقة الأولى في مسرح المنصة يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، والحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ في التوقيت نفسه، ثم تستمر الحلقات أسبوعياً كل أربعاء.</div></details>
+        <details class="faq"><summary>متى يُعرض إعلان الحلقة الأولى؟</summary><div class="ans">يُعرض إعلان الحلقة الأولى في مسرح المنصة يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً بتوقيت الشام، وتليه الحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم تستمر الحلقات أسبوعياً كل أربعاء. ويسبق ذلك الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام.</div></details>
       </div>
     </section>
     <div class="dam-divider" aria-hidden="true"><i></i><span class="dam-star"></span><i></i></div>
@@ -1147,7 +1227,12 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
           </div>
           <div class="nb-open" id="nb-openwrap" hidden>
             <div class="nb-book" id="nb-book">
-              <div class="nb-page" id="nb-page"></div>
+              <div class="nb-spread" id="nb-spread">
+                <div class="nb-leaf nb-leaf-a nb-page" id="nb-leaf-a"></div>
+                <div class="nb-leaf nb-leaf-b nb-page" id="nb-leaf-b"></div>
+                <span class="nb-spine" aria-hidden="true"></span>
+                <div class="nb-flip" id="nb-flip" hidden><div class="nb-face nb-face-front nb-page" id="nb-face-front"></div><div class="nb-face nb-face-back nb-page" id="nb-face-back"></div></div>
+              </div>
             </div>
             <div class="nb-nav">
               <button class="btn sm" id="nb-prev" type="button">السابق</button>
@@ -1201,6 +1286,12 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
             <button class="btn sm" id="set-reset-all" type="button">إعادة ضبط الكل</button>
           </div>
           <p class="ac-msg" id="set-msg" role="status"></p>
+        </div>
+        <div class="set-group" style="padding:18px 20px">
+          <div class="set-row">
+            <div class="set-meta"><b>اقترح</b><small>الاقتراحات تُرسل من حسابك على المنصة التفاعلية — سجّل دخولك هناك واقترح ما تحب أن تراه.</small></div>
+            <a class="btn sm gold" href="https://animeclass.rf.gd/" target="_blank" rel="noopener">المنصة التفاعلية</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1364,7 +1455,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ARD = "٠١٢٣٤٥٦٧٨٩";
-  function arN(n) { return String(n).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
+  function arN(n) { if (window.__AC2_LANG__ === "en") return String(n); return String(n).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function ar2(n) { return arN(pad2(n)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1437,7 +1528,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(function () { toast("نُسخ رابط المنصة — شاركه أين تشاء"); }); }
   });
   $("#hero-episodes").addEventListener("click", function () { showView("library", "library"); });
-  $("#hero-play").addEventListener("click", function () { toast("إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام"); });
+  $("#hero-play").addEventListener("click", function () { toast("الإعلان الكامل للمسلسل: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام"); });
   $("#player-idle-play").addEventListener("click", function () { toast("اختر حلقة من المكتبة بالأسفل لبدء المشاهدة"); });
 
   /* ---------- العدّاد المنقلب: يكتب القيم المتغيرة فقط ---------- */
@@ -1448,9 +1539,10 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     var asUTC = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
     return guess - (asUTC - guess);
   }
-  var T_TEASER = damascusTime(2027, 1, 3, 20, 0);
+  var T_ANNOUNCE = damascusTime(2027, 1, 3, 20, 0);
+  var T_TEASER = damascusTime(2027, 1, 6, 12, 0);
   var T_EP1 = damascusTime(2027, 1, 6, 20, 0);
-  window.AC2.TARGETS = { teaser: T_TEASER, ep1: T_EP1 };
+  window.AC2.TARGETS = { announce: T_ANNOUNCE, teaser: T_TEASER, ep1: T_EP1 };
   var cdEls = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
   var cdPrev = { d: null, h: null, m: null, s: null };
   function setCd(key, val) {
@@ -1459,11 +1551,12 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
   }
   function tickCd() {
-    var now = Date.now(), target = T_TEASER, label = "العدّ التنازلي حتى إعلان الحلقة الأولى";
-    if (now >= T_TEASER) { target = T_EP1; label = "العدّ التنازلي حتى الحلقة الأولى"; }
+    var now = Date.now(), target = T_ANNOUNCE, label = window.__AC2_LANG__ === "en" ? "Countdown to the Full Series Announcement" : "العدّ التنازلي حتى الإعلان الكامل للمسلسل";
+    if (now >= T_ANNOUNCE && now < T_TEASER) { target = T_TEASER; label = window.__AC2_LANG__ === "en" ? "Countdown to the Episode 1 Teaser" : "العدّ التنازلي حتى إعلان الحلقة الأولى"; }
+    else if (now >= T_TEASER) { target = T_EP1; label = window.__AC2_LANG__ === "en" ? "Countdown to Episode 1" : "العدّ التنازلي حتى الحلقة الأولى"; }
     if (now >= T_EP1) {
-      $("#cd-label-txt").textContent = "الحلقة الأولى تُعرض الآن في المكتبة — والحلقات أسبوعياً كل أربعاء ٢٠:٠٠";
-      setCd("d", "٠٠"); setCd("h", "٠٠"); setCd("m", "٠٠"); setCd("s", "٠٠"); return;
+      $("#cd-label-txt").textContent = window.__AC2_LANG__ === "en" ? "Episode 1 is now showing in the Library — new episodes every Wednesday at 20:00" : "الحلقة الأولى تُعرض الآن في المكتبة — والحلقات أسبوعياً كل أربعاء ٢٠:٠٠";
+      setCd("d", ar2(0)); setCd("h", ar2(0)); setCd("m", ar2(0)); setCd("s", ar2(0)); return;
     }
     var lt = $("#cd-label-txt"); if (lt.textContent !== label) lt.textContent = label;
     var diff = Math.max(0, Math.floor((target - now) / 1000));
@@ -1478,14 +1571,15 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   (function () {
     var box = $("#launch-remind"); if (!box) return;
     var now = Date.now(), soon = null, label = "";
-    if (T_TEASER - now > 0 && T_TEASER - now < 3 * 864e5) { soon = T_TEASER; label = "إعلان الحلقة الأولى"; }
+    if (T_ANNOUNCE - now > 0 && T_ANNOUNCE - now < 3 * 864e5) { soon = T_ANNOUNCE; label = "الإعلان الكامل للمسلسل"; }
+    else if (T_TEASER - now > 0 && T_TEASER - now < 864e5) { soon = T_TEASER; label = "إعلان الحلقة الأولى"; }
     else if (T_EP1 - now > 0 && T_EP1 - now < 3 * 864e5) { soon = T_EP1; label = "الحلقة الأولى"; }
-    else if (now >= T_TEASER && now < T_TEASER + 864e5) { soon = T_TEASER; label = "إعلان الحلقة الأولى"; }
+    else if (now >= T_ANNOUNCE && now < T_ANNOUNCE + 864e5) { soon = T_ANNOUNCE; label = "الإعلان الكامل للمسلسل"; }
     if (!soon) return;
     if (lsGet("ac2_lr_x", 0) === soon) return;
     var days = Math.max(0, Math.ceil((soon - now) / 864e5));
     $("#launch-remind-txt").innerHTML = "<b>اقترب الموعد:</b> " + label + " " +
-      (now >= soon ? "يُعرض الآن في مسرح المنصة." : (days <= 1 ? "غداً" : "بعد " + arN(days) + " أيام") + " — الأحد/الأربعاء ٢٠:٠٠ بتوقيت الشام.");
+      (now >= soon ? "يُعرض الآن في مسرح المنصة." : (days <= 1 ? "غداً" : "بعد " + arN(days) + " أيام") + " — " + (soon === T_TEASER ? "الأربعاء ١٢:٠٠ ظهراً بتوقيت الشام." : soon === T_ANNOUNCE ? "الأحد ٢٠:٠٠ بتوقيت الشام." : "الأربعاء ٢٠:٠٠ بتوقيت الشام."));
     box.hidden = false;
     $("#launch-remind-go").addEventListener("click", function () { showView("home", "theater"); });
     $("#launch-remind-x").addEventListener("click", function () { box.hidden = true; lsSet("ac2_lr_x", soon); });
@@ -1609,9 +1703,9 @@ window.AC2_DATA = (function () {
       rel: "والداه بنيا آلات البوابات وتوقيعهما يطارده في كل آلة قديمة، ونحّاس صديقه الأول، وناصر يسلّمه العصا في الحلقة ٢٢.",
       first: "الحلقة ٥", quote: "«إذا انفجر… يعني اشتغل نص الشغل.»" },
     { img: "assets/char-05-zain.webp", name: "الأمير زين", role: "وريث عرش الظلال — مرآة ريان", cat: "shadow", short: "نور في داخله لم ينطفئ",
-      bio: "في الثامنة عشرة، وريث عرش الظلال ومنافس ريان ومرآته. عينه الفضية علامة نورٍ في داخله لم ينطفئ. يختبر ريان مرة بعد مرة، ويقاتل بجانبه مكرَهاً، حتى يستعيد أول ذكرى: ضحكة أمه.",
+      bio: "في الثامنة عشرة، وريث عرش الظلال ومنافس ريان ومرآته. عيناه البنفسجيتان علامة نورٍ في داخله لم ينطفئ. يختبر ريان مرة بعد مرة، ويقاتل بجانبه مكرَهاً، حتى يستعيد أول ذكرى: ضحكة أمه.",
       moves: "ضربته: «حكم الظل» — ينطقها بهدوء تام؛ فهو لا يصرخ أبداً، وكلما اشتد القتال ازداد صوته هدوءاً.",
-      power: "قوة ظل هائلة من عرش قديم، وعين فضية ترى ما لا يراه غيره، ونور في داخله لم ينطفئ.",
+      power: "قوة ظل هائلة من عرش قديم، وعينان بنفسجيتان تريان ما لا يراه غيره، ونور في داخله لم ينطفئ.",
       rel: "ريان مرآته: يختبره ويقاتل بجانبه ويحميه دون أن يعترف. أمه وضحكتها أول ذكرى سرقها الظل منه وآخر ما يستعيده.",
       first: "الحلقة ١", quote: "«لا أصرخ… الصراخ لمن يخاف أن لا يُسمَع.»" },
     { img: "assets/char-06-nasser.webp", name: "الحكيم ناصر", role: "حارس بوابة الحارة السابق", cat: "mentor", short: "شاهد سقوط الحراس السبعة",
@@ -1628,9 +1722,9 @@ window.AC2_DATA = (function () {
       first: "الحلقة ١٢", quote: "«أحضروا قلب النور إليّ.»" }
   ];
   var NEWS = [
-    { tag: "قريباً", cls: "t1", title: "إعلان الحلقة الأولى في الطريق", body: "يُعرض إعلان الحلقة الأولى في مسرح المنصة يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وتليه الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧.", key: "teaser" },
-    { tag: "الحلقة القادمة", cls: "t2", title: "الحلقة ١ — قيد الإنتاج", body: "الحلقة الأولى تُعرض في موعدها الأسبوعي: كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام، ويسبقها إعلانها يوم الأحد ٣ كانون الثاني ٢٠٢٧.", key: "ep1" },
-    { tag: "موعد الإعلان", cls: "t3", title: "إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧", body: "يُعرض إعلان الحلقة الأولى يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وبعده تنطلق الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.", key: "date" }
+    { tag: "قريباً", cls: "t1", title: "الإعلان الكامل للمسلسل في الطريق", body: "يُعرض الإعلان الكامل للمسلسل في مسرح المنصة يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه.", key: "teaser" },
+    { tag: "الحلقة القادمة", cls: "t2", title: "الحلقة ١ — قيد الإنتاج", body: "الحلقة الأولى تُعرض في موعدها الأسبوعي: كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام، ويسبقها إعلانها يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً.", key: "ep1" },
+    { tag: "موعد الإعلان", cls: "t3", title: "الإعلان الكامل للمسلسل: الأحد ٣ كانون الثاني ٢٠٢٧", body: "يُعرض الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه، وبعدها تنطلق الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.", key: "date" }
   ];
   var POLLS = [
     { id: "q1", q: "أي قصة تنتظرها أكثر في الجزء الثاني؟", opts: [["zain", "استعادة زين لذكريات أمه"], ["mira", "مواجهة ميرا وأختها من جديد"], ["sami", "سفينة الفجر فوق السحاب"], ["final", "توازن الفجر في الحلقة الأخيرة"]] },
@@ -1947,6 +2041,7 @@ window.AC2_DATA = (function () {
       row("تقدّم المشاهدة", "ما تابعته من الحلقات على هذا الجهاز.", '<span id="set-perf-info" style="font-weight:700"></span>'), true),
     group("notif", "bell", "الإشعارات", "تنبيهات الحلقات والتوصيات",
       row("تنبيهات المنصة", "تنبيه داخل الصفحة عند اقتراب مواعيد العرض وصدور جديد.", sw("ac2_notif", true)) +
+      row("نغمات المنصة", "رنين خفيف عند وصول إشعار جديد، ونغمة نجاح عند الإنجازات والحفظ الناجح، ونغمة ترحيب عند أول تفاعل — صامتة حتى تفعّلها، وتُحفظ على جهازك فقط.", sw("ac2_tones", false)) +
       row("إشعارات الأعضاء", "إشعارات الأعضاء تصل داخل المنصة التفاعلية للأعضاء المسجّلين.", '<span style="color:var(--muted);font-size:.88rem">على المنصة التفاعلية</span>')),
     group("dl", "dl", "التنزيلات", "الجودة • التخزين • التنزيل التلقائي",
       row("جودة التنزيل", "الجودة المفضّلة عند تنزيل الحلقات من التطبيق.", seg("ac2_dl_quality", [["auto", "تلقائي"], ["high", "عالية"], ["med", "متوسطة"]], "auto")) +
@@ -1975,7 +2070,7 @@ window.AC2_DATA = (function () {
     group("priv", "priv", "الخصوصية", "الأذونات • البيانات",
       row("بياناتي المحلية", "إعداداتك وقائمتك وتقدّمك محفوظة على جهازك فقط — امسحها من «إعادة الضبط» بالأسفل.", '<span style="color:var(--muted);font-size:.88rem">محلية فقط</span>')),
     group("lang", "lang", "اللغة", "واجهة المنصة",
-      row("لغة الواجهة", "واجهة المنصة بالعربية.", seg("ac2_lang", [["ar", "العربية"]], "ar")) +
+      row("لغة الواجهة", "واجهة المنصة بالعربية أو الإنجليزية — تُحفظ على جهازك فقط.", seg("ac2_lang", [["ar", "العربية"], ["en", "English"]], "ar")) +
       row("الترجمة المرافقة", "المسلسل بحوار ياباني وترجمة عربية دائماً.", '<span style="color:var(--muted);font-size:.88rem">عربية دائماً</span>')),
     group("help", "help", "المساعدة والدعم", "الأسئلة الشائعة • تواصل معنا",
       row("الأسئلة الشائعة", "المواعيد وعدد الحلقات واللغة وأين تتابع الجديد.", '<button class="btn sm" type="button" data-goto-faq>فتح الأسئلة</button>') +
@@ -2012,7 +2107,7 @@ window.AC2_DATA = (function () {
     });
     A.$$(".seg").forEach(function (sg) {
       var key = sg.getAttribute("data-seg");
-      var defs = { ac2_weather: "off", ac2_bgpat: "1", ac2_font: "normal", ac2_motion: "on" };
+      var defs = { ac2_weather: "off", ac2_bgpat: "1", ac2_font: "normal", ac2_motion: "on", ac2_lang: "ar" };
       var v = String(A.lsGet(key, defs[key] || ""));
       A.$$(".seg button", sg).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-val") === v); });
     });
@@ -2134,11 +2229,11 @@ window.AC2_DATA = (function () {
   "use strict";
   var A = window.AC2;
   var QA = [
-    { k: ["موعد", "متى", "الأحد", "أربعاء", "ساعة", "يعرض", "عرض"], a: "إعلان الحلقة الأولى يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، والحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام." },
-    { k: ["إعلان", "تشويقي", "تريلر", "شاهد", "مشاهدة", "فيديو"], a: "إعلان الحلقة الأولى قادم يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام — يُعرض في مسرح المنصة أعلى الصفحة بحالة «قريباً» الآن، والحلقة الأولى تليه يوم الأربعاء ٦ كانون الثاني ٢٠٢٧." },
-    { k: ["حلقات", "حلقة", "عدد", "جزء", "أجزاء"], a: "المسلسل ٢٤ حلقة في جزأين (١٢ حلقة في كل جزء)، ومدة كل حلقة عشرون دقيقة. الحلقات حالياً قيد الإنتاج، وإعلان الحلقة الأولى يُعرض الأحد ٣ كانون الثاني ٢٠٢٧." },
+    { k: ["موعد", "متى", "الأحد", "أربعاء", "ساعة", "يعرض", "عرض"], a: "الإعلان الكامل للمسلسل يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وإعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً، والحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام." },
+    { k: ["إعلان", "تشويقي", "تريلر", "شاهد", "مشاهدة", "فيديو"], a: "الإعلان الكامل للمسلسل قادم يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام — يُعرض في مسرح المنصة أعلى الصفحة بحالة «قريباً» الآن، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه." },
+    { k: ["حلقات", "حلقة", "عدد", "جزء", "أجزاء"], a: "المسلسل ٢٤ حلقة في جزأين (١٢ حلقة في كل جزء)، ومدة كل حلقة عشرون دقيقة. الحلقات حالياً قيد الإنتاج، والإعلان الكامل للمسلسل يُعرض الأحد ٣ كانون الثاني ٢٠٢٧." },
     { k: ["ريان"], a: "ريان النور: فتى حارة في السابعة عشرة يحمل آخر «قلب نور» كامل. لا يقوى إلا حين يحمي غيره. ضرباته «نصل الحماية» و«نور الحارة» و«نبض القلب». تجد قصته الكاملة في قسم الشخصيات." },
-    { k: ["زين", "أمير"], a: "الأمير زين: وريث عرش الظلال ومرآة ريان. عينه الفضية علامة نورٍ في داخله لم ينطفئ. لا يصرخ أبداً، وضربته «حكم الظل»." },
+    { k: ["زين", "أمير"], a: "الأمير زين: وريث عرش الظلال ومرآة ريان. عيناه البنفسجيتان علامة نورٍ في داخله لم ينطفئ. لا يصرخ أبداً، وضربته «حكم الظل»." },
     { k: ["ميرا"], a: "ميرا السهم: رامية من مدينة ساقطة تنضم في الحلقة الثالثة. سهمها لا يقتل: يشفّي أو يكشف الضعف أو يثبّت الظل." },
     { k: ["جود"], a: "جود الحصن: طباخ الحارة الذي ينضم في الحلقة الرابعة، وطبخه المشحون بالنور يعيد طاقة الطاقم. قاعدته الشهيرة: لا قتال على معدة خاوية." },
     { k: ["سامي", "نحاس", "نحّاس"], a: "سامي الشرارة: العبقري الصغير الذي ينضم في الحلقة الخامسة مع روبوته نحّاس. يشرح العالم باختراعاته — التي تنفجر أولاً غالباً." },
@@ -2188,15 +2283,15 @@ window.AC2_DATA = (function () {
   /* ---------- البحث الفوري Ctrl+K ---------- */
   var ov = A.$("#search-ov"), sIn = A.$("#search-input"), sRes = A.$("#search-results");
   var INDEX = [];
-  window.AC2_DATA.CHARACTERS.forEach(function (c, i) { INDEX.push({ t: c.name, s: c.role, kind: "شخصية", go: function () { A.showView("characters"); setTimeout(function () { window.AC2.openChar(i); }, 80); } }); });
+  window.AC2_DATA.CHARACTERS.forEach(function (c, i) { INDEX.push({ t: c.name, s: c.role, en: ["Rayan al-Noor", "Mira the Arrow", "Joud the Fortress", "Sami the Spark", "Prince Zain", "Hakim Nasser", "The Eclipse Emperor"][i] || "", kind: "شخصية", go: function () { A.showView("characters"); setTimeout(function () { window.AC2.openChar(i); }, 80); } }); });
   window.AC2_DATA.NEWS.forEach(function (n) { INDEX.push({ t: n.title, s: n.tag, kind: "خبر", go: function () { A.showView("news", "news"); } }); });
-  for (var e2 = 1; e2 <= 24; e2++) (function (n) { INDEX.push({ t: "الحلقة " + A.arN(n), s: n <= 12 ? "الجزء الأول" : "الجزء الثاني", kind: "حلقة", go: function () { A.showView("library", "library"); } }); })(e2);
+  for (var e2 = 1; e2 <= 24; e2++) (function (n) { INDEX.push({ t: "الحلقة " + A.arN(n), en: "Episode " + n, s: n <= 12 ? "الجزء الأول" : "الجزء الثاني", kind: "حلقة", go: function () { A.showView("library", "library"); } }); })(e2);
   [["المسرح", "home", "theater"], ["المالك — تريستان الخليلي", "home", "owner"], ["مكتبة الحلقات", "library", "library"], ["المشغّل", "library", "player-sec"], ["الشخصيات", "characters", "characters"], ["سؤال الحارة", "interactive", "poll"], ["الأخبار", "news", "news"], ["الأسئلة الشائعة", "news", "faq"], ["المنصة التفاعلية والإعدادات", "settings", "account-sec"], ["دفتر نور الشام", "notebook", "notebook"], ["تحميل التطبيق", "home", "app-sec"], ["تابعنا", "home", "follow"]].forEach(function (s) {
-    INDEX.push({ t: s[0], s: "قسم في المنصة", kind: "قسم", go: (function (v, g) { return function () { A.showView(v, g); }; })(s[1], s[2]) });
+    INDEX.push({ t: s[0], en: ({"المسرح":"The Theater","المالك — تريستان الخليلي":"The Owner — Tristan Al-Khalili","مكتبة الحلقات":"Episode Library","المشغّل":"Player","الشخصيات":"Characters","سؤال الحارة":"Neighborhood Question","الأخبار":"News","الأسئلة الشائعة":"FAQ","الحساب والإعدادات":"Account & Settings","المنصة التفاعلية والإعدادات":"Interactive Platform & Settings","دفتر نور الشام":"Noor al-Sham Notebook","تحميل التطبيق":"Download the App","تابعنا":"Follow Us"})[s[0]] || "", s: "قسم في المنصة", kind: "قسم", go: (function (v, g) { return function () { A.showView(v, g); }; })(s[1], s[2]) });
   });
   function renderSearch(q) {
     sRes.innerHTML = "";
-    var list = INDEX.filter(function (it) { return !q || it.t.indexOf(q) !== -1 || it.s.indexOf(q) !== -1; }).slice(0, 14);
+    var list = INDEX.filter(function (it) { return !q || it.t.indexOf(q) !== -1 || it.s.indexOf(q) !== -1 || (it.en && it.en.toLowerCase().indexOf(q.toLowerCase()) !== -1); }).slice(0, 14);
     if (!list.length) { sRes.innerHTML = '<p style="color:var(--muted);text-align:center">لا نتائج — جرّب كلمة أخرى.</p>'; return; }
     list.forEach(function (it) {
       var b = document.createElement("button");
@@ -2268,14 +2363,14 @@ window.AC2_DATA = (function () {
   /* دراسات التعريف المرسومة: سكتشات قلم رصاص عريض بأسلوب الـsettei الياباني للشخصيات
      المعلنة فقط وحركاتها المميزة المعلنة — لا أحداث ولا حرق لأي حلقة */
   var NB_SKETCHES = [
-    { name: "ريان النور", img: "assets/nb-sketch-rayan.webp", cap: "ضربة الشبرية الذهبية — قوس الحركة يرسم مسار النصل من الكتف حتى الامتداد الكامل." },
-    { name: "ميرا السهم", img: "assets/nb-sketch-mira.webp", cap: "شدّ القوس إلى آخره — وقفة الرامية الثابتة وخطّ النظر على امتداد السهم." },
-    { name: "جود الحصن", img: "assets/nb-sketch-joud.webp", cap: "درع المقلاة النحاسية مرفوعاً — وقفة الحصن التي لا تتزحزح، وأقواس الصدّ مرسومة أمامه." },
-    { name: "سامي الشرارة", img: "assets/nb-sketch-sami.webp", cap: "إشارة الانطلاق لطائرته النحاسية — دوائر الدوّارات ترسم إيقاع طيرانها حولها." },
-    { name: "الأمير زين", img: "assets/nb-sketch-zain.webp", cap: "لهب الظل في الكفّ المرفوعة — تهشير كثيف متقاطع يبني اللهب، وعيناه بدرجة رصاص داكنة واحدة." },
-    { name: "الحكيم ناصر", img: "assets/nb-sketch-nasser.webp", cap: "وقفة الحكيم متكئاً على عصا الهلال — سكون كامل: لا أسهم حركة حول من لا يحتاجها." },
-    { name: "إمبراطور الكسوف", img: "assets/nb-sketch-emperor.webp", cap: "ظلّ بلا ملامح تحت التاج المكسور وحلقة الكسوف — أثقل تهشير في الدفتر كله." },
-    { name: "أدوات الأبطال", img: "assets/nb-sketch-props.webp", cap: "دراسات الأدوات بدوائر بنائها: الشبرية، القوس والسهم، الطائرة النحاسية، رأس العصا، المقلاة، والتاج المكسور." }
+    { name: "ريان النور", img: "assets/nb-sketch2-rayan.webp", cap: "ضربة الشبرية الذهبية — قوس الحركة يرسم مسار النصل من الكتف حتى الامتداد الكامل." },
+    { name: "ميرا السهم", img: "assets/nb-sketch2-mira.webp", cap: "شدّ القوس إلى آخره — وقفة الرامية الثابتة وخطّ النظر على امتداد السهم." },
+    { name: "جود الحصن", img: "assets/nb-sketch2-joud.webp", cap: "درع المقلاة النحاسية مرفوعاً — وقفة الحصن التي لا تتزحزح، وأقواس الصدّ مرسومة أمامه." },
+    { name: "سامي الشرارة", img: "assets/nb-sketch2-sami.webp", cap: "إشارة الانطلاق لطائرته النحاسية — دوائر الدوّارات ترسم إيقاع طيرانها حولها." },
+    { name: "الأمير زين", img: "assets/nb-sketch2-zain.webp", cap: "لهب الظل في الكفّ المرفوعة — تهشير كثيف متقاطع يبني اللهب، وعيناه بدرجة رصاص داكنة واحدة." },
+    { name: "الحكيم ناصر", img: "assets/nb-sketch2-nasser.webp", cap: "وقفة الحكيم متكئاً على عصا الهلال — سكون كامل: لا أسهم حركة حول من لا يحتاجها." },
+    { name: "إمبراطور الكسوف", img: "assets/nb-sketch2-emperor.webp", cap: "ظلّ بلا ملامح تحت التاج المكسور وحلقة الكسوف — أثقل تهشير في الدفتر كله." },
+    { name: "أدوات الأبطال", img: "assets/nb-sketch2-props.webp", cap: "دراسات الأدوات بدوائر بنائها: الشبرية، القوس والسهم، الطائرة النحاسية، رأس العصا، المقلاة، والتاج المكسور." }
   ];
   function drawCard(img, cap, plate, total, alt) {
     return "<div class=\"nb-draw\"><span class=\"nb-plate-no\">لوحة " + A.arN(plate) + " من " + A.arN(total) + "</span>" +
@@ -2300,7 +2395,7 @@ window.AC2_DATA = (function () {
   var NB_BASE = damascusUTC(2027, 1, 6, 20, 0);
   function nbRelease(n) { return NB_BASE + (n - 1) * 7 * 864e5; }
   function nbDateStr(ms) {
-    return new Intl.DateTimeFormat("ar", { timeZone: "Asia/Damascus", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(ms));
+    return new Intl.DateTimeFormat(window.__AC2_LANG__ === "en" ? "en-GB" : "ar", { timeZone: "Asia/Damascus", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(ms));
   }
   function nbReleased(n) { return Date.now() >= nbRelease(n); }
   function nbPublished(ch) { return !!(ch.open && ch.pages && ch.pages.length); }
@@ -2356,12 +2451,25 @@ window.AC2_DATA = (function () {
     else PAGES.push(function () { return pageChapter(ch.n); });
   });
 
-  var closedEl = $("#nb-closed"), openWrap = $("#nb-openwrap"), pageEl = $("#nb-page"),
+  var closedEl = $("#nb-closed"), openWrap = $("#nb-openwrap"),
+      leafA = $("#nb-leaf-a"), leafB = $("#nb-leaf-b"),
+      flipEl = $("#nb-flip"), faceF = $("#nb-face-front"), faceB = $("#nb-face-back"),
       indEl = $("#nb-ind"), prevBtn = $("#nb-prev"), nextBtn = $("#nb-next"),
       coverImg = $("#nb-cover-img"), bookEl = $("#nb-book");
-  if (!closedEl || !pageEl) return;
-  var cur = Math.min(Math.max(A.lsGet("ac2_nb_page", 0), 0), PAGES.length - 1);
-  var opened = false, turning = false, coverLoaded = false;
+  if (!closedEl || !leafA || !leafB) return;
+
+  /* المفرودات: صفحات الدفتر نفسها بترتيبها تُقرأ مفرودةً مفرودة — المفرودة k تحمل الصفحتين
+     2k (جهة القراءة الأولى) و2k+1 (جهتها الثانية)، والكتاب كامل بصفحتيه ظاهر طوال التقليب.
+     ac2_nb_page صار يحفظ فهرس المفرودة؛ قيمة قديمة (فهرس صفحة مفردة) تُرحَّل مرة واحدة بقسمتها على ٢. */
+  var SPREADS = Math.ceil(PAGES.length / 2);
+  var stored = A.lsGet("ac2_nb_page", 0);
+  if (!A.lsGet("ac2_nb_spread_v", 0)) {
+    stored = Math.floor((+stored || 0) / 2);
+    A.lsSet("ac2_nb_spread_v", 1);
+    A.lsSet("ac2_nb_page", stored);
+  }
+  var cur = Math.min(Math.max(+stored || 0, 0), SPREADS - 1);
+  var opened = false, turning = false, coverLoaded = false, lastSwipeNav = 0;
 
   function loadCover() {
     if (coverLoaded || !coverImg) return; coverLoaded = true;
@@ -2372,34 +2480,64 @@ window.AC2_DATA = (function () {
     if (t) loadCover();
   });
 
-  function render() {
-    pageEl.innerHTML = PAGES[cur]();
-    indEl.textContent = "صفحة " + A.arN(cur + 1) + " من " + A.arN(PAGES.length);
-    prevBtn.disabled = cur <= 0; nextBtn.disabled = cur >= PAGES.length - 1;
-    A.lsSet("ac2_nb_page", cur);
-    pageEl.querySelectorAll("[data-nb-ch]").forEach(function (b) {
-      b.addEventListener("click", function () { goTo(CH_FIRST[+b.getAttribute("data-nb-ch")], true); });
+  function pageHTML(i) {
+    return i < PAGES.length ? PAGES[i]() : "<div class=\"nb-blank\" aria-hidden=\"true\"></div>";
+  }
+  function bindLeaf(scope) {
+    scope.querySelectorAll("[data-nb-ch]").forEach(function (b) {
+      b.addEventListener("click", function () { goToSpread(Math.floor(CH_FIRST[+b.getAttribute("data-nb-ch")] / 2)); });
     });
   }
-  function goTo(idx, forward) {
-    if (turning || idx === cur || idx < 0 || idx >= PAGES.length) return;
-    turning = true;
-    var dir = typeof forward === "boolean" ? forward : idx > cur;
-    pageEl.classList.add(dir ? "out-next" : "out-prev");
-    setTimeout(function () {
-      cur = idx; render();
-      pageEl.classList.remove("out-next", "out-prev");
-      pageEl.classList.add(dir ? "in-next" : "in-prev");
-      setTimeout(function () { pageEl.classList.remove("in-next", "in-prev"); turning = false; }, 350);
-    }, 240);
+  function renderSpread() {
+    leafA.innerHTML = pageHTML(cur * 2);
+    leafB.innerHTML = pageHTML(cur * 2 + 1);
+    indEl.textContent = "مفرودة " + A.arN(cur + 1) + " من " + A.arN(SPREADS);
+    prevBtn.disabled = cur <= 0; nextBtn.disabled = cur >= SPREADS - 1;
+    A.lsSet("ac2_nb_page", cur);
+    bindLeaf(leafA); bindLeaf(leafB);
   }
-  prevBtn.addEventListener("click", function () { goTo(cur - 1, false); });
-  nextBtn.addEventListener("click", function () { goTo(cur + 1, true); });
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function goToSpread(idx) {
+    if (turning || idx === cur || idx < 0 || idx >= SPREADS) return;
+    if (REDUCED) { cur = idx; renderSpread(); return; }
+    turning = true;
+    if (idx > cur) {
+      /* تقدّم: الورقة المنقلبة هي ورقة الصفحة الثانية الحالية — وجهها محتواها الحالي،
+         وظهرها الصفحة الأولى من المفرودة الهدف، وتحت الورقة تُجهَّز الصفحة الثانية للهدف. */
+      faceF.innerHTML = pageHTML(cur * 2 + 1);
+      faceB.innerHTML = pageHTML(idx * 2);
+      leafB.innerHTML = pageHTML(idx * 2 + 1); bindLeaf(leafB);
+      flipEl.className = "nb-flip side-b turn-fwd";
+    } else {
+      /* رجوع: الورقة تبدأ ممدودة فوق الجهة المقابلة — ظهرها محتوى الصفحة الثانية الحالي،
+         ووجهها الصفحة الأولى من المفرودة الهدف، وتحت الجهة المقابلة تُجهَّز صفحتها الثانية. */
+      faceF.innerHTML = pageHTML(idx * 2);
+      faceB.innerHTML = pageHTML(cur * 2 + 1);
+      leafB.innerHTML = pageHTML(idx * 2 + 1); bindLeaf(leafB);
+      flipEl.className = "nb-flip side-a turn-bwd";
+    }
+    flipEl.hidden = false;
+    setTimeout(function () {
+      cur = idx; renderSpread();
+      flipEl.hidden = true; flipEl.className = "nb-flip";
+      turning = false;
+    }, 600);
+  }
+  prevBtn.addEventListener("click", function () { goToSpread(cur - 1); });
+  nextBtn.addEventListener("click", function () { goToSpread(cur + 1); });
+  leafA.addEventListener("click", function (e) {
+    if (Date.now() - lastSwipeNav < 400) return;
+    if (!e.target.closest("button, a")) goToSpread(cur - 1);
+  });
+  leafB.addEventListener("click", function (e) {
+    if (Date.now() - lastSwipeNav < 400) return;
+    if (!e.target.closest("button, a")) goToSpread(cur + 1);
+  });
   $("#nb-open").addEventListener("click", function () {
     if (opened) return; opened = true; loadCover();
     var btn = this; btn.classList.add("opening"); btn.disabled = true;
     setTimeout(function () {
-      closedEl.hidden = true; openWrap.hidden = false; render();
+      closedEl.hidden = true; openWrap.hidden = false; renderSpread();
     }, 900);
   });
   $("#nb-close").addEventListener("click", function () {
@@ -2411,9 +2549,265 @@ window.AC2_DATA = (function () {
   bookEl.addEventListener("touchend", function (e) {
     if (tx == null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (dx > 48) goTo(cur + 1, true);        /* سحب يميناً: الصفحة التالية (تقليب عربي) */
-    else if (dx < -48) goTo(cur - 1, false); /* سحب يساراً: الصفحة السابقة */
+    if (dx > 48) { lastSwipeNav = Date.now(); goToSpread(cur + 1); }
+    else if (dx < -48) { lastSwipeNav = Date.now(); goToSpread(cur - 1); }
   }, { passive: true });
+})();
+</script>
+<script>
+/* ================= اللغة: العربية / English (rebuild7) =================
+   قاموس ترجمة كامل لواجهة المنصة + تمريرة DOM ثنائية الاتجاه + مراقب تغييرات.
+   الحفظ محلي فقط: ac2_lang في localStorage — الافتراضي عربي، ويُقرأ قبل أول رسم
+   بسكربت مبكر في <head> فلا يومض النص بلغة خاطئة. */
+(function () {
+  "use strict";
+  var DICT = {"أنمي كلاس": "Anime Class", "شام ستوديو": "Sham Studio", "أنمي كلاس — الرئيسية": "Anime Class — Home", "أنمي كلاس — نور الشام: ملوك الظلال | Anime Class": "Anime Class — Noor al-Sham: Shadow Kings", "نور الشام: ملوك الظلال": "Noor al-Sham: Shadow Kings", "الرئيسية": "Home", "المكتبة": "Library", "المسرح": "The Theater", "مسرح المنصة": "Platform Theater", "الشخصيات": "Characters", "الدفتر": "Notebook", "دفتر نور الشام": "Noor al-Sham Notebook", "الإعدادات": "Settings", "القائمة": "Menu", "إغلاق القائمة": "Close Menu", "فتح القائمة": "Open Menu", "المكتبة والمشغّل": "Library & Player", "سؤال الحارة": "Neighborhood Question", "الأخبار": "News", "الأخبار والأسئلة الشائعة": "News & FAQ", "الأسئلة الشائعة": "FAQ", "الحساب والإعدادات": "Account & Settings", "المنصة التفاعلية والإعدادات": "Interactive Platform & Settings", "مساعد المنصة": "Platform Assistant", "مساعد أنمي كلاس": "Anime Class Assistant", "تشغيل نغمة المنصة": "Play the Platform Tune", "إيقاف نغمة المنصة": "Stop the Platform Tune", "تعذّر تشغيل النغمة": "Couldn't play the tune", "النغمة والفيديو لا يعملان إلا بضغطك — لا شيء ثقيل يُحمَّل تلقائياً.": "The tune and videos only play when you tap them — nothing heavy loads automatically.", "التنقّل الرئيسي": "Main Navigation", "بحث (Ctrl+K)": "Search (Ctrl+K)", "بحث المنصة": "Platform Search", "إشعارات الأعضاء": "Member Notifications", "الإشعارات": "Notifications", "تعليم الكل كمقروء": "Mark All as Read", "لا إشعارات بعد.": "No notifications yet.", "الحساب والقائمة": "Account & Menu", "زائر": "Guest", "ز": "G", "عضو": "Member", "أنت تتصفّح من داخل تطبيق آخر — لتجربة كاملة افتح المنصة في متصفح كروم.": "You're browsing from inside another app — for the full experience, open the platform in Chrome.", "فتح في كروم": "Open in Chrome", "إغلاق": "Close", "تبديل طقس الشاشة: صافٍ، ثلج، مطر": "Toggle screen weather: clear, snow, rain", "الطقس: صافٍ": "Weather: Clear", "الطقس: ثلج": "Weather: Snow", "الطقس: مطر": "Weather: Rain", "الإعلان الكامل للمسلسل: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام": "The Full Series Announcement: Sunday, January 3, 2027 — 20:00 Damascus time", "فتى حارة فقير لا يقوى إلا حين يحمي غيره، في وجه إمبراطور يريد إطفاء شمس العالم. مسلسل أنمي أصلي من جزأين و٢٤ حلقة، بحوار ياباني وترجمة عربية كبيرة واضحة.": "A poor neighborhood boy who is only strong when protecting others, facing an emperor who wants to put out the world's sun. An original anime series in two parts and 24 episodes, with Japanese dialogue and large, clear Arabic subtitles.", "تصنيفات المسلسل وحقائقه": "Series genres and facts", "أكشن": "Action", "خيال": "Fantasy", "مغامرات": "Adventure", "٢٤ حلقة": "24 Episodes", "٢٠ دقيقة للحلقة": "20 min per episode", "دبلجة يابانية": "Japanese Dub", "ترجمة عربية": "Arabic Subtitles", "البوستر الرسمي لمسلسل نور الشام: ملوك الظلال": "Official poster of Noor al-Sham: Shadow Kings", "قريباً": "Coming Soon", "تشغيل الإعلان — قريباً": "Play the Teaser — Coming Soon", "تشغيل": "Play", "إعلان الحلقة الأولى": "Episode 1 Teaser", "يُعرض في هذا المسرح — الحالة: قريباً": "Showing in this theater — status: coming soon", "تصفّح الحلقات": "Browse Episodes", "مشاركة المنصة": "Share the Platform", "نُسخ رابط المنصة — شاركه أين تشاء": "Platform link copied — share it wherever you like", "إعلان الحلقة الأولى:": "Episode 1 Teaser:", "الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام": "Sunday, January 3, 2027 — 20:00 Damascus time", "الحلقة الأولى:": "Episode 1:", "الأربعاء ٦ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام": "Wednesday, January 6, 2027 — 20:00 Damascus time", "العدّ التنازلي حتى أقرب موعد عرض": "Countdown to the nearest premiere", "العدّ التنازلي حتى الإعلان الكامل للمسلسل": "Countdown to the Full Series Announcement", "العدّ التنازلي حتى الحلقة الأولى": "Countdown to Episode 1", "يوم": "Days", "ساعة": "Hours", "دقيقة": "Minutes", "ثانية": "Seconds", "الحلقة الأولى تُعرض الآن في المكتبة — والحلقات أسبوعياً كل أربعاء ٢٠:٠٠": "Episode 1 is now showing in the Library — new episodes every Wednesday at 20:00", "إلى المسرح": "To the Theater", "لاحقاً": "Later", "اقترب الموعد:": "The date is near:", "ستغرب الشمس، وسيركع العالم لظلامي.": "The sun shall set, and the world shall kneel to my darkness.", "دفتر المسلسل التفاعلي: كل حلقة تنزل تُفتح صفحتها هنا بأحداثها ورسومها — وما لم ينزل بعد يبقى مقفلاً بلا حرق.": "The series' interactive notebook: each episode's page opens here with its events and artwork on release day — and what hasn't aired yet stays locked, so no spoilers, ever.", "افتح الدفتر": "Open the Notebook", "المالك": "The Owner", "مؤسس المنصة": "Platform Founder", "تريستان الخليلي": "Tristan Al-Khalili", "تريستان الخليلي — مالك منصة أنمي كلاس": "Tristan Al-Khalili — owner of Anime Class", "المالك — تريستان الخليلي": "The Owner — Tristan Al-Khalili", "مالك منصة «أنمي كلاس» · صاحب سلسلة «نور الشام: ملوك الظلال»": "Owner of Anime Class · Creator of the Noor al-Sham: Shadow Kings series", "يؤمن بأنّ للشام حكاياتٍ تستحق أن تُروى للعالم بلغة الأنمي، فأسّس «أنمي كلاس» بيتاً لأعمالٍ عربيةٍ أصيلة تحمل روح دمشق ونورها الذي لا ينطفئ.": "He believes the Levant has stories that deserve to be told to the world in the language of anime, so he founded Anime Class as a home for original Arab works carrying the spirit of Damascus and its undying light.", "النبذة الكاملة": "Full Bio", "إخفاء النبذة": "Hide Bio", "في حارات دمشق وبوّاباتها وُلدت هذه الرؤية، ومنها خرجت «نور الشام: ملوك الظلال» — حكايةُ مدينةٍ يُسرق نورُها، وقلوبٍ شابّة ترفض أن تنحني للظلال. هدف تريستان أن تصل الحكاية الشامية إلى كلّ شاشةٍ في العالم، بهويةٍ لا تُشبه إلا نفسها، وأن تكبر «أنمي كلاس» بيتاً لكل عملٍ عربيٍّ أصيل.": "This vision was born in the alleys and gates of Damascus, and from it came Noor al-Sham: Shadow Kings — the tale of a city whose light is being stolen, and of young hearts that refuse to bow to the shadows. Tristan's goal is for this Levantine tale to reach every screen in the world, with an identity like nothing but itself, and for Anime Class to grow into a home for every original Arab work.", "جديد منذ زيارتك": "New Since Your Visit", "منذ آخر زيارة لك": "Since your last visit", "متابعة المشاهدة": "Continue Watching", "مختارات لك": "Picked for You", "جديد": "New", "خبر في قسم الأخبار": "News item", "المشغّل": "Player", "اختر حلقة لبدء المشاهدة": "Choose an episode to start watching", "المشغّل يُبنى عند النقر فقط — لا فيديو يُحمَّل تلقائياً.": "The player is built only when you tap — no video loads automatically.", "الحلقات تُعرض أسبوعياً كل أربعاء ٢٠:٠٠ بتوقيت الشام — ما لم يُفتح بعد يظهر بحالة «قريباً».": "Episodes air weekly every Wednesday at 20:00 Damascus time — anything not yet released shows as “Coming Soon”.", "تُعرض الحلقات أسبوعياً كل أربعاء ٢٠:٠٠ بتوقيت الشام. ستُتاح هنا فور صدورها.": "Episodes air weekly every Wednesday at 20:00 Damascus time. They will be available here as soon as they are released.", "لا حلقة مختارة": "No Episode Selected", "الحلقة": "Episode", "التقييم والتعليقات": "Ratings & Comments", "تقييمك والتعليقات": "Your Rating & Comments", "إيقاف": "Stop", "قائمتي": "My List", "مكتبة الحلقات": "Episode Library", "٢٤ حلقة · جزآن · ٢٠ دقيقة للحلقة": "24 episodes · 2 parts · 20 minutes each", "تُعرض الحلقات بأرقامها فقط. اضغط أي حلقة متاحة للمشاهدة، واحفظ ما يعجبك في «قائمتي» — تُحفظ محلياً على جهازك، وتُزامَن مع حسابك عند تسجيل الدخول.": "Episodes are listed by number only. Tap any available episode to watch, and save your favorites to “My List” — stored locally on your device and synced with your account when you sign in.", "تُعرض الحلقات بأرقامها فقط. اضغط أي حلقة متاحة للمشاهدة، واحفظ ما يعجبك في «قائمتي» — تُحفظ محلياً على جهازك فقط.": "Episodes are listed by number only. Tap any available episode to watch, and save your favorites to “My List” — stored locally on your device only.", "الجزء الأول": "Part One", "الجزء الثاني": "Part Two", "الحلقات ١ – ١٢": "Episodes 1 – 12", "الحلقات ١٣ – ٢٤": "Episodes 13 – 24", "متاحة الآن": "Available Now", "اختر حلقة من المكتبة بالأسفل لبدء المشاهدة": "Choose an episode from the library below to start watching", "اختر حلقة أولاً": "Choose an episode first", "الحلقة التالية…": "Next episode…", "حديث الحارة": "Neighborhood Talk", "تعليقات عامة من أعضاء المنصة حول المسلسل والمنصة. الزائر يقرأ، والعضو يكتب.": "Public comments from platform members about the series and the platform. Guests read; members write.", "تعليقات الأعضاء حول المسلسل والمنصة، وتقييمات الحلقات واقتراحاتهم — كلها على المنصة التفاعلية. الزائر يتصفّح هنا، والعضو يشارك هناك.": "Member comments about the series and the platform, episode ratings, and suggestions — all live on the Interactive Platform. Guests browse here; members take part there.", "تعليقات الحلقات وحديث الأعضاء على المنصة التفاعلية — تجد زرّ الدخول إليها في المسرح وفي قسم «حديث الحارة» بالمكتبة.": "Episode comments and member talk live on the Interactive Platform — you'll find its entry button in the Theater and in the “Neighborhood Talk” section of the Library.", "في مكتبتي": "In My Library", "٧ شخصيات": "7 Characters", "كل بطل يُعرف من ظلّه: شبرية ريان المنحنية، قوس ميرا الدائري، مقلاة جود العملاقة، حقيبة سامي ونظاراته، ذيل معطف زين الطويل، وتاج الإمبراطور المكسور المائل. اضغط أي شخصية لقراءة قصتها.": "Every hero is known by their silhouette: Rayan's curved shibriya, Mira's circular bow, Joud's giant pan, Sami's bag and goggles, Zain's long coat tail, and the Emperor's tilted broken crown. Tap any character to read their story.", "تصفية الشخصيات": "Filter Characters", "الكل": "All", "الطاقم": "The Crew", "الظل": "Shadow", "المرشد": "The Mentor", "أول ظهور": "First Appearance", "باختصار": "In Short", "القدرة": "Power", "القصة": "Story", "الحركات والسلاح": "Moves & Weapon", "العلاقات": "Relationships", "ريان النور": "Rayan al-Noor", "ميرا السهم": "Mira the Arrow", "جود الحصن": "Joud the Fortress", "سامي الشرارة": "Sami the Spark", "الأمير زين": "Prince Zain", "الحكيم ناصر": "Hakim Nasser", "إمبراطور الكسوف": "The Eclipse Emperor", "بطل الحارة — حامل قلب النور": "Hero of the neighborhood — bearer of the Heart of Light", "رامية مدينة ساقطة — تنضم في الحلقة ٣": "Archer of a fallen city — joins in Episode 3", "طباخ الحارة وقلبها — ينضم في الحلقة ٤": "The neighborhood's cook and heart — joins in Episode 4", "العبقري الصغير — ينضم في الحلقة ٥": "The little genius — joins in Episode 5", "وريث عرش الظلال — مرآة ريان": "Heir to the Throne of Shadows — Rayan's mirror", "حارس بوابة الحارة السابق": "Former guard of the neighborhood gate", "أول حارس بوابة ابتلعه ظله": "The first gate guard swallowed by his own shadow", "لا يقوى إلا حين يحمي غيره": "Only strong when protecting others", "سهمها يشفّي ولا يقتل": "Her arrow heals; it does not kill", "لا قتال على معدة خاوية": "No fighting on an empty stomach", "يشرح العالم باختراعات تنفجر أولاً": "Explains the world with inventions that explode first", "نور في داخله لم ينطفئ": "A light inside him that never went out", "شاهد سقوط الحراس السبعة": "Witness to the fall of the Seven Guards", "يريد إطفاء الشمس حتى لا يرى أحد ما رآه": "He wants to put out the sun so no one sees what he saw", "فتى حارة في السابعة عشرة يحمل آخر «قلب نور» كامل. جرحه الخفي أنه يظن قيمته بما يقدّمه للآخرين فقط، فيخفي تعبه وجوعه. رحلته من «أحمي حارتي» إلى «أحمي حتى عدوي من ظله»: يتعلم قبول المساعدة، ثم قبول الخسارة دون غضب.": "A seventeen-year-old neighborhood boy carrying the last complete “Heart of Light”. His hidden wound: he believes his worth is only what he gives others, so he hides his exhaustion and hunger. His journey runs from “I protect my neighborhood” to “I protect even my enemy from his own shadow”: he learns to accept help, then to accept loss without anger.", "ضرباته: «نصل الحماية»، «نور الحارة»، «نبض القلب» — وسلاحه شبرية عائلته المنحنية التي أُخفي فيها قلب النور.": "His strikes: “Blade of Protection”, “Light of the Neighborhood”, and “Heartbeat” — and his weapon is his family's curved shibriya, in which the Heart of Light was hidden.", "قلب نور كامل يشتعل بقوة الحماية: كلما كان من يحميه أضعف، كان نوره أقوى. مستوياته: اليقظة، لهب القلب، حارس البوابة، ملك النور، ثم توازن الفجر.": "A complete Heart of Light that ignites with the power of protection: the weaker the one he protects, the stronger his light. Its levels: Awakening, Heart Flame, Gate Guard, King of Light, then Balance of Dawn.", "نورا شرارة يقظته الأولى، ناصر مرشده، زين مرآته وخصمه الأقرب إلى قلبه، وميرا وجود وسامي طاقمه وعائلته الثانية.": "Noura is the spark of his first awakening, Nasser his mentor, Zain his mirror and the rival closest to his heart, and Mira, Joud and Sami are his crew and second family.", "«أنا ما بقوى إلا لما أحمي.»": "“I only grow strong when I protect.”", "هربت من مدينتها حين سقطت بوابتها، وتحمل ظنّاً ثقيلاً بأنها جبانة. من رامية تطلق من بعيد ولا تقترب من أحد، إلى معالجة تقف في قلب المعركة. وفي الحلقة العاشرة تعود لتواجه ملكة ظلها: أختها الكبرى.": "She fled her city when its gate fell, carrying the heavy belief that she is a coward. From an archer who shoots from afar and comes near no one, to a healer who stands at the heart of battle. In Episode 10 she returns to face her own Shadow Queen: her elder sister.", "ضرباتها: «سهم زهرة الشفاء»، «رأيت نقطة الضعف»، و«مطر الياسمين» — سهمها يشفّي أو يكشف الضعف أو يثبّت الظل.": "Her strikes: “Healing Flower Arrow”, “I Saw the Weak Point”, and “Jasmine Rain” — her arrow heals, exposes weakness, or pins the shadow in place.", "قوس دائري لا يقتل: سهامها تشفي الجراح، أو تكشف نقطة ضعف الظل، أو تثبّته مكانه. عينها ترى شقوق النور في أحلك الأماكن.": "A circular bow that does not kill: her arrows heal wounds, reveal the shadow's weak point, or pin it in place. Her eye sees the cracks of light in the darkest places.", "أختها الكبرى «ملكة الهرب» هي ملكة ظلها وجرحها الأكبر، وريان أول من وقفت بجانبه عن قرب، وطاقمها صار بيتها بعد سقوط مدينتها.": "Her elder sister, the “Queen of Flight”, is her Shadow Queen and her greatest wound; Rayan is the first she stood beside up close, and her crew became her home after her city fell.", "«سهمي ما انخلق ليقتل… انخلق ليرجّع الناس لبعضها.»": "“My arrow wasn't made to kill… it was made to bring people back to each other.”", "طباخ كان يطعم مدينة كاملة، وحين جاعت مدينته ولم يستطع إطعامها حمل ذنباً طويلاً. طبخه المشحون بالنور يعيد طاقة الطاقم بعد كل ذروة، ورحلته من «أطعم الجميع» إلى «أحمي من يطعمون غيرهم».": "A cook who once fed an entire city; when his city went hungry and he could not feed it, he carried a long guilt. His light-charged cooking restores the crew's energy after every climax, and his journey runs from “I feed everyone” to “I protect those who feed others”.", "ضرباته: «جدار السوق» و«قوة الشبع» — وقاعدته الرسمية الشهيرة: لا قتال على معدة خاوية.": "His strikes: “Market Wall” and “Power of Satiety” — and his famous official rule: no fighting on an empty stomach.", "طبخه مشحون بالنور: وليمة واحدة تعيد طاقة الطاقم كله بعد الذروات، ومقلاته العملاقة جدار لا يخترقه ظل حين يدافع عن سوقه وأهله.": "His cooking is charged with light: a single feast restores the whole crew's energy after climaxes, and his giant pan is a wall no shadow can breach when he defends his market and his people.", "أهل السوق أهله، وريان أخوه الصغير الذي يطعمه قبل كل معركة، وملك الجوع السابق صار حليفه بعد وليمة الأعداء.": "The market folk are his family, Rayan is his little brother whom he feeds before every battle, and the former Hunger King became his ally after the Feast of Enemies.", "«لا قتال على معدة خاوية!»": "“No fighting on an empty stomach!”", "طفل عبقري، ابن مهندسَين بنيا آلات البوابات، يخفي خوفه خلف اختراعاته وروبوته الصغير «نحّاس». من آلات تنفجر كوميدياً إلى سفينة الفجر التي تحمل الطاقم كله إلى عاصمة الكسوف.": "A genius child, son of two engineers who built the gate machines, hiding his fear behind his inventions and his little robot “Nahhas”. From comically exploding machines to the Dawn Ship that carries the whole crew to the Eclipse Capital.", "ضربته: «الاختراع رقم ٧» — يرقّم اختراعاته دائماً، وكل شرح لقواعد العالم يبدأ عنده بتجربة تفشل أولاً.": "His strike: “Invention No. 7” — he always numbers his inventions, and every explanation of the world's rules begins with an experiment that fails first.", "عقل يبني ما يحتاجه الطاقم: منطاد الحارة، وآلات تقرأ خرائط البوابات، وسفينة الفجر. وروبوته نحّاس ذراعه التي لا تنام.": "A mind that builds whatever the crew needs: the neighborhood airship, machines that read gate maps, and the Dawn Ship. His robot Nahhas is his arm that never sleeps.", "والداه بنيا آلات البوابات وتوقيعهما يطارده في كل آلة قديمة، ونحّاس صديقه الأول، وناصر يسلّمه العصا في الحلقة ٢٢.": "His parents built the gate machines and their signature haunts him in every old machine; Nahhas is his first friend, and Nasser hands him the staff in Episode 22.", "«إذا انفجر… يعني اشتغل نص الشغل.»": "“If it exploded… that means half the job worked.”", "في الثامنة عشرة، وريث عرش الظلال ومنافس ريان ومرآته. عيناه البنفسجيتان علامة نورٍ في داخله لم ينطفئ. يختبر ريان مرة بعد مرة، ويقاتل بجانبه مكرَهاً، حتى يستعيد أول ذكرى: ضحكة أمه.": "Eighteen years old, heir to the Throne of Shadows, Rayan's rival and mirror. His violet eyes are the mark of a light inside him that never went out. He tests Rayan again and again, fights beside him against his will, until he recovers his first memory: his mother's laugh.", "ضربته: «حكم الظل» — ينطقها بهدوء تام؛ فهو لا يصرخ أبداً، وكلما اشتد القتال ازداد صوته هدوءاً.": "His strike: “Shadow's Judgment” — spoken in complete calm; he never shouts, and the fiercer the fight, the calmer his voice becomes.", "قوة ظل هائلة من عرش قديم، وعينان بنفسجيتان تريان ما لا يراه غيره، ونور في داخله لم ينطفئ.": "Immense shadow power from an ancient throne, violet eyes that see what others cannot, and a light inside him that never went out.", "ريان مرآته: يختبره ويقاتل بجانبه ويحميه دون أن يعترف. أمه وضحكتها أول ذكرى سرقها الظل منه وآخر ما يستعيده.": "Rayan is his mirror: he tests him, fights beside him, and protects him without admitting it. His mother and her laugh are the first memory the shadow stole from him — and the last he wins back.", "«لا أصرخ… الصراخ لمن يخاف أن لا يُسمَع.»": "“I don't shout… shouting is for those who fear not being heard.”", "كان حارس بوابة الحارة وشهد سقوط الحراس السبعة واحداً واحداً. أخفى قلب النور في شبرية عائلة ريان «حمايةً» له، وسيعترف متأخراً أن الإخفاء نفسه هو ما صنع الملوك. في الحلقة ٢٢ يسلّم العصا لسامي: العلم ينتقل للجيل الجديد.": "He was the guard of the neighborhood gate and watched the Seven Guards fall one by one. He hid the Heart of Light in the Rayan family's shibriya “to protect” it, and will admit too late that the hiding itself is what made the kings. In Episode 22 he hands the staff to Sami: knowledge passes to the new generation.", "ذاكرة حيّة للبوابات السبع وحرّاسها، وعصا حارس قديم ما زالت تحمل نور بوابة الحارة. قوته اليوم في كلمته وتوقيته لا في ذراعه.": "A living memory of the Seven Gates and their guards, and an old guard's staff that still carries the light of the neighborhood gate. His strength today lies in his word and his timing, not his arm.", "ريان تلميذه وسرّه الأثقل، والحرّاس السبعة الساقطون كانوا إخوته، وسامي هو من يسلّمه العصا ليكمل الجيل الجديد.": "Rayan is his student and his heaviest secret; the fallen Seven Guards were his brothers; and Sami is the one who will receive the staff from him to carry the new generation forward.", "«النور ما بينطفي… بينتقل.»": "“Light doesn't go out… it passes on.”", "ليس شراً مجرداً: هو أول حارس بوابة قاتل للانتقام لمدينته فابتلعه ظله، وصار يريد إطفاء شمس العالم حتى لا يرى أحد ما رآه. نهايته ليست القتل بل التحرير: توازن الفجر يعيد له ذكراه الأولى.": "He is not evil incarnate: he was the first gate guard who fought to avenge his city until his own shadow swallowed him, and he came to want to put out the world's sun so no one would see what he saw. His end is not death but liberation: the Balance of Dawn restores his first memory.", "سلطانه كسوف دائم يبتلع نور المدن مدينة بعد مدينة، وملوك الظلال السبعة حرّاس بواباته السابقون.": "His dominion is a permanent eclipse swallowing the light of cities one after another, and the Seven Shadow Kings are his former gate guards.", "كسوف يزحف على المدن فيبتلع نورها، وسبعة ملوك ظلال يخدمون عرشه. لكن ذكرى أولى في داخله لم يستطع الظل محوها.": "An eclipse creeping over the cities, swallowing their light, with seven Shadow Kings serving his throne. But one first memory inside him is something the shadow could never erase.", "كان أول الحرّاس وأقربهم إلى ناصر، وملوك الظلال كانوا إخوته في الحراسة، وريان هو القلب الذي يطلبه ليكمل كسوفه — أو ليتحرر به.": "He was the first of the guards and the closest to Nasser; the Shadow Kings were his brothers in the guard, and Rayan is the heart he seeks — to complete his eclipse, or to be freed by it.", "«أحضروا قلب النور إليّ.»": "“Bring me the Heart of Light.”", "موعد الإعلان": "Teaser Date", "الإعلان الكامل للمسلسل في الطريق": "The Full Series Announcement Is on Its Way", "يُعرض الإعلان الكامل للمسلسل في مسرح المنصة يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه.": "The Full Series Announcement shows in the platform theater on Sunday, January 3, 2027 at 20:00 Damascus time, then the Episode 1 Teaser on Wednesday, January 6, 2027 at noon, and Episode 1 that same evening.", "الحلقة القادمة": "Next Episode", "الحلقة الأولى — نور الشام: ملوك الظلال": "Episode 1 — Noor al-Sham: Shadow Kings", "الحلقة الأولى تُعرض في موعدها الأسبوعي: كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام، ويسبقها إعلانها يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً.": "Episode 1 airs at its weekly slot: every Wednesday at 20:00 Damascus time, preceded by its teaser on Wednesday, January 6, 2027 at 12:00 noon.", "إعلان الحلقة الأولى — نور الشام: ملوك الظلال": "Episode 1 Teaser — Noor al-Sham: Shadow Kings", "يُعرض الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه، وبعدها تنطلق الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.": "The Full Series Announcement airs Sunday, January 3, 2027 at 20:00 Damascus time, then the Episode 1 Teaser on Wednesday, January 6, 2027 at noon, and Episode 1 that same evening; afterwards, episodes launch weekly every Wednesday at 20:00 Damascus time.", "استطلاع أسبوعي": "Weekly Poll", "سؤال هذا الأسبوع — سبق أن اخترت، ويمكنك تغيير اختيارك متى شئت. يبقى على جهازك فقط.": "This week's question — you've already voted, and you can change your choice anytime. It stays on your device only.", "اختيارك يبقى على جهازك فقط، ويمكنك تغييره متى شئت.": "Your choice stays on your device only, and you can change it anytime.", "حُفظ اختيارك على جهازك فقط — شكراً لمشاركتك في سؤال الحارة.": "Your choice was saved on your device only — thanks for taking part in the Neighborhood Question.", "ما أكثر ما تنتظره في الحلقة الأولى؟": "What are you most looking forward to in Episode 1?", "مشهد سوق الحارة": "The neighborhood market scene", "أول ظهور للأمير زين": "Prince Zain's first appearance", "ضربة ريان الأولى": "Rayan's first strike", "موسيقى الحلقة وافتتاحيتها": "The episode's music and opening", "أي قصة تنتظرها أكثر في الجزء الثاني؟": "Which story are you most looking forward to in Part Two?", "استعادة زين لذكريات أمه": "Zain recovering his mother's memories", "مواجهة ميرا وأختها من جديد": "Mira facing her sister again", "سفينة الفجر فوق السحاب": "The Dawn Ship above the clouds", "توازن الفجر في الحلقة الأخيرة": "The Balance of Dawn in the final episode", "أي شخصية تريد أن تراها في مقطع خاص قبل الحلقة الأولى؟": "Which character do you want to see in a special clip before Episode 1?", "ريان": "Rayan", "ميرا": "Mira", "جود": "Joud", "سامي": "Sami", "ما هو مسلسل «نور الشام: ملوك الظلال»؟": "What is the series “Noor al-Sham: Shadow Kings”?", "مسلسل أنمي أصلي من جزأين و٢٤ حلقة: فتى حارة لا يقوى إلا حين يحمي غيره، يواجه مع طاقمه إمبراطوراً يريد إطفاء شمس العالم — والخير ينتصر في النهاية بالرحمة لا بالإبادة.": "An original anime series in two parts and 24 episodes: a neighborhood boy who is only strong when protecting others faces, with his crew, an emperor who wants to put out the world's sun — and in the end, good triumphs through mercy, not annihilation.", "متى يُعرض إعلان الحلقة الأولى؟": "When does the Episode 1 Teaser premiere?", "يُعرض إعلان الحلقة الأولى في مسرح المنصة يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً بتوقيت الشام، وتليه الحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم تستمر الحلقات أسبوعياً كل أربعاء. ويسبق ذلك الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام.": "The Episode 1 Teaser shows in the platform theater on Wednesday, January 6, 2027 at 12:00 noon Damascus time, followed by Episode 1 that same evening at 20:00, then episodes continue weekly every Wednesday. Before all that, the Full Series Announcement airs on Sunday, January 3, 2027 at 20:00 Damascus time.", "متى تُعرض الحلقات؟": "When do episodes air?", "الإعلان الكامل للمسلسل يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وإعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً، والحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.": "The Full Series Announcement airs Sunday, January 3, 2027 at 20:00 Damascus time; the Episode 1 Teaser follows on Wednesday, January 6, 2027 at 12:00 noon, and Episode 1 premieres that same evening at 20:00, then episodes continue weekly every Wednesday at 20:00 Damascus time.", "كم عدد الحلقات وكم مدة كل حلقة؟": "How many episodes are there, and how long is each?", "٢٤ حلقة في جزأين (١٢ حلقة في كل جزء)، ومدة كل حلقة عشرون دقيقة.": "24 episodes in two parts (12 episodes in each part), and each episode is twenty minutes long.", "بأي لغة الحوار والترجمة؟": "What language are the dialogue and subtitles in?", "الحوار باليابانية كاملة، مع ترجمة عربية كبيرة وواضحة مرافقة لكل مشهد.": "The dialogue is fully in Japanese, with large, clear Arabic subtitles accompanying every scene.", "أين أتابع جديد المسلسل والمنصة؟": "Where do I follow the series and platform news?", "عبر صفحة «أنمي على طريقتنا» على فيسبوك و@anmie_class على إنستغرام — الروابط في قسم «تابعنا» أسفل الصفحة.": "Through the “Anime Our Way” Facebook page and @anmie_class on Instagram — the links are in the “Follow Us” section at the bottom of the page.", "الحساب": "Account", "الملف الشخصي • العضوية • الأمان": "Profile • Membership • Security", "المنصة التفاعلية": "Interactive Platform", "الحساب • العضوية • المجتمع": "Account • Membership • Community", "تنبيهات الحلقات والتوصيات": "Episode alerts & recommendations", "التنزيلات": "Downloads", "الجودة • التخزين • التنزيل التلقائي": "Quality • Storage • Auto-download", "التشغيل": "Playback", "الدبلجة • الجودة • الترجمة": "Dub • Quality • Subtitles", "المظهر": "Appearance", "الثيم • الوضع الداكن • الزخرفة": "Theme • Dark mode • Ornaments", "الأيقونات": "Icons", "اللون • الأسلوب • الحجم": "Color • Style • Size", "الخلفية والطقس": "Background & Weather", "النمط • النجوم • التوهج": "Pattern • Stars • Glow", "القراءة والحركة": "Reading & Motion", "حجم الخط • تقليل الحركة": "Font size • Reduce motion", "الخصوصية": "Privacy", "الأذونات • البيانات": "Permissions • Data", "اللغة": "Language", "واجهة المنصة": "Platform Interface", "المساعدة والدعم": "Help & Support", "الأسئلة الشائعة • تواصل معنا": "FAQ • Contact us", "كل ما يخص المنصة وتخصيصك في مكان واحد — تُحفظ اختياراتك على جهازك فوراً وتُطبَّق مباشرة.": "Everything about the platform and your personalization in one place — your choices are saved on your device instantly and applied right away.", "ملفي الشخصي": "My Profile", "اسم العرض والأفاتار والنقاط والشارات — من قسم «الحساب» أعلى صفحة الإعدادات.": "Display name, avatar, points and medals — from the “Account” section at the top of the Settings page.", "حسابي على المنصة التفاعلية": "My Account on the Interactive Platform", "اسم العرض والأفاتار والنقاط والشارات — من قسم «المنصة التفاعلية» أعلى صفحة الإعدادات.": "Display name, avatar, points and medals — from the “Interactive Platform” section at the top of the Settings page.", "فتح الحساب": "Open Account", "فتح القسم": "Open Section", "حلقاتك المحفوظة على هذا الجهاز.": "Your saved episodes on this device.", "تقدّم المشاهدة": "Watch Progress", "ما تابعته من الحلقات على هذا الجهاز.": "Episodes you've been watching on this device.", "تنبيهات المنصة": "Platform Alerts", "تنبيه داخل الصفحة عند اقتراب مواعيد العرض وصدور جديد.": "An in-page alert when premieres approach and new content drops.", "جرس الإشعارات في الشريط العلوي يظهر للأعضاء المسجّلين فقط.": "The notifications bell in the top bar appears to registered members only.", "إشعارات الأعضاء تصل داخل المنصة التفاعلية للأعضاء المسجّلين.": "Member notifications arrive inside the Interactive Platform for registered members.", "تلقائي مع الحساب": "Automatic with your account", "على المنصة التفاعلية": "On the Interactive Platform", "جودة التنزيل": "Download Quality", "الجودة المفضّلة عند تنزيل الحلقات من التطبيق.": "Your preferred quality when downloading episodes from the app.", "تنزيل تلقائي": "Auto-Download", "تنزيل الحلقة التالية تلقائياً داخل التطبيق عند توفرها.": "Automatically download the next episode inside the app when available.", "تشغيل تلقائي للحلقة التالية": "Autoplay Next Episode", "عند انتهاء حلقة تبدأ التالية تلقائياً إن كانت متاحة.": "When an episode ends, the next one starts automatically if available.", "جودة التشغيل": "Playback Quality", "جودة البث المفضّلة للمشغّل.": "Your preferred streaming quality for the player.", "حوار المسلسل": "Series Dialogue", "حوار المسلسل باليابانية كاملة — ثابت لا يتغيّر.": "The series' dialogue is fully Japanese — fixed and unchangeable.", "الترجمة المرافقة": "Subtitles", "حجم الترجمة العربية المرافقة لكل مشهد.": "Size of the Arabic subtitles shown with every scene.", "المسلسل بحوار ياباني وترجمة عربية دائماً.": "The series always has Japanese dialogue with Arabic subtitles.", "ثيم المنصة": "Platform Theme", "جوّ الألوان العام — الهوية المعتمدة هي «ليلي»، وبقية الأجواء خياراتك.": "The overall color mood — the adopted identity is “Night”, and the other moods are your choice.", "الوضع الداكن يقفل الليلي": "Dark Mode Pins Night", "عند تفعيله يبقى الثيم الليلي ثابتاً مهما اخترت.": "When on, the Night theme stays fixed no matter what you pick.", "الوضع الداكن مُقفل على الليلي — أوقفه لتغيير الثيم": "Dark mode is pinned to Night — turn it off to change the theme", "تأثيرات الزخرفة الذهبية": "Golden Ornament Effects", "الفواصل والنجوم الثمانية والزخارف الهندسية في الواجهة.": "Dividers, eight-pointed stars, and geometric ornaments across the interface.", "لون الأيقونات": "Icon Color", "لون أيقونات القوائم والإعدادات.": "The color of menu and settings icons.", "أسلوب الأيقونات": "Icon Style", "خطي نحيف أو ممتلئ أوضح.": "Thin line or bolder filled.", "حجم الأيقونات": "Icon Size", "حجم أيقونات التنقّل والقوائم.": "Size of navigation and menu icons.", "طقس الشاشة": "Screen Weather", "نفس زر الطقس العائم في المسرح: صافٍ، ثلج، مطر.": "The same floating weather button in the theater: clear, snow, rain.", "الزخارف الهندسية الخلفية": "Background Geometric Pattern", "نمط هندسي خفيف خلف أقسام المنصة.": "A light geometric pattern behind the platform's sections.", "كثافة حقل النجوم": "Starfield Density", "عدد نجوم الخلفية المتحركة.": "The number of animated background stars.", "توهج البطاقات": "Card Glow", "ظلال وتوهّج زجاجي حول البطاقات.": "Glass shadows and glow around cards.", "حجم الخط": "Font Size", "حجم نصوص المنصة على هذا الجهاز.": "The size of platform text on this device.", "الحركة": "Motion", "إيقاف الحركات والانتقالات لتجربة أهدأ وأسرع.": "Stop animations and transitions for a calmer, faster experience.", "إظهار الحضور": "Show Presence", "إظهار وجودك متصلاً لبقية الأعضاء (للأعضاء المسجّلين).": "Show other members when you're online (registered members).", "بياناتي المحلية": "My Local Data", "إعداداتك وقائمتك وتقدّمك محفوظة على جهازك فقط — امسحها من «إعادة الضبط» بالأسفل.": "Your settings, list, and progress are stored only on your device — clear them from “Reset” below.", "محلية فقط": "Local only", "لغة الواجهة": "Interface Language", "واجهة المنصة بالعربية أو الإنجليزية — تُحفظ على جهازك فقط.": "The platform interface in Arabic or English — saved on your device only.", "العربية": "Arabic", "المواعيد وعدد الحلقات واللغة وأين تتابع الجديد.": "Dates, episode count, language, and where to follow what's new.", "فتح الأسئلة": "Open FAQ", "تابعنا وتواصل معنا": "Follow & Contact Us", "فيسبوك «أنمي على طريقتنا» وإنستغرام @anmie_class — الروابط في قسم «تابعنا».": "“Anime Our Way” on Facebook and @anmie_class on Instagram — links are in the “Follow Us” section.", "قسم تابعنا": "Follow Us Section", "تصدير / استيراد الإعدادات": "Export / Import Settings", "نزّل إعداداتك ملف JSON أو استعدها على جهاز آخر.": "Download your settings as a JSON file or restore them on another device.", "تصدير": "Export", "استيراد": "Import", "إعادة الضبط": "Reset", "مسح «قائمتي» المحلية، أو إعادة كل الإعدادات والبيانات المحلية إلى الافتراضي.": "Clear your local “My List”, or reset all local settings and data to defaults.", "مسح قائمتي": "Clear My List", "إعادة ضبط الكل": "Reset All", "تم تصدير إعداداتك.": "Your settings have been exported.", "تم استيراد الإعدادات وتطبيقها.": "Settings imported and applied.", "تعذّرت قراءة الملف — تأكد أنه ملف إعدادات أنمي كلاس.": "Couldn't read the file — make sure it's an Anime Class settings file.", "مُسحت قائمتك المحلية.": "Your local list has been cleared.", "أُعيد ضبط كل الإعدادات والبيانات المحلية.": "All settings and local data have been reset.", "مُسحت قائمتي — حدّث صفحة المكتبة لرؤية التغيير": "My List cleared — refresh the Library page to see the change", "كثافة النجوم": "Star density", "تبديل": "Toggle", "ليلي": "Night", "ليلي عميق": "Deep Night", "فجر الشام": "Damascus Dawn", "لؤلؤي": "Pearl", "زمردي": "Emerald", "كسوف": "Eclipse", "بنفسجي ملكي": "Royal Violet", "رملي": "Sand", "ميناء": "Harbor", "تلقائي": "Auto", "عالية": "High", "متوسطة": "Medium", "كبيرة": "Big", "عادية": "Regular", "عادي": "Normal", "كبير": "Large", "صغير": "Small", "خطي": "Line", "ممتلئ": "Filled", "تعمل": "On", "مخفّضة": "Reduced", "بدون": "None", "نمط ١": "Pattern 1", "نمط ٢": "Pattern 2", "نمط ٣": "Pattern 3", "صافٍ": "Clear", "ثلج": "Snow", "مطر": "Rain", "ياباني": "Japanese", "عربية دائماً": "Always Arabic", "تسجيل الدخول": "Sign In", "حساب جديد": "New Account", "البريد الإلكتروني": "Email", "كلمة المرور": "Password", "دخول": "Log In", "اسم العرض": "Display Name", "كلمة المرور (٨ أحرف فأكثر)": "Password (8+ characters)", "إنشاء الحساب": "Register", "إنشاء حساب": "Create Account", "جارٍ التنفيذ…": "Working…", "أهلاً بك!": "Welcome!", "أهلاً بعودتك إلى أنمي كلاس": "Welcome back to Anime Class", "تم تسجيل الخروج": "You've been signed out", "سجّل دخولك أولاً.": "Please sign in first.", "بيانات الدخول غير صحيحة.": "Incorrect sign-in details.", "صيغة البريد غير صحيحة.": "Invalid email format.", "الاسم بين حرفين و٤٠ حرفاً.": "The name must be between 2 and 40 characters.", "كلمة المرور قصيرة — ٨ أحرف على الأقل.": "Password too short — at least 8 characters.", "هذا البريد مسجّل من قبل — جرّب تسجيل الدخول.": "This email is already registered — try signing in.", "الأفاتار المختار غير متاح — اختر أفاتاراً آخر.": "The chosen avatar isn't available — pick another avatar.", "انتهت الجلسة — حدّث الصفحة وحاول مجدداً.": "Your session ended — refresh the page and try again.", "محاولات كثيرة — انتظر ربع ساعة وحاول مجدداً.": "Too many attempts — wait fifteen minutes and try again.", "خطأ في الخادم — حاول بعد قليل.": "Server error — please try again shortly.", "تعذّر الاتصال بالخادم — تحقق من اتصالك وحاول مجدداً.": "Couldn't reach the server — check your connection and try again.", "تعديل الملف الشخصي": "Edit Profile", "الأفاتار (١٦ رسماً جاهزاً — بلا رفع صور)": "Avatar (16 ready-made drawings — no uploads)", "حفظ الملف": "Save Profile", "تسجيل الخروج": "Sign Out", "حُفظ ملفك الشخصي.": "Your profile has been saved.", "تعذّر الحفظ — حاول مجدداً.": "Couldn't save — please try again.", "تعذّر التنفيذ — تحقق من البيانات وحاول مجدداً.": "Couldn't complete — check your details and try again.", "تعليق": "Comments", "تقييم": "Ratings", "اقتراح": "Suggestions", "الأوسمة: برونزي ٥٠ · فضي ١٥٠ · ذهبي ٤٠٠ نقطة": "Medals: Bronze 50 · Silver 150 · Gold 400 points", "ذهبي": "Gold", "فضي": "Silver", "برونزي": "Bronze", "البطل": "The Hero", "الأميرة المقاتلة": "The Warrior Princess", "الأمير": "The Prince", "فتاة القطة": "Cat Girl", "النينجا": "The Ninja", "الساحرة الصغيرة": "The Little Witch", "السيّاف": "The Swordsman", "فتاة الشمس": "Sun Girl", "القطة": "The Cat", "الثعلب": "The Fox", "البومة": "The Owl", "الباندا": "The Panda", "التنين الصغير": "The Little Dragon", "الأرنب": "The Bunny", "القمر والنجمة": "Moon & Star", "الفانوس": "The Lantern", "اقتراحات الأعضاء": "Member Suggestions", "الإعلان الكامل للمسلسل:": "The Full Series Announcement:", "الإعلان الكامل للمسلسل": "The Full Series Announcement", "الأربعاء ٦ كانون الثاني ٢٠٢٧ — ١٢:٠٠ ظهراً بتوقيت الشام": "Wednesday, January 6, 2027 — 12:00 noon Damascus time", "نغمات المنصة": "Platform Tones", "رنين خفيف عند وصول إشعار جديد، ونغمة نجاح عند الإنجازات والحفظ الناجح، ونغمة ترحيب عند أول تفاعل — صامتة حتى تفعّلها، وتُحفظ على جهازك فقط.": "A soft chime when a new notification arrives, a success tone for achievements and successful saves, and a welcome tone at your first interaction — silent until you turn it on, and saved on your device only.", "تسجيل الدخول مطلوب للمتابعة": "Sign-in required to continue", "أنمي كلاس — نور الشام: ملوك الظلال. سجّل دخولك أو أنشئ حسابك لتكمل إلى المنصة.": "Anime Class — Noor al-Sham: Shadow Kings. Sign in or create your account to continue to the platform.", "جارٍ التحقق من جلستك…": "Checking your session…", "المتابعة مع جوجل": "Continue with Google", "تسجيل جوجل يُفعَّل قريباً — تابع بالإيميل الآن.": "Google sign-in activates soon — please continue with email for now.", "أو بالإيميل": "Or with email", "تعذّر إكمال تسجيل جوجل — تابع بالإيميل.": "Couldn't complete Google sign-in — please continue with email.", "اقترح": "Suggest", "اقترح تحسيناً للمنصة أو العمل — يصل اقتراحك إلى إدارة المنصة مباشرة.": "Suggest an improvement to the platform or the work — your suggestion reaches the platform admins directly.", "عنوان الاقتراح": "Suggestion title", "اكتب اقتراحك…": "Write your suggestion…", "الاقتراحات تُرسل من حسابك على المنصة التفاعلية — سجّل دخولك هناك واقترح ما تحب أن تراه.": "Suggestions are sent from your account on the Interactive Platform — sign in there and suggest what you'd like to see.", "اكتب تعليقك…": "Write your comment…", "نشر التعليق": "Post Comment", "سجّل الدخول لتكتب تعليقاً — القراءة متاحة للجميع.": "Sign in to write a comment — reading is open to everyone.", "لا تعليقات بعد — كن أول من يعلّق.": "No comments yet — be the first to comment.", "استلمنا تعليقك — سيظهر بعد مراجعة الإدارة.": "We received your comment — it will appear after admin review.", "نُشر تعليقك.": "Your comment has been posted.", "تعذّر النشر — حاول مجدداً.": "Couldn't post — please try again.", "اقترح ميزة أو محتوى للمنصة…": "Suggest a feature or content for the platform…", "إرسال الاقتراح": "Send Suggestion", "سجّل الدخول لترسل اقتراحاً.": "Sign in to send a suggestion.", "وصل اقتراحك — شكراً لك.": "Your suggestion has arrived — thank you.", "تعذّر الإرسال — حاول مجدداً.": "Couldn't send — please try again.", "تقييمك:": "Your rating:", "لا تقييمات بعد": "No ratings yet", "سجّل الدخول لتقيّم.": "Sign in to rate.", "سجّل الدخول أولاً لتقيّم": "Sign in first to rate", "يُحفظ على جهازك فقط": "Saved on your device only", "حُفظ تقييمك على جهازك": "Your rating was saved on your device", "معرفة محلية — لا يخزّن شيئاً": "Local knowledge — stores nothing", "إغلاق المساعد": "Close Assistant", "اسأل عن المواعيد، الحلقات، الشخصيات…": "Ask about dates, episodes, characters…", "سؤالك": "Your question", "إرسال": "Send", "أهلاً بك في أنمي كلاس! اسألني عن موعد العرض، الحلقات، الشخصيات، أو الإعدادات.": "Welcome to Anime Class! Ask me about premiere dates, episodes, characters, or settings.", "أهلاً بك في أنمي كلاس! اسألني عن موعد العرض، الحلقات، الشخصيات، التطبيق، أو الإعدادات — أو اختر سؤالاً جاهزاً من الأسفل.": "Welcome to Anime Class! Ask me about premiere dates, episodes, characters, the app, or settings — or pick a ready question below.", "أستطيع مساعدتك في: مواعيد العرض، الحلقات وعددها، الشخصيات، اللغة والترجمة، التطبيق، الحساب، وقائمتك والإعدادات. جرّب سؤالاً من هذه المواضيع.": "I can help with: premiere dates, episodes and their count, characters, language & subtitles, the app, your account, your list, and settings. Try a question on one of these topics.", "أستطيع مساعدتك في: مواعيد العرض، الحلقات وعددها، الشخصيات، اللغة والترجمة، التطبيق، المنصة التفاعلية، وقائمتك والإعدادات. جرّب سؤالاً من هذه المواضيع.": "I can help with: premiere dates, episodes and their count, characters, language & subtitles, the app, the Interactive Platform, your list, and settings. Try a question on one of these topics.", "متى العرض؟": "When is the premiere?", "كم عدد الحلقات؟": "How many episodes are there?", "من هو ريان؟": "Who is Rayan?", "كيف أحمّل التطبيق؟": "How do I download the app?", "كيف أنشئ حساباً؟": "How do I create an account?", "أين المنصة التفاعلية؟": "Where is the Interactive Platform?", "الإعلان الكامل للمسلسل يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، وإعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ الساعة ١٢:٠٠ ظهراً، والحلقة الأولى في مساء اليوم نفسه الساعة ٢٠:٠٠، ثم الحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام.": "The Full Series Announcement airs Sunday, January 3, 2027 at 20:00 Damascus time; the Episode 1 Teaser airs Wednesday, January 6, 2027 at 12:00 noon, and Episode 1 that same evening at 20:00; then episodes air weekly every Wednesday at 20:00 Damascus time.", "الإعلان الكامل للمسلسل قادم يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام — يُعرض في مسرح المنصة أعلى الصفحة بحالة «قريباً» الآن، ثم إعلان الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ ظهراً، والحلقة الأولى في مساء اليوم نفسه.": "The Full Series Announcement is coming Sunday, January 3, 2027 at 20:00 Damascus time — it will show in the platform theater at the top of the page, currently in a «Coming Soon» state; then the Episode 1 Teaser on Wednesday, January 6, 2027 at noon, and Episode 1 that same evening.", "المسلسل ٢٤ حلقة في جزأين (١٢ حلقة في كل جزء)، ومدة كل حلقة عشرون دقيقة. الحلقات حالياً قيد الإنتاج، والإعلان الكامل للمسلسل يُعرض الأحد ٣ كانون الثاني ٢٠٢٧.": "The series is 24 episodes in two parts (12 episodes each), and every episode is twenty minutes. Episodes are currently in production, and the Full Series Announcement airs Sunday, January 3, 2027.", "ريان النور: فتى حارة في السابعة عشرة يحمل آخر «قلب نور» كامل. لا يقوى إلا حين يحمي غيره. ضرباته «نصل الحماية» و«نور الحارة» و«نبض القلب». تجد قصته الكاملة في قسم الشخصيات.": "Rayan al-Noor: a seventeen-year-old neighborhood boy carrying the last complete “Heart of Light”. He is only strong when protecting others. His strikes are “Blade of Protection”, “Light of the Neighborhood”, and “Heartbeat”. You'll find his full story in the Characters section.", "الأمير زين: وريث عرش الظلال ومرآة ريان. عيناه البنفسجيتان علامة نورٍ في داخله لم ينطفئ. لا يصرخ أبداً، وضربته «حكم الظل».": "Prince Zain: heir to the Throne of Shadows and Rayan's mirror. His violet eyes are the mark of a light inside him that never went out. He never shouts, and his strike is “Shadow's Judgment”.", "ميرا السهم: رامية من مدينة ساقطة تنضم في الحلقة الثالثة. سهمها لا يقتل: يشفّي أو يكشف الضعف أو يثبّت الظل.": "Mira the Arrow: an archer from a fallen city who joins in Episode 3. Her arrow does not kill: it heals, exposes weakness, or pins the shadow in place.", "جود الحصن: طباخ الحارة الذي ينضم في الحلقة الرابعة، وطبخه المشحون بالنور يعيد طاقة الطاقم. قاعدته الشهيرة: لا قتال على معدة خاوية.": "Joud the Fortress: the neighborhood cook who joins in Episode 4; his light-charged cooking restores the crew's energy. His famous rule: no fighting on an empty stomach.", "سامي الشرارة: العبقري الصغير الذي ينضم في الحلقة الخامسة مع روبوته نحّاس. يشرح العالم باختراعاته — التي تنفجر أولاً غالباً.": "Sami the Spark: the little genius who joins in Episode 5 with his robot Nahhas. He explains the world through his inventions — which usually explode first.", "الحكيم ناصر: حارس بوابة الحارة السابق وشاهد سقوط الحراس السبعة.": "Hakim Nasser: former guard of the neighborhood gate and witness to the fall of the Seven Guards.", "إمبراطور الكسوف: أول حارس بوابة قاتل للانتقام فابتلعه ظله، ويريد إطفاء شمس العالم. نهايته في القصة ليست القتل بل التحرير.": "The Eclipse Emperor: the first gate guard who fought for revenge until his own shadow swallowed him; he wants to put out the world's sun. His end in the story is not death, but liberation.", "«قائمتي» محفوظة على جهازك، وتُزامَن مع حسابك عند تسجيل الدخول: من المكتبة اضغط زر الحفظ على أي حلقة.": "“My List” is stored on your device and synced with your account when you sign in: in the Library, tap the save button on any episode.", "«قائمتي» محفوظة على جهازك فقط: من المكتبة اضغط زر الحفظ على أي حلقة.": "“My List” is stored on your device only: in the Library, tap the save button on any episode.", "من «الإعدادات» في الشريط السفلي تختار ثيم المنصة من تسعة أجواء (المعتمد: ليلي)، ولون الأيقونات، والطقس، وحجم الخط، وتقليل الحركة — وكلها تُحفظ على جهازك فوراً.": "From “Settings” in the bottom bar you can choose the platform theme from nine moods (the adopted one: Night), the icon color, weather, font size, and reduced motion — all saved on your device instantly.", "تطبيق «Anmie Class» لأندرويد في قسم «تحميل التطبيق» أسفل الصفحة — رابط Google Drive الرسمي.": "The “Anmie Class” Android app is in the “Download the App” section at the bottom of the page — the official Google Drive link.", "جديد المسلسل والمنصة على صفحة «أنمي على طريقتنا» في فيسبوك و@anmie_class على إنستغرام — الروابط في قسم «تابعنا» أسفل الصفحة.": "Series and platform news is on the “Anime Our Way” Facebook page and @anmie_class on Instagram — the links are in the “Follow Us” section at the bottom of the page.", "قيّم الحلقات من لوحة الحلقة في المشغّل (للأعضاء)، وأجب عن «سؤال الحارة» الأسبوعي في قسم الاستطلاع — اختيارك يبقى على جهازك فقط.": "Rate episodes from the episode panel in the player (members), and answer the weekly “Neighborhood Question” in the poll section — your choice stays on your device only.", "قيّم الحلقات من لوحة الحلقة في المشغّل — تقييمك يبقى على جهازك فقط، وعلّق عليها من المنصة التفاعلية. وأجب عن «سؤال الحارة» الأسبوعي في قسم الاستطلاع — اختيارك يبقى على جهازك فقط.": "Rate episodes from the episode panel in the player — your rating stays on your device only, and comment on them from the Interactive Platform. And answer the weekly “Neighborhood Question” in the poll section — your choice stays on your device only.", "من «الإعدادات» في الشريط السفلي تجد قسم الحساب: أنشئ حسابك أو سجّل دخولك لتعلّق وتقيّم وتقترح وتُزامَن قائمتك.": "In “Settings” in the bottom bar you'll find the Account section: create your account or sign in to comment, rate, suggest, and sync your list.", "الحسابات والتعليقات والاقتراحات على المنصة التفاعلية: زرّ الدخول إليها في المسرح وفي قسم «حديث الحارة» وفي «الإعدادات» بالشريط السفلي.": "Accounts, comments, and suggestions live on the Interactive Platform: its entry button is in the Theater, in the “Neighborhood Talk” section, and in “Settings” in the bottom bar.", "ابحث عن حلقة، شخصية، خبر، قسم…": "Search for an episode, character, news, section…", "نص البحث": "Search text", "لا نتائج — جرّب كلمة أخرى.": "No results — try another word.", "شخصية": "Character", "خبر": "News Item", "قسم": "Section", "قسم في المنصة": "A section on the platform", "حلقة": "Episode", "فصل جديد مع كل حلقة": "A New Chapter with Every Episode", "الدفتر الرسمي المرافق للمسلسل: افتحه وتصفّحه صفحة صفحة. كل حلقة تنزل تُفتح صفحتها هنا بأحداثها ورسومها في يوم نزولها نفسه — وما لم ينزل بعد يبقى مقفلاً، فلا حرق أبداً.": "The series' official companion notebook: open it and browse page by page. Each episode's page opens here with its events and artwork on its release day — and what hasn't aired yet stays locked, so no spoilers, ever.", "فتح دفتر نور الشام": "Open the Noor al-Sham Notebook", "غلاف دفتر نور الشام": "Noor al-Sham Notebook cover", "اضغط لفتح الدفتر": "Tap to open the notebook", "السابق": "Previous", "التالي": "Next", "إغلاق الدفتر": "Close Notebook", "عن هذا الدفتر": "About This Notebook", "هذا دفتر «نور الشام: ملوك الظلال» الرسمي، يرافق المسلسل حلقةً بحلقة: في يوم نزول كل حلقة تُفتح صفحتها هنا، فتقرأ أحداثها كما عُرضت وتشاهد رسومها — فصلاً يكتمل باكتمال الموسم.": "This is the official “Noor al-Sham: Shadow Kings” notebook, accompanying the series episode by episode: on each episode's release day, its page opens here, so you can read its events as aired and see its artwork — a volume that completes as the season completes.", "صفحات الحلقات التي لم تنزل بعد مقفلة بمواعيدها؛ لا شيء هنا يسبق عرضه على الشاشة.": "The pages of episodes that haven't aired yet are locked with their dates; nothing here precedes its screening.", "وقبل الفهرس، ثماني صفحات مرسومة بقلم الرصاص العريض على طريقة أوراق الإنتاج اليابانية — خطوط بناء وأسهم حركة وهوامش — فيها دراسات الأبطال السبعة بحركاتهم المميزة المعلنة وأدواتهم، لتتعرّف عليهم قبل أن تبدأ الحكاية.": "And before the index, eight pages drawn in broad pencil in the style of Japanese production sheets — construction lines, motion arrows, and margin notes — with studies of the seven heroes, their announced signature moves, and their tools, so you can meet them before the tale begins.", "أبطال الحكاية": "Heroes of the Tale", "أدوات الأبطال": "The Heroes' Tools", "ضربة الشبرية الذهبية — قوس الحركة يرسم مسار النصل من الكتف حتى الامتداد الكامل.": "The golden shibriya strike — the motion arc traces the blade's path from the shoulder to full extension.", "شدّ القوس إلى آخره — وقفة الرامية الثابتة وخطّ النظر على امتداد السهم.": "The bow drawn to its limit — the archer's steady stance and the line of sight along the arrow.", "درع المقلاة النحاسية مرفوعاً — وقفة الحصن التي لا تتزحزح، وأقواس الصدّ مرسومة أمامه.": "The copper pan-shield raised — the fortress stance that never budges, with blocking arcs drawn before it.", "إشارة الانطلاق لطائرته النحاسية — دوائر الدوّارات ترسم إيقاع طيرانها حولها.": "The launch signal for his brass aircraft — rotor circles draw its flight rhythm around it.", "لهب الظل في الكفّ المرفوعة — تهشير كثيف متقاطع يبني اللهب، وعيناه بدرجة رصاص داكنة واحدة.": "Shadow flame in the raised palm — dense cross-hatching builds the flame, and both his eyes are in a single dark pencil tone.", "وقفة الحكيم متكئاً على عصا الهلال — سكون كامل: لا أسهم حركة حول من لا يحتاجها.": "The sage's stance, leaning on the crescent staff — complete stillness: no motion arrows around one who doesn't need them.", "ظلّ بلا ملامح تحت التاج المكسور وحلقة الكسوف — أثقل تهشير في الدفتر كله.": "A featureless shadow beneath the broken crown and the eclipse ring — the heaviest hatching in the whole notebook.", "دراسات الأدوات بدوائر بنائها: الشبرية، القوس والسهم، الطائرة النحاسية، رأس العصا، المقلاة، والتاج المكسور.": "Tool studies with their construction circles: the shibriya, the bow and arrow, the brass aircraft, the staff head, the pan, and the broken crown.", "فهرس الحلقات — الجزء الأول": "Episode Index — Part One", "فهرس الحلقات — الجزء الثاني": "Episode Index — Part Two", "مفتوح": "Open", "يُفتح مع نزول الحلقة": "Opens when the episode premieres", "أحداث هذه الحلقة ورسومها تصل إلى الدفتر يوم نزولها، لا قبل ذلك.": "This episode's events and artwork reach the notebook on its release day, not before.", "نزلت الحلقة — صفحتها تُنشر في الدفتر قريباً": "The episode is out — its page will be published in the notebook soon", "شاهد الحلقة الآن في مكتبة المنصة، وستجد أحداثها ورسومها هنا فور نشرها.": "Watch the episode now in the platform library, and you'll find its events and artwork here as soon as they're published.", "إلى المكتبة": "To the Library", "أهلاً بك في أنمي كلاس": "Welcome to Anime Class", "أنشئ حسابك لتعلّق وتقيّم وتشارك في حديث الحارة — أو تابع كزائر وتصفّح بحرّيتك الكاملة.": "Create your account to comment, rate, and join the Neighborhood Talk — or continue as a guest and browse freely.", "تصفّح الحلقات والشخصيات والأخبار بحرّيتك الكاملة — وللحساب والتعليق والتقييم انتقل إلى المنصة التفاعلية.": "Browse episodes, characters, and news freely — and for an account, comments, and ratings, head to the Interactive Platform.", "حمّل التطبيق": "Get the App", "متابعة كزائر": "Continue as Guest", "تطبيق «أنمي كلاس» الرسمي لأندرويد — المنصة كاملة في جيبك بنفس الهوية والتجربة.": "The official Anime Class Android app — the whole platform in your pocket, with the same identity and experience.", "أيقونة تطبيق Anmie Class": "Anmie Class app icon", "تحميل التطبيق": "Download the App", "تابعنا": "Follow Us", "المقاطع القصيرة من كل حلقة، والكواليس أولاً بأول، وأسئلة نهاية الحلقات — كلها على قنوات المتابعة:": "Short clips from every episode, behind-the-scenes as it happens, and end-of-episode questions — all on our follow channels:", "أنمي على طريقتنا": "Anime Our Way", "صفحة المسلسل على فيسبوك — الحلقات والمقاطع والكواليس": "The series' Facebook page — episodes, clips, and behind the scenes", "حساب المنصة على إنستغرام — جديد الحلقات والكواليس": "The platform's Instagram account — new episodes and behind the scenes", "بيت «نور الشام: ملوك الظلال» — الحلقات أسبوعياً كل أربعاء ٢٠:٠٠ بتوقيت الشام.": "Home of “Noor al-Sham: Shadow Kings” — episodes weekly every Wednesday at 20:00 Damascus time.", "© ٢٠٢٧ أنمي كلاس — جميع الحقوق محفوظة": "© 2027 Anime Class — All rights reserved", "المنصة التفاعلية — تسجيل الدخول": "Interactive Platform — Sign In", "المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة": "Interactive Platform — Sign-in, comments, and viewing", "المنصة التفاعلية — دخول المجتمع": "Interactive Platform — Community Entry", "انضم إلى حديث الحارة": "Join the Neighborhood Talk", "تسجيل الدخول وإنشاء الحساب، الملف الشخصي والنقاط، إشعارات الأعضاء، تعليقات الحلقات واقتراحاتك — كل خدمات العضوية تعمل على المنصة التفاعلية.": "Sign-in and account creation, profile and points, member notifications, episode comments, and your suggestions — all membership services run on the Interactive Platform.", "حسابك وتعليقاتك على المنصة التفاعلية": "Your account and comments are on the Interactive Platform", "علّق على الحلقات، قيّمها بالنجوم، واقترح ما تحب أن تراه في المنصة — من حسابك على المنصة التفاعلية.": "Comment on episodes, rate them with stars, and suggest what you'd like to see on the platform — from your account on the Interactive Platform.", "هذه الواجهة العامة للتصفّح والمحتوى فقط — لا حسابات ولا بيانات تُجمع هنا.": "This public front is for browsing and content only — no accounts and no data are collected here.", "الإعلان الكامل للمسلسل: الأحد ٣ كانون الثاني ٢٠٢٧": "The Full Series Announcement: Sunday, January 3, 2027", "افتتاحية بوابة الحارة": "The neighborhood gate opening", "قوته في معرفته: حارس ذاكرة البوابات السبع كلها وأسرارها.": "His power lies in his knowledge: keeper of the memory of all Seven Gates and their secrets."};
+  var REV = {};
+  Object.keys(DICT).forEach(function (k) { REV[DICT[k]] = k; });
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  var MONTH_EN = { "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December" };
+  var MONTH_AR = {}, WD_EN = { "الأحد": "Sunday", "الاثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday" }, WD_AR = {};
+  var MEDAL_EN = { "ذهبي": "Gold", "فضي": "Silver", "برونزي": "Bronze" }, MEDAL_AR = {};
+  Object.keys(MONTH_EN).forEach(function (k) { MONTH_AR[MONTH_EN[k]] = k; });
+  Object.keys(WD_EN).forEach(function (k) { WD_AR[WD_EN[k]] = k; });
+  Object.keys(MEDAL_EN).forEach(function (k) { MEDAL_AR[MEDAL_EN[k]] = k; });
+
+  function lang() { return window.__AC2_LANG__ === "en" ? "en" : "ar"; }
+  function digLat(s) { return s.replace(/[٠-٩]/g, function (d) { return String(ARD.indexOf(d)); }); }
+  function digAr(s) { return s.replace(/[0-9]/g, function (d) { return ARD.charAt(+d); }); }
+  function inner(s) { return DICT[s] || s; }
+  function dateAr2En(s) {
+    var m = s.match(/^(\S+?)، (\d+) (\S+) (\d+)$/);
+    if (!m) return s;
+    return (WD_EN[m[1]] || m[1]) + ", " + (MONTH_EN[m[3]] || m[3]) + " " + m[2] + ", " + m[4];
+  }
+  function dateEn2Ar(s) {
+    var m = s.match(/^(\w+), (\w+) (\d+), (\d+)$/);
+    if (!m) return s;
+    return digAr((WD_AR[m[1]] || m[1]) + "، " + m[3] + " " + (MONTH_AR[m[2]] || m[2]) + " " + m[4]);
+  }
+
+  function trAr(raw) {
+    if (Object.prototype.hasOwnProperty.call(DICT, raw)) return DICT[raw];
+    var s = digLat(raw), m;
+    if ((m = s.match(/^الحلقة (\d+)$/))) return "Episode " + m[1];
+    if ((m = s.match(/^الحلقة (\d+) — التقييم والتعليقات$/))) return "Episode " + m[1] + " — Ratings & Comments";
+    if ((m = s.match(/^الحلقة (\d+) — تقييمك$/))) return "Episode " + m[1] + " — Your Rating";
+    if ((m = s.match(/^الحلقة (\d+) — قريباً$/))) return "Episode " + m[1] + " — Coming Soon";
+    if ((m = s.match(/^الحلقة (\d+) — قيد الإنتاج$/))) return "Episode " + m[1] + " — In Production";
+    if ((m = s.match(/^صفحة (\d+) من (\d+)$/))) return "Page " + m[1] + " of " + m[2];
+    if ((m = s.match(/^مفرودة (\d+) من (\d+)$/))) return "Spread " + m[1] + " of " + m[2];
+    if ((m = s.match(/^لوحة (\d+) من (\d+)$/))) return "Plate " + m[1] + " of " + m[2];
+    if ((m = s.match(/^لوحة مرسومة من الحلقة (\d+)$/))) return "A drawn plate from Episode " + m[1];
+    if ((m = s.match(/^(\d+) حلقة محفوظة$/))) return m[1] + " episodes saved";
+    if ((m = s.match(/^(\d+) حلقة قيد المتابعة$/))) return m[1] + " episodes in progress";
+    if ((m = s.match(/^(\d+) حلقة$/))) return m[1] + " episodes";
+    if ((m = s.match(/^(\d+) نقطة$/))) return m[1] + " points";
+    if ((m = s.match(/^(\d+) نقطة · وسام (ذهبي|فضي|برونزي)$/))) return m[1] + " points · " + MEDAL_EN[m[2]] + " Medal";
+    if ((m = s.match(/^أُضيفت الحلقة (\d+) إلى قائمتك$/))) return "Episode " + m[1] + " added to your list";
+    if ((m = s.match(/^أُزيلت الحلقة (\d+) من قائمتك$/))) return "Episode " + m[1] + " removed from your list";
+    if ((m = s.match(/^المتوسط ([\d.]+) من (\d+) تقييم$/))) return "Average " + m[1] + " from " + m[2] + " ratings";
+    if ((m = s.match(/^(\d+) نجوم$/))) return m[1] + " stars";
+    if ((m = s.match(/^حفظ الحلقة (\d+) في قائمتي$/))) return "Save Episode " + m[1] + " to my list";
+    if ((m = s.match(/^أفاتار: (.+)$/))) return "Avatar: " + inner(m[1]);
+    if ((m = s.match(/^عرض تفاصيل (.+)$/))) return "Show details: " + inner(m[1]);
+    if ((m = s.match(/^صورة (.+)$/))) return "Photo of " + inner(m[1]);
+    if ((m = s.match(/^سكتش قلم رصاص: (.+)$/))) return "Pencil sketch: " + inner(m[1]);
+    if ((m = s.match(/^(.+) — دراسة بقلم الرصاص$/))) return inner(m[1]) + " — A Pencil Study";
+    if ((m = s.match(/^يُفتح (.+)$/))) return "Opens " + dateAr2En(m[1]);
+    if ((m = s.match(/^(الإعلان الكامل للمسلسل|إعلان الحلقة الأولى|الحلقة الأولى) يُعرض الآن في مسرح المنصة\.$/))) return (m[1] === "الإعلان الكامل للمسلسل" ? "The Full Series Announcement" : m[1].indexOf("إعلان") === 0 ? "The Episode 1 Teaser" : "Episode 1") + " is now showing in the platform theater.";
+    if ((m = s.match(/^(الإعلان الكامل للمسلسل|إعلان الحلقة الأولى|الحلقة الأولى) (غداً|بعد (\d+) أيام) — (الأحد|الأربعاء) (20:00|12:00 ظهراً) بتوقيت الشام\.$/))) {
+      var what = m[1] === "الإعلان الكامل للمسلسل" ? "The Full Series Announcement" : m[1].indexOf("إعلان") === 0 ? "The Episode 1 Teaser" : "Episode 1";
+      var when = m[2] === "غداً" ? "tomorrow" : "in " + m[3] + " days";
+      return what + " premieres " + when + " — " + (m[4] === "الأحد" ? "Sunday" : "Wednesday") + " at " + (m[5] === "20:00" ? "20:00" : "12:00 noon") + " Damascus time.";
+    }
+    return null;
+  }
+
+  function trEn(raw) {
+    if (Object.prototype.hasOwnProperty.call(REV, raw)) return REV[raw];
+    var s = raw, m;
+    if ((m = s.match(/^Episode (\d+)$/))) return "الحلقة " + digAr(m[1]);
+    if ((m = s.match(/^Episode (\d+) — Ratings & Comments$/))) return "الحلقة " + digAr(m[1]) + " — التقييم والتعليقات";
+    if ((m = s.match(/^Episode (\d+) — Your Rating$/))) return "الحلقة " + digAr(m[1]) + " — تقييمك";
+    if ((m = s.match(/^Episode (\d+) — Coming Soon$/))) return "الحلقة " + digAr(m[1]) + " — قريباً";
+    if ((m = s.match(/^Episode (\d+) — In Production$/))) return "الحلقة " + digAr(m[1]) + " — قيد الإنتاج";
+    if ((m = s.match(/^Page (\d+) of (\d+)$/))) return "صفحة " + digAr(m[1]) + " من " + digAr(m[2]);
+    if ((m = s.match(/^Spread (\d+) of (\d+)$/))) return "مفرودة " + digAr(m[1]) + " من " + digAr(m[2]);
+    if ((m = s.match(/^Plate (\d+) of (\d+)$/))) return "لوحة " + digAr(m[1]) + " من " + digAr(m[2]);
+    if ((m = s.match(/^A drawn plate from Episode (\d+)$/))) return "لوحة مرسومة من الحلقة " + digAr(m[1]);
+    if ((m = s.match(/^(\d+) episodes saved$/))) return digAr(m[1]) + " حلقة محفوظة";
+    if ((m = s.match(/^(\d+) episodes in progress$/))) return digAr(m[1]) + " حلقة قيد المتابعة";
+    if ((m = s.match(/^(\d+) episodes$/))) return digAr(m[1]) + " حلقة";
+    if ((m = s.match(/^(\d+) points$/))) return digAr(m[1]) + " نقطة";
+    if ((m = s.match(/^(\d+) points · (Gold|Silver|Bronze) Medal$/))) return digAr(m[1]) + " نقطة · وسام " + MEDAL_AR[m[2]];
+    if ((m = s.match(/^Episode (\d+) added to your list$/))) return "أُضيفت الحلقة " + digAr(m[1]) + " إلى قائمتك";
+    if ((m = s.match(/^Episode (\d+) removed from your list$/))) return "أُزيلت الحلقة " + digAr(m[1]) + " من قائمتك";
+    if ((m = s.match(/^Average ([\d.]+) from (\d+) ratings$/))) return "المتوسط " + digAr(m[1]) + " من " + digAr(m[2]) + " تقييم";
+    if ((m = s.match(/^(\d+) stars$/))) return digAr(m[1]) + " نجوم";
+    if ((m = s.match(/^Save Episode (\d+) to my list$/))) return "حفظ الحلقة " + digAr(m[1]) + " في قائمتي";
+    if ((m = s.match(/^Avatar: (.+)$/))) return "أفاتار: " + (REV[m[1]] || m[1]);
+    if ((m = s.match(/^Show details: (.+)$/))) return "عرض تفاصيل " + (REV[m[1]] || m[1]);
+    if ((m = s.match(/^Photo of (.+)$/))) return "صورة " + (REV[m[1]] || m[1]);
+    if ((m = s.match(/^Pencil sketch: (.+)$/))) return "سكتش قلم رصاص: " + (REV[m[1]] || m[1]);
+    if ((m = s.match(/^(.+) — A Pencil Study$/))) return (REV[m[1]] || m[1]) + " — دراسة بقلم الرصاص";
+    if ((m = s.match(/^Opens (.+)$/))) return "يُفتح " + dateEn2Ar(m[1]);
+    if ((m = s.match(/^(The Full Series Announcement|The Episode 1 Teaser|Episode 1) is now showing in the platform theater\.$/))) return (m[1] === "The Full Series Announcement" ? "الإعلان الكامل للمسلسل" : m[1].indexOf("Teaser") !== -1 ? "إعلان الحلقة الأولى" : "الحلقة الأولى") + " يُعرض الآن في مسرح المنصة.";
+    if ((m = s.match(/^(The Full Series Announcement|The Episode 1 Teaser|Episode 1) premieres (tomorrow|in (\d+) days) — (Sunday|Wednesday) at (20:00|12:00 noon) Damascus time\.$/))) {
+      var what2 = m[1] === "The Full Series Announcement" ? "الإعلان الكامل للمسلسل" : m[1].indexOf("Teaser") !== -1 ? "إعلان الحلقة الأولى" : "الحلقة الأولى";
+      var when2 = m[2] === "tomorrow" ? "غداً" : "بعد " + digAr(m[3]) + " أيام";
+      return what2 + " " + when2 + " — " + (m[4] === "Sunday" ? "الأحد" : "الأربعاء") + " " + (m[5] === "20:00" ? "٢٠:٠٠" : "١٢:٠٠ ظهراً") + " بتوقيت الشام.";
+    }
+    return null;
+  }
+
+  var AR_LETTER = /[\u0621-\u064A\u066E-\u06D3]/;
+  function conv(v) {
+    if (!v) return null;
+    var t = v.trim();
+    if (!t) return null;
+    var out = lang() === "en" ? trAr(t) : trEn(t);
+    if (out == null) {
+      if (lang() === "en") { if (!AR_LETTER.test(t) && /[٠-٩]/.test(t)) out = digLat(t); }
+      else if (/^[0-9][0-9\s:.,%·+\-–—\/]*$/.test(t)) out = digAr(t);
+    }
+    if (out == null || out === t) return null;
+    return v.replace(t, out);
+  }
+
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1 };
+  function convAttrs(el) {
+    if (!el.getAttribute) return;
+    if (el.closest && el.closest("[data-no-i18n]")) return;
+    ["placeholder", "aria-label", "title", "alt"].forEach(function (a) {
+      if (el.hasAttribute(a)) {
+        var c = conv(el.getAttribute(a));
+        if (c != null) el.setAttribute(a, c);
+      }
+    });
+  }
+  function walk(root) {
+    if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || SKIP[p.tagName]) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest("[data-no-i18n]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = tw.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var c = conv(nodes[i].nodeValue);
+      if (c != null) nodes[i].nodeValue = c;
+    }
+    if (root.nodeType === 1) convAttrs(root);
+    if (root.querySelectorAll) {
+      var els = root.querySelectorAll("[placeholder],[aria-label],[title],[alt]");
+      for (var j = 0; j < els.length; j++) convAttrs(els[j]);
+    }
+  }
+
+  var applying = false, queued = false;
+  function applyPass(root) {
+    if (applying) return;
+    applying = true;
+    try { walk(root || document.body); } catch (e) {}
+    applying = false;
+  }
+  var mo = new MutationObserver(function () {
+    if (applying || queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; applyPass(document.body); });
+  });
+  if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  function paintBtn() {
+    var b = document.getElementById("lang-btn"), t = document.getElementById("lang-btn-txt");
+    if (!b) return;
+    var en = lang() === "en";
+    if (t) t.textContent = en ? "عربي" : "EN";
+    b.setAttribute("aria-label", en ? "التبديل إلى العربية" : "Switch to English");
+  }
+  function paintSeg() {
+    var btns = document.querySelectorAll('.seg[data-seg="ac2_lang"] button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-v") === lang());
+  }
+  function setLang(l) {
+    try { localStorage.setItem("ac2_lang", JSON.stringify(l)); } catch (e) {}
+    window.__AC2_LANG__ = l;
+    var h = document.documentElement;
+    h.setAttribute("lang", l === "en" ? "en" : "ar");
+    h.setAttribute("dir", l === "en" ? "ltr" : "rtl");
+    h.setAttribute("data-lang", l);
+    document.title = l === "en" ? "Anime Class — Noor al-Sham: Shadow Kings" : "أنمي كلاس — نور الشام: ملوك الظلال | Anime Class";
+    paintBtn(); paintSeg();
+    if (window.AC2 && window.AC2.syncSettingsUI) { try { window.AC2.syncSettingsUI(); } catch (e) {} }
+    applyPass(document.body);
+  }
+  if (window.AC2) window.AC2.setLang = setLang;
+
+  var lb = document.getElementById("lang-btn");
+  if (lb) lb.addEventListener("click", function () { setLang(lang() === "en" ? "ar" : "en"); });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest('.seg[data-seg="ac2_lang"] button') : null;
+    if (b) { var v = b.getAttribute("data-v"); if (v && v !== lang()) setLang(v); }
+  });
+
+  paintBtn(); paintSeg();
+  if (lang() === "en") {
+    document.title = "Anime Class — Noor al-Sham: Shadow Kings";
+    applyPass(document.body);
+  }
+})();
+</script>
+
+
+<script>
+/* ================= نغمات المنصة: عائلة توقيع صوتية — لا تشغيل تلقائي أبداً، تُحمَّل كسولاً عند أول تشغيل فعلي ================= */
+(function () {
+  "use strict";
+  var A = window.AC2; if (!A) return;
+  var FILES = { signature: "assets/tones/ac-signature.mp3", notify: "assets/tones/ac-notify.mp3", success: "assets/tones/ac-success.mp3", welcome: "assets/tones/ac-welcome.mp3" };
+  var cache = {}, lastPlay = {}, welcomed = false;
+  function enabled() { return !!A.lsGet("ac2_tones", false); }
+  function play(name) {
+    if (!enabled() || !FILES[name]) return false;
+    var now = Date.now(), gap = name === "notify" ? 20000 : 4000;
+    if (lastPlay[name] && now - lastPlay[name] < gap) return false;
+    lastPlay[name] = now;
+    try {
+      var a = cache[name];
+      if (!a) { a = new Audio(); a.src = FILES[name]; cache[name] = a; }
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  var TIER_RANK = { bronze: 1, silver: 2, gold: 3 };
+  function badgeCheck(cls) {
+    var rank = TIER_RANK[cls] || 0, raw = null;
+    try { raw = localStorage.getItem("ac2_badge_seen"); } catch (e) {}
+    if (raw === null) { try { localStorage.setItem("ac2_badge_seen", String(rank)); } catch (e) {} return; }
+    if (rank > (parseInt(raw, 10) || 0)) {
+      try { localStorage.setItem("ac2_badge_seen", String(rank)); } catch (e) {}
+      play("success");
+    }
+  }
+  A.tones = { play: play, badgeCheck: badgeCheck, enabled: enabled };
+  /* نغمة الترحيب: مرة واحدة، عند أول تفاعل فعلي من المستخدم، وفقط إن كانت النغمات مفعّلة */
+  function welcomeOnce() { if (!welcomed && play("welcome")) welcomed = true; }
+  document.addEventListener("pointerdown", welcomeOnce);
+  document.addEventListener("keydown", welcomeOnce);
+  /* معاينة التوقيع: تفعيل مفتاح النغمات من الإعدادات يُسمِع نغمة التوقيع مرة واحدة كمثال */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest('[data-sw="ac2_tones"]') : null;
+    if (!b) return;
+    setTimeout(function () { if (enabled()) play("signature"); }, 80);
+  });
 })();
 </script>
 </body>
