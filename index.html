@@ -2,10 +2,18 @@
 <html lang="ar" dir="rtl" data-theme="night" data-accent="black">
   <head>
     <meta charset="utf-8" />
+    <script>
+      /* كشف تطبيقنا نفسه: من يتصفّح من داخل تطبيق «أنمي كلاس» (لاحقة
+         AnimeClassApp في User-Agent) لا يرى أي عنصر «تحميل التطبيق»
+         إطلاقاً — فقد حمّله أصلاً. يُضبط الصنف هنا مبكراً قبل أي رسم. */
+      if (/AnimeClassApp/.test(navigator.userAgent || "")) {
+        document.documentElement.classList.add("ac-ownapp");
+      }
+    </script>
 <meta name="google-site-verification" content="Zpv-RfkSFHEDZd9iAFFLpZVq3DWKFEv1OrpEDS3BvyM" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#070b16" />
+    <meta name="theme-color" content="#0d0619" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="icon" href="data:," />
     <!-- تثبيت الويب (PWA): ملف التعريف وأيقوناته — بلا أي برمجية خدمة،
@@ -25,6 +33,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://animeclass.github.io/" />
     <meta property="og:image" content="https://animeclass.github.io/assets/coming-poster.jpg" />
+    <meta property="og:image:alt" content="بوستر مسلسل نور الشام: ملوك الظلال — أنمي كلاس" />
     <meta property="og:locale" content="ar_AR" />
     <meta property="og:site_name" content="أنمي كلاس" />
     <!-- Twitter Card -->
@@ -56,6 +65,94 @@
         }
       ]
     }
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://animeclass.github.io/#org",
+      "name": "أنمي كلاس",
+      "url": "https://animeclass.github.io/",
+      "logo": "https://animeclass.github.io/assets/logo.webp",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61595306292517",
+        "https://www.instagram.com/anmie_class/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ar",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو مسلسل «نور الشام: ملوك الظلال»؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسلسل أنمي أصلي تدور أحداثه في مدن الشام: ريان، فتى حارة يحمل آخر «قلب نور» كامل، يواجه مع طاقمه إمبراطور الكسوف وملوك الظلال السبعة الذين يريدون إطفاء شمس العالم. والخير ينتصر في النهاية بالرحمة لا بالإبادة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "متى تُعرض الحلقات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إعلان الحلقة الأولى يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، والحلقات أسبوعياً كل أربعاء الساعة ٢٠:٠٠ بتوقيت الشام."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم عدد الحلقات وكم مدة كل حلقة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "٢٤ حلقة في جزأين: الجزء الأول «بوابة الحارة» (١٢ حلقة) والجزء الثاني «حرب ملوك الظلال» (١٢ حلقة)، ومدة كل حلقة عشرون دقيقة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بأي لغة الحوار والترجمة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الحوار باليابانية كاملة، مع ترجمة عربية كبيرة وواضحة مرافقة لكل مشهد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أين أتابع جديد المسلسل والمنصة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عبر صفحة «أنمي على طريقتنا» على فيسبوك و@anmie_class على إنستغرام — الروابط في قسم «تابعنا» أسفل الصفحة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي بوابات النور السبع؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بوابات كانت توزّع نور الشمس على مدن الشام: بوابة الحارة، وبوابة سوق النحاسين، وبوابة المدينة الساقطة، وبوابة خان القوافل، وبوابة الجزر الطافية، وبوابة المدينة بلا أسماء، وبوابة عاصمة الكسوف."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "من هم ملوك الظلال؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حرّاس بوابات سابقون قاتلوا للانتقام فابتلعهم الظل، فصار كل واحد منهم ملك ظل يحرس بوابة مغلقة — وكل ملك مرآة مستقبل محتمل لأحد أبطال الطاقم لو اختار الانتقام."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "متى يُعرض إعلان الحلقة الأولى؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يُعرض إعلان الحلقة الأولى في مسرح المنصة يوم الأحد ٣ كانون الثاني ٢٠٢٧ الساعة ٢٠:٠٠ بتوقيت الشام، والحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ في التوقيت نفسه، ثم تستمر الحلقات أسبوعياً كل أربعاء."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
     <script>
       /* توجيه متصفحات التطبيقات الداخلية إلى كروم: الكشف محلي من وكيل
@@ -962,6 +1059,13 @@
       [data-theme="dawn"] .app-dl-btn, [data-theme="sand"] .app-dl-btn, [data-theme="pearl"] .app-dl-btn { color: #fff; }
       .app-dl-info { margin: 0; color: var(--gold2); font-weight: 700; font-size: .93rem; }
 
+      /* ——— داخل تطبيقنا نفسه (صنف ac-ownapp): تُخفى كل عناصر «تحميل
+         التطبيق» تماماً: قسم الإعدادات، وقسم الدرج، وزر نافذة الترحيب.
+         أزرار الترحيب عمود مرن بفجوات، فإخفاء الزر الأوسط لا يترك فراغاً. */
+      html.ac-ownapp #set-app-group,
+      html.ac-ownapp .app-dl-sec,
+      html.ac-ownapp #welcome-app { display: none !important; }
+
       /* ——— المنصة التفاعلية: دعوة بارزة بهوية المنصة (زمردي/ذهبي) ——— */
       .hero-live {
         display: inline-flex; align-items: center; gap: 11px; min-height: 56px; padding: 13px 30px;
@@ -1261,6 +1365,7 @@
         radial-gradient(1200px 560px at 50% -140px, color-mix(in srgb, var(--violet) 24%, transparent), transparent 64%),
         radial-gradient(880px 460px at 88% 20%, rgba(47,232,200,.10), transparent 60%),
         radial-gradient(1000px 620px at 8% 88%, color-mix(in srgb, var(--violet) 12%, transparent), transparent 62%),
+        radial-gradient(1050px 520px at 50% 100%, rgba(47,232,200,.13), transparent 62%),
         linear-gradient(180deg, var(--bg2), var(--bg) 380px); background-color: var(--bg); }
 
       /* المسرح: هالة بنفسجية أعمق ولمسة فيروزية جانبية */
@@ -1345,6 +1450,115 @@
         html[data-theme="night"] .g-chip, html[data-theme="night"] .hero-alt,
         html[data-theme="night"] .cd-cell, html[data-theme="night"] .wx-chip { background: rgba(20,10,44,.78); }
       }
+
+      /* ============================================================
+         تدقيق الاندماجي (٢٠٢٦-١٢-٢٧): سدّ فجوات النموذج المرجعي —
+         ذوبان البوستر نحو البنفسجي، إطار ذهبي بزوايا هندسية حول
+         المسرح، زر تشغيل دائري بحلقة نيون متدرّجة، زر «تصفّح
+         الحلقات» بتدرّج بنفسجي، جرس دائري زجاجي بشارة قرمزية،
+         أفاتارات دائرية بحلقات ذهبية، شريط سفلي كبسولة عائمة،
+         توهج بطاقة الحلقة الأولى، وشريط تقدّم على بطاقات الحلقات.
+         كل القواعد مقصورة على الثيم الاندماجي («ليلي») عدا عناصر
+         البطل العامة الآمنة لكل الثيمات (المسرح داكن فيها جميعاً).
+         ============================================================ */
+
+      /* سطر العنوان اللاتيني الصغير تحت العنوان الذهبي */
+      .theater-sec .series-lat { text-align: center; margin: 2px 0 0; color: var(--gold2); font-size: .8rem; font-weight: 700; letter-spacing: .42em; text-indent: .42em; opacity: .85; }
+
+      /* وصف البطل مع «المزيد»: قصّ سطرين لا يُفعّله إلا السكربت عند الحاجة */
+      .series-log.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .series-log-more { display: block; margin: 0 auto 12px; background: none; border: 0; color: var(--gold2); font-weight: 700; font-size: .92rem; min-height: 40px; padding: 6px 12px; }
+      .series-log-more[hidden] { display: none !important; }
+      .series-log-more:hover { text-decoration: underline; }
+
+      /* زر مشاركة دائري زجاجي في صف أزرار البطل */
+      .hero-share { flex: none; width: 56px; height: 56px; min-height: 56px; padding: 0; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(9,14,26,.5); color: #f2f6fc; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+        backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+        transition: transform .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease); }
+      .hero-share:hover { border-color: var(--gold); }
+      .hero-share:active { transform: scale(.96); }
+      .hero-share.ok { border-color: var(--emerald); color: var(--emerald); }
+
+      /* شريط تقدّم العضو على بطاقة الحلقة (يُملأ من الموجة ب في نسخة المنصة التفاعلية) */
+      .ep-prog { height: 6px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+      .ep-prog i { display: block; height: 100%; width: 0; background: var(--emerald); border-radius: 99px; }
+
+      /* ——— الاندماجي فقط ——— */
+      /* ذوبان البوستر نحو بنفسجي المنتصف بدل الأسود السينمائي */
+      html[data-theme="night"] .hero-art::after { background:
+        linear-gradient(180deg, rgba(13,6,25,.66) 0%, rgba(13,6,25,.42) 26%, rgba(13,6,25,.40) 48%, rgba(13,6,25,.86) 76%, #0d0619 100%),
+        radial-gradient(95% 62% at 50% 26%, transparent 40%, rgba(13,6,25,.55) 100%); }
+
+      /* إطار ذهبي هندسي رفيع بزخارف زوايا حول قسم المسرح كله (نفس تقنية زوايا المسرح الداخلية) */
+      html[data-theme="night"] .theater-sec::before { content: ""; position: absolute; inset: 12px; z-index: 1; pointer-events: none; opacity: .9;
+        border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); border-radius: 20px; background-repeat: no-repeat;
+        background:
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 30px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 2px 30px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 30px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 2px 30px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 30px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 2px 30px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 30px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 2px 30px; }
+
+      /* زر التشغيل الرئيسي: دائرة عملاقة بحلقة نيون متدرّجة (سماوي ← بنفسجي ← وردي) */
+      html[data-theme="night"] .hero-play { position: relative; flex-direction: column; justify-content: center; gap: 1px;
+        width: 98px; height: 98px; min-height: 98px; padding: 0; border-radius: 50%; color: #fdf7ea;
+        background: linear-gradient(#1d0e40, #150830) padding-box,
+          conic-gradient(from 210deg, #22d3ee, #a06bff, #ff4dd2, #22d3ee) border-box;
+        border: 3px solid transparent;
+        box-shadow: 0 0 22px -2px rgba(160,107,255,.8), 0 0 48px -8px rgba(34,211,238,.6),
+          0 18px 40px -14px rgba(0,0,0,.8), inset 0 0 20px rgba(160,107,255,.30); }
+      html[data-theme="night"] .hero-play:hover { filter: brightness(1.1);
+        box-shadow: 0 0 30px 0 rgba(160,107,255,.9), 0 0 60px -6px rgba(255,77,210,.55),
+          0 20px 44px -14px rgba(0,0,0,.8), inset 0 0 22px rgba(160,107,255,.40); }
+      html[data-theme="night"] .hero-play svg { width: 38px; height: 38px; }
+      html[data-theme="night"] .hero-play .hp-cap { font-size: .8rem; line-height: 1.2; }
+
+      /* زر «تصفّح الحلقات»: كبسولة التدرّج البنفسجي الأساسية كما في النموذج */
+      html[data-theme="night"] .hero-alt { background: linear-gradient(135deg, #7a4fe0, #a06bff);
+        border-color: color-mix(in srgb, var(--violet) 65%, transparent); color: #fff;
+        box-shadow: 0 14px 32px -12px rgba(122,79,224,.75), inset 0 1px 0 rgba(255,255,255,.28); }
+      html[data-theme="night"] .hero-alt:hover { background: linear-gradient(135deg, #875cf0, #ac7dff); border-color: var(--violet); }
+      html[data-theme="night"] .hero-share { background: rgba(22,11,48,.5); }
+
+      /* الجرس: زر دائري زجاجي + شارة قرمزية كما في النموذج */
+      html[data-theme="night"] .ac-bell { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
+        align-items: center; justify-content: center;
+        background: rgba(22,11,48,.55); border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--line));
+        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+      html[data-theme="night"] .ac-bell-badge { background: linear-gradient(90deg, #c21746, #e8255c); color: #fff;
+        top: -3px; inset-inline-start: -3px; box-shadow: 0 3px 10px -2px rgba(232,37,92,.7); }
+
+      /* بطاقة الحلقة الأولى: إطار بنفسجي متوهّج (العرض الأول القادم) */
+      html[data-theme="night"] .ep-card[data-ep="1"] { border-color: color-mix(in srgb, var(--violet) 78%, var(--line));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--violet) 55%, transparent), 0 0 28px -6px color-mix(in srgb, var(--violet) 70%, transparent),
+          0 14px 34px -18px var(--shadow), inset 0 1px 0 rgba(255,244,214,.10); }
+
+      /* أفاتارات الشخصيات: دائرية بحلقة ذهبية متدرّجة وتوهج بنفسجي خفيف */
+      html[data-theme="night"] .char-card img { border-radius: 50%; width: min(148px, 78%); margin-inline: auto;
+        padding: 3px; border: 2px solid transparent;
+        background: conic-gradient(from 210deg, var(--gold2), var(--gold), var(--violet), var(--gold2)) border-box;
+        box-shadow: 0 0 18px -4px color-mix(in srgb, var(--violet) 55%, transparent); }
+
+      /* الشريط السفلي: كبسولة زجاج مُثلج عائمة، والتبويب النشط كبسولة بنفسجية بنقطة مؤشر بيضاء */
+      @media (max-width: 860px) {
+        html[data-theme="night"] .tabbar { inset-inline: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+          border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line)); border-radius: 28px; overflow: hidden;
+          background: rgba(24,12,52,.72); -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35);
+          box-shadow: 0 18px 44px -12px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,244,214,.10); padding-bottom: 0; }
+        html[data-theme="night"] .tabbar::before { display: none; }
+        html[data-theme="night"] .tabbar .tab { min-height: 60px; }
+        html[data-theme="night"] .tabbar .tab.on { background: linear-gradient(135deg, #7a4fe0, #a06bff); color: #fff;
+          border-radius: 21px; margin: 6px 5px; box-shadow: 0 8px 20px -8px rgba(122,79,224,.85); }
+        html[data-theme="night"] .tabbar .tab.on svg { filter: none; }
+        html[data-theme="night"] .tabbar .tab.on::after { top: auto; bottom: 3px; width: 5px; height: 5px; border-radius: 50%;
+          background: #fff; clip-path: none; }
+        html[data-theme="night"] .tune-chip { bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), 0px)); }
+      }
     </style>
     <style>
       /* ——— المجتمع والعضوية (تحسين تدريجي: لا يظهر إلا عند توفر الخلفية) ——— */
@@ -1422,9 +1636,81 @@
       .ep-panel-close { background: none; border: 1px solid var(--line); color: var(--ink);
         border-radius: 10px; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer; }
       .sugg-item { border-inline-start: 3px solid var(--emerald); padding: 4px 10px; margin: 8px 0; color: var(--muted); }
-    </style>
+    
+      /* ===== التحديث الضخم ٢٠٢٦-١٢-٢٧: بحث فوري، تنظيم أذكى، حالات مصممة، وصول ===== */
+      :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+      .skip-link { position: fixed; top: -60px; inset-inline-start: 16px; z-index: 400; background: var(--panel); color: var(--ink); border: 1px solid var(--gold); border-radius: 999px; padding: 9px 18px; font-size: .92rem; text-decoration: none; transition: top .2s ease; box-shadow: var(--card-shadow); }
+      .skip-link:focus-visible { top: 12px; }
+      .ac-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      /* شريط التنقل السريع داخل الرئيسية */
+      .quick-nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px auto 10px; }
+      .qn-chip { display: inline-flex; align-items: center; gap: 7px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 15px; font-size: .9rem; cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
+      .qn-chip:hover { border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); transform: translateY(-1px); }
+      .qn-chip .ac-ic { color: var(--gold); }
+      /* ملخص «جديد منذ زيارتك الأخيرة» */
+      .slv-strip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, #fff 3%), var(--panel)); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-radius: var(--r-lg); padding: 13px 16px; margin: 0 auto 14px; box-shadow: var(--card-shadow); }
+      .slv-strip[hidden] { display: none; }
+      .slv-dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 4px color-mix(in srgb, #e5484d 18%, transparent); }
+      .slv-strip p { margin: 0; flex: 1 1 220px; font-size: .95rem; }
+      .slv-x { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; width: 30px; height: 30px; cursor: pointer; line-height: 1; }
+      .news-card.is-new { border-color: color-mix(in srgb, #e5484d 55%, var(--line)); }
+      .new-badge { display: inline-block; background: #e5484d; color: #fff; border-radius: 999px; padding: 1px 9px; font-size: .72rem; margin-inline-start: 8px; vertical-align: middle; }
+      /* توصيات «مختارات لك» */
+      .reco-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .reco-card { text-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: border-color .25s ease, transform .25s ease; font: inherit; }
+      .reco-card:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); transform: translateY(-2px); }
+      .reco-tag { align-self: flex-start; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 999px; padding: 1px 10px; font-size: .74rem; }
+      .reco-card b { font-size: 1.02rem; }
+      .reco-card small { color: color-mix(in srgb, var(--ink) 68%, transparent); font-size: .85rem; line-height: 1.6; }
+      /* وميض الهدف بعد التنقل من البحث/التوصيات */
+      .ac-flash { animation: acFlash 1.7s ease both; }
+      @keyframes acFlash { 0%, 100% { box-shadow: var(--card-shadow); } 25%, 65% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 75%, transparent), var(--card-shadow); } }
+      html[data-motion="reduce"] .ac-flash, html.fx-scroll .ac-flash { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .ac-flash { animation: none; } }
+      /* عدّاد في وضع «أقل من ساعة» */
+      .cd-box.cd-urgent .cd-cell { border-color: color-mix(in srgb, var(--gold) 80%, transparent); animation: cdPulse 1.6s ease-in-out infinite; }
+      @keyframes cdPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); } 50% { box-shadow: 0 0 22px 2px color-mix(in srgb, var(--gold) 45%, transparent); } }
+      html[data-motion="reduce"] .cd-box.cd-urgent .cd-cell, html.fx-scroll .cd-box.cd-urgent .cd-cell { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .cd-box.cd-urgent .cd-cell { animation: none; } }
+      .cd-box.cd-urgent .cd-label { color: var(--gold); }
+      /* نافذة البحث الفوري */
+      .search-ov { position: fixed; inset: 0; z-index: 350; display: flex; align-items: flex-start; justify-content: center; padding: 9vh 14px 14px; }
+      .search-ov[hidden] { display: none; }
+      .search-scrim { position: absolute; inset: 0; background: rgba(3, 4, 10, .66); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+      .search-box { position: relative; width: min(620px, 100%); background: var(--panel); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-radius: 20px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); padding: 14px; animation: ac-view-in .25s var(--ease) both; }
+      html[data-motion="reduce"] .search-box { animation: none; }
+      .search-in-row { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 14px; padding: 4px 8px 4px 12px; background: color-mix(in srgb, var(--panel) 80%, #000 6%); }
+      .search-in-row .ac-ic { color: var(--gold); flex: 0 0 auto; }
+      .search-in-row input { flex: 1 1 auto; min-width: 0; background: none; border: 0; color: var(--ink); font: inherit; font-size: 1.02rem; padding: 9px 2px; }
+      .search-in-row input:focus { outline: none; }
+      .search-in-row:focus-within { border-color: var(--gold); }
+      .search-x { flex: 0 0 auto; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 1.05rem; line-height: 1; }
+      .search-results { margin-top: 10px; max-height: 52vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+      .search-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; background: none; border: 1px solid transparent; border-radius: 12px; padding: 9px 11px; color: var(--ink); cursor: pointer; font: inherit; }
+      .search-item:hover, .search-item.sel { background: color-mix(in srgb, var(--gold) 10%, transparent); border-color: color-mix(in srgb, var(--gold) 35%, var(--line)); }
+      .search-tag { flex: 0 0 auto; background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold); border-radius: 999px; padding: 1px 9px; font-size: .72rem; }
+      .search-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .search-s { flex: 0 0 auto; color: color-mix(in srgb, var(--ink) 60%, transparent); font-size: .8rem; }
+      .search-empty { text-align: center; padding: 22px 12px; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+      .search-empty b { display: block; color: var(--ink); margin-bottom: 5px; font-size: 1rem; }
+      .search-hint { margin: 10px 2px 0; text-align: center; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: .78rem; }
+      /* هيكل تحميل شيمر لصور البطاقات والمشغّل */
+      .ac-img { opacity: 0; transition: opacity .45s ease; background: linear-gradient(100deg, color-mix(in srgb, var(--panel) 70%, #fff 4%) 40%, color-mix(in srgb, var(--panel) 55%, #fff 10%) 50%, color-mix(in srgb, var(--panel) 70%, #fff 4%) 60%); background-size: 200% 100%; animation: acShimmer 1.3s linear infinite; }
+      .ac-img.ld { opacity: 1; animation: none; background: none; }
+      @keyframes acShimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+      html[data-motion="reduce"] .ac-img, html.fx-scroll .ac-img { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .ac-img { animation: none; } }
+      #player-wrap.is-loading { position: relative; }
+      #player-wrap.is-loading::after { content: "جارٍ تجهيز المشغّل…"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font-size: .95rem; z-index: 3; }
+      /* أزرار إعادة ضبط المجموعات وملحوظات الإعدادات الجديدة */
+      .set-grp-reset { margin: 2px 0 10px; font-size: .82rem; padding: 5px 12px; }
+      .set-grp-reset.armed { border-color: #e5484d; color: #e5484d; }
+      /* استقرار تخطيط إضافي للأقسام الطويلة تحت خط الطيّ */
+      #community, #faq, #follow { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+</style>
   </head>
   <body>
+    <a class="skip-link" href="#theater">تخطَّ إلى المسرح والمحتوى</a>
 
     <!-- شريط توجيه كروم: مخفي افتراضياً، ولا يظهر إلا داخل متصفحات التطبيقات الداخلية (صنف ac-inapp من سكربت الكشف) -->
     <div class="chrome-bar" id="chrome-bar" role="region" aria-label="الفتح في متصفح كروم">
@@ -1452,6 +1738,7 @@
         <button class="navbtn view-link" data-view="interactive" data-scroll="poll">سؤال الحارة</button>
         <button class="navbtn view-link" data-view="news">الأخبار والأسئلة</button>
         <span class="spacer"></span>
+        <button class="navbtn" id="search-btn" type="button" data-open-search aria-label="بحث في المنصة — حلقات وشخصيات وأخبار"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
         <span class="studio-mark"><span class="dam-star" style="width:11px;height:11px" aria-hidden="true"></span><span class="brand-sub-lat">Studio</span> شامي</span>
       </div>
     </header>
@@ -1490,8 +1777,10 @@
         </div>
         <div class="badge-row"><span class="show-badge">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span></div>
         <h1 class="series-title">نور الشام: ملوك الظلال</h1>
+        <p class="series-lat" lang="en" dir="ltr">NOOR AL-SHAM : SHADOW KINGS</p>
         <p class="series-sub">シャームの光 ―影の王たち―</p>
-        <p class="series-log">فتى حارة فقير لا يقوى إلا حين يحمي غيره، في وجه إمبراطور يريد إطفاء شمس العالم. مسلسل أنمي أصلي من جزأين و٢٤ حلقة، بحوار ياباني وترجمة عربية كبيرة واضحة.</p>
+        <p class="series-log" id="series-log">فتى حارة فقير لا يقوى إلا حين يحمي غيره، في وجه إمبراطور يريد إطفاء شمس العالم. مسلسل أنمي أصلي من جزأين و٢٤ حلقة، بحوار ياباني وترجمة عربية كبيرة واضحة.</p>
+        <button class="series-log-more" id="series-log-more" type="button" hidden aria-expanded="false" aria-controls="series-log">المزيد</button>
 
         <div class="hero-chips" aria-label="تصنيفات المسلسل وحقائقه">
           <span class="g-chip"><i aria-hidden="true"></i>أكشن</span>
@@ -1504,9 +1793,10 @@
         </div>
 
         <div class="hero-cta">
-          <button class="hero-play" id="hero-play" type="button"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.4v7.2L16.2 12z"/></svg>قريباً</button>
+          <button class="hero-play" id="hero-play" type="button"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.4v7.2L16.2 12z"/></svg><span class="hp-cap">قريباً</span></button>
           <a class="hero-live" href="https://animeclass.rf.gd/" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة</a>
           <button class="hero-alt" id="hero-episodes" type="button"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>تصفّح الحلقات</button>
+          <button class="hero-share" id="hero-share" type="button" aria-label="مشاركة المنصة"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 10.59l6.82-4.18M8.59 13.41l6.82 4.18"/></svg></button>
         </div>
 
         <div class="cd-box" id="cd-box">
@@ -1540,6 +1830,23 @@
     <div class="mosaic" aria-hidden="true"></div>
 
     <!-- المالك -->
+    <div class="wrap">
+      <nav class="quick-nav" aria-label="تنقل سريع داخل المنصة">
+        <button class="qn-chip view-link" type="button" data-view="library" data-scroll="library">مكتبة الحلقات</button>
+        <button class="qn-chip view-link" type="button" data-view="characters" data-scroll="characters">الشخصيات</button>
+        <button class="qn-chip view-link" type="button" data-view="news" data-scroll="news">الأخبار</button>
+        <button class="qn-chip view-link" type="button" data-view="interactive" data-scroll="poll">سؤال الحارة</button>
+        <button class="qn-chip view-link" type="button" data-view="news" data-scroll="faq">الأسئلة الشائعة</button>
+        <button class="qn-chip view-link" type="button" data-view="settings" data-scroll="settings">الإعدادات</button>
+      </nav>
+      <div class="slv-strip" id="slv-strip" hidden>
+        <span class="slv-dot" aria-hidden="true"></span>
+        <p id="slv-txt"></p>
+        <button class="chip-btn" type="button" id="slv-go">عرض الأخبار</button>
+        <button class="slv-x" type="button" id="slv-x" aria-label="إخفاء ملخص الجديد">×</button>
+      </div>
+    </div>
+
     <section class="block home-sec" id="owner">
       <div class="wrap">
         <div class="sec-head"><svg class="star-ic" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d9a94f" stroke-width="6"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g></svg><h2>المالك</h2><span class="sec-count">مؤسس المنصة</span></div>
@@ -1561,6 +1868,14 @@
       </div>
     </section>
 
+
+    <section class="block home-sec" id="reco-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head"><svg class="star-ic" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d9a94f" stroke-width="6"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g></svg><h2>مختارات لك</h2></div>
+        <p class="sec-desc">اقتراحات مبنية على نشاطك على هذا الجهاز فقط — أكمل من حيث توقفت، واكتشف شخصية جديدة.</p>
+        <div class="reco-row" id="reco-row"></div>
+      </div>
+    </section>
 
     </div>
     <div class="view" id="view-library">
@@ -1732,6 +2047,7 @@
 
         <div class="set-group">
           <h3>المظهر والثيمات</h3>
+          <button class="chip-btn set-grp-reset" type="button" data-grp-reset="appearance">إعادة ضبط هذه المجموعة</button>
           <div class="set-row stack">
             <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span><div class="set-meta"><b>ثيم المنصة</b><small>جوّ الألوان العام للمنصة — يُحفظ اختيارك على جهازك.</small></div></div>
             <div class="set-ctl">
@@ -1768,6 +2084,7 @@
 
         <div class="set-group">
           <h3>الأيقونات</h3>
+          <button class="chip-btn set-grp-reset" type="button" data-grp-reset="icons">إعادة ضبط هذه المجموعة</button>
           <div class="set-row">
             <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg></span>
             <div class="set-meta"><b>لون الأيقونات</b><small>لون أيقونات التنقّل والإعدادات والأزرار في المنصة كلها.</small></div>
@@ -1809,6 +2126,7 @@
 
         <div class="set-group">
           <h3>الخلفية والطقس</h3>
+          <button class="chip-btn set-grp-reset" type="button" data-grp-reset="bg">إعادة ضبط هذه المجموعة</button>
           <div class="set-row">
             <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.7a4.1 4.1 0 0 0 .7-8.13A6.1 6.1 0 0 0 5.6 11.6 3.6 3.6 0 0 0 7 18.5z"/></svg></span>
             <div class="set-meta"><b>الطقس على الشاشة</b><small>طبقة خفيفة لا تعيق النقر، وتتوقف تلقائياً أثناء تشغيل الفيديو.</small></div>
@@ -1880,6 +2198,7 @@
 
         <div class="set-group">
           <h3>الصوت</h3>
+          <button class="chip-btn set-grp-reset" type="button" data-grp-reset="sound">إعادة ضبط هذه المجموعة</button>
           <div class="set-row stack">
             <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg></span><div class="set-meta"><b>نغمة المنصة</b><small>لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</small></div></div>
             <div class="set-ctl">
@@ -1890,6 +2209,7 @@
 
         <div class="set-group">
           <h3>القراءة والحركة</h3>
+          <button class="chip-btn set-grp-reset" type="button" data-grp-reset="reading">إعادة ضبط هذه المجموعة</button>
           <div class="set-row">
             <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5v-2h15v2M12 4.5v15M8.8 19.5h6.4"/></svg></span>
             <div class="set-meta"><b>حجم الخط</b><small>حجم نصوص المنصة على الشاشة.</small></div>
@@ -1937,11 +2257,16 @@
         <div class="set-group">
           <h3>بياناتي على هذا الجهاز</h3>
           <p class="set-note" style="margin:0 0 4px" id="set-mylist-info">في قائمتك حالياً ٠ حلقات محفوظة على هذا الجهاز.</p>
+          <p class="set-note" style="margin:0 0 4px" id="set-perf-info">أداء هذا الجهاز: يُقاس زمن تحميل الصفحة محلياً ويظهر هنا بعد اكتمال التحميل.</p>
           <div class="set-actions">
             <button class="chip-btn" id="set-clear-mylist">مسح قائمتي</button>
             <button class="chip-btn" id="set-reset-all">إعادة تعيين كل الإعدادات</button>
+            <button class="chip-btn" id="set-export">تصدير إعداداتي (ملف)</button>
+            <label class="chip-btn" for="set-import-file" style="cursor:pointer">استيراد إعداداتي</label>
+            <input type="file" id="set-import-file" accept="application/json,.json" hidden />
             <button class="chip-btn danger" id="set-clear-data">مسح كل البيانات المحلية</button>
           </div>
+          <p class="set-note">اختصارات لوحة المفاتيح (للحاسوب): «/» أو Ctrl+K للبحث الفوري، الأرقام ١–٦ للتنقل بين أقسام المنصة، حرف T للمسرح، وEsc لإغلاق النوافذ.</p>
           <p class="set-note">المسح وإعادة التعيين يخصان هذا الجهاز فقط، ولا يمسّان المنصة ولا أي حساب لك في أي مكان آخر.</p>
         </div>
 
@@ -2006,11 +2331,27 @@
 
     <!-- الشريط الجانبي المنزلق -->
     <div class="scrim" id="scrim"></div>
+    <!-- بحث فوري محلي (التحديث الضخم) -->
+    <div class="search-ov" id="search-ov" hidden>
+      <div class="search-scrim" data-search-close></div>
+      <div class="search-box" role="dialog" aria-modal="true" aria-label="بحث في المنصة">
+        <div class="search-in-row">
+          <svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="search-input" type="search" placeholder="ابحث عن حلقة أو شخصية أو خبر أو سؤال…" autocomplete="off" aria-label="نص البحث" role="combobox" aria-expanded="true" aria-controls="search-results" />
+          <button class="search-x" type="button" data-search-close aria-label="إغلاق البحث">×</button>
+        </div>
+        <div class="search-results" id="search-results" role="listbox" aria-label="نتائج البحث"></div>
+        <p class="search-hint">الأسهم ↑ ↓ للتنقل — Enter للفتح — Esc للإغلاق · البحث يعمل على جهازك فقط</p>
+      </div>
+    </div>
+    <div class="ac-visually-hidden" id="ac-live" aria-live="polite"></div>
+
     <aside class="drawer" id="drawer" aria-label="قائمة المنصة وخياراتها" aria-hidden="true">
       <div class="drawer-head"><b>قائمة المنصة</b><button id="drawer-close" aria-label="إغلاق القائمة">×</button></div>
 
       <div class="drawer-sec">
         <h3>التنقّل</h3>
+        <button class="chip-btn" type="button" data-open-search style="margin:0 0 10px">بحث في المنصة — حلقات وشخصيات وأخبار</button>
         <nav class="drawer-nav" aria-label="أقسام المنصة">
           <button class="dnav view-link on" data-view="home"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
           <button class="dnav view-link" data-view="library"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>الحلقات</button>
@@ -2026,7 +2367,7 @@
         <div data-acct-box></div>
       </div>
 
-      <div class="drawer-sec">
+      <div class="drawer-sec app-dl-sec">
         <h3>تحميل التطبيق</h3>
         <div class="app-dl">
           <div class="app-dl-main">
@@ -3679,5 +4020,437 @@
         }, { timeout: 2500 });
       })();
     </script>
-  </body>
+    <script>
+      /* تدقيق الاندماجي: وصف البطل «المزيد» + زر مشاركة المنصة */
+      (function () {
+        var log = document.getElementById("series-log"), more = document.getElementById("series-log-more");
+        if (log && more) {
+          log.classList.add("clamp");
+          if (log.scrollHeight > log.clientHeight + 4) {
+            more.hidden = false;
+            more.addEventListener("click", function () {
+              var expanded = log.classList.toggle("clamp") === false;
+              more.textContent = expanded ? "إخفاء" : "المزيد";
+              more.setAttribute("aria-expanded", expanded ? "true" : "false");
+            });
+          } else { log.classList.remove("clamp"); }
+        }
+        var sh = document.getElementById("hero-share");
+        if (sh) sh.addEventListener("click", function () {
+          var link = document.querySelector('link[rel="canonical"]');
+          var url = link && link.href ? link.href : location.href;
+          if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); }
+          else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              sh.classList.add("ok");
+              setTimeout(function () { sh.classList.remove("ok"); }, 1600);
+            }).catch(function () {});
+          }
+        });
+      })();
+    </script>
+  
+    <script>
+      (function () {
+        "use strict";
+        /* ===== التحديث الضخم ٢٠٢٦-١٢-٢٧ =====
+           بحث فوري محلي، «جديد منذ زيارتك الأخيرة»، توصيات من بيانات الجهاز/العضو،
+           تذكير ذكي قبل موعدَي الإطلاق، استطلاع دوّار أسبوعياً، تصدير/استيراد
+           الإعدادات وإعادة ضبط جزئية، اختصارات لوحة مفاتيح، وقياس أداء محلي.
+           كل شيء محلي على جهاز الزائر — لا يُرسَل أي بيان لأي خادم. */
+        var q = function (s, r) { return (r || document).querySelector(s); };
+        var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+        function lsGet(k, d) { try { var x = localStorage.getItem(k); return x ? JSON.parse(x) : d; } catch (e) { return d; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+        var ARD = "٠١٢٣٤٥٦٧٨٩";
+        function arNum(n) { return String(n).replace(/\d/g, function (d) { return ARD[+d]; }); }
+        function norm(s) {
+          return (s || "").toLowerCase()
+            .replace(/[ً-ٰٟ]/g, "")
+            .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+            .replace(/[٠-٩]/g, function (d) { return ARD.indexOf(d); })
+            .replace(/\s+/g, " ").trim();
+        }
+        function flash(el) {
+          if (!el) return;
+          setTimeout(function () {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("ac-flash");
+            setTimeout(function () { el.classList.remove("ac-flash"); }, 1850);
+          }, 90);
+        }
+        function goView(view, scrollId) {
+          if (typeof window.showView === "function") { window.showView(view, scrollId || null); return; }
+          var b = q('.view-link[data-view="' + view + '"]');
+          if (b) b.click();
+          if (scrollId) setTimeout(function () { var t = document.getElementById(scrollId); if (t) t.scrollIntoView({ behavior: "smooth" }); }, 80);
+        }
+        function announce(msg) { var l = q("#ac-live"); if (l) l.textContent = msg; }
+
+        /* ---------- قياس أداء محلي بسيط ---------- */
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            try {
+              var t = Math.round(performance.now());
+              var p = lsGet("ac-perf", { samples: [] });
+              p.samples.push(t); if (p.samples.length > 8) p.samples = p.samples.slice(-8);
+              lsSet("ac-perf", p);
+              var el = q("#set-perf-info");
+              if (el) {
+                var sum = p.samples.reduce(function (a, b) { return a + b; }, 0);
+                el.textContent = "أداء هذا الجهاز: آخر تحميل كامل للصفحة " + (t / 1000).toFixed(1) + " ث — المتوسط " + (sum / p.samples.length / 1000).toFixed(1) + " ث (من " + arNum(p.samples.length) + " زيارات). يُحفظ هذا القياس على جهازك فقط.";
+              }
+            } catch (e) {}
+          }, 350);
+        });
+
+        /* ---------- البحث الفوري المحلي ---------- */
+        var ov = q("#search-ov"), sInput = q("#search-input"), sRes = q("#search-results");
+        var sItems = [], sSel = -1, lastFocus = null;
+        function buildIndex() {
+          var idx = [];
+          var sections = [
+            { t: "المسرح والعدّ التنازلي", tag: "قسم", view: "home", scroll: "theater", kw: "المسرح العداد الموعد الاعلان قريبا" },
+            { t: "المالك — تريستان الخليلي", tag: "قسم", view: "home", scroll: "owner", kw: "المالك مؤسس تريستان الخليلي" },
+            { t: "مكتبة الحلقات", tag: "قسم", view: "library", scroll: "library", kw: "الحلقات المكتبه المشاهده" },
+            { t: "قائمتي", tag: "قسم", view: "library", scroll: "mylist-sec", kw: "قائمتي محفوظة مفضلة" },
+            { t: "حديث الحارة — تعليقات الأعضاء", tag: "قسم", view: "library", scroll: "community", kw: "تعليقات الاعضاء حديث الحارة" },
+            { t: "الشخصيات", tag: "قسم", view: "characters", scroll: "characters", kw: "الشخصيات الابطال" },
+            { t: "سؤال الحارة — الاستطلاع", tag: "قسم", view: "interactive", scroll: "poll", kw: "سؤال الحارة استطلاع تصويت" },
+            { t: "الأخبار", tag: "قسم", view: "news", scroll: "news", kw: "الاخبار جديد" },
+            { t: "الأسئلة الشائعة", tag: "قسم", view: "news", scroll: "faq", kw: "اسئلة شائعة مساعدة" },
+            { t: "الإعدادات", tag: "قسم", view: "settings", scroll: "settings", kw: "الاعدادات الثيم المظهر الصوت الايقونات" },
+            { t: "تابعنا", tag: "قسم", view: "home", scroll: "follow", kw: "تابعنا فيسبوك انستغرام تواصل" }
+          ];
+          sections.forEach(function (s) { idx.push(s); });
+          for (var n = 1; n <= 24; n++) {
+            (function (n) {
+              var card = q('.ep-card[data-ep="' + n + '"]');
+              var st = "";
+              if (card) { var bd = q(".ep-badge, .badge, [class*=badge]", card); if (bd) st = bd.textContent.trim(); }
+              idx.push({ t: "الحلقة " + arNum(n), tag: "حلقة", sub: st || "مكتبة الحلقات", kw: "حلقة " + n + " episode " + n, act: function () { goView("library", "library"); flash(q('.ep-card[data-ep="' + n + '"]')); } });
+            })(n);
+          }
+          qa(".char-card").forEach(function (card) {
+            var h = q("h3", card), p = q("p", card);
+            if (!h) return;
+            idx.push({ t: h.textContent.trim(), tag: "شخصية", sub: p ? p.textContent.trim() : "الشخصيات", kw: h.textContent, act: function () { goView("characters", "characters"); setTimeout(function () { card.click(); }, 120); } });
+          });
+          qa(".news-card").forEach(function (card) {
+            var h = q("h3", card); if (!h) return;
+            idx.push({ t: h.textContent.trim(), tag: "خبر", kw: h.textContent, act: function () { goView("news", "news"); flash(card); } });
+          });
+          qa("details.faq").forEach(function (d) {
+            var s = q("summary", d); if (!s) return;
+            idx.push({ t: s.textContent.trim(), tag: "سؤال شائع", kw: s.textContent, act: function () { goView("news", "faq"); d.open = true; flash(d); } });
+          });
+          return idx;
+        }
+        function renderResults(list, queryTxt) {
+          sRes.innerHTML = ""; sItems = list; sSel = list.length ? 0 : -1;
+          if (!list.length) {
+            sRes.innerHTML = '<div class="search-empty"><b>لا نتائج' + (queryTxt ? " عن «" + queryTxt + "»" : "") + '</b>جرّب كلمة أخرى: اسم شخصية، أو رقم حلقة، أو «الأخبار».</div>';
+            sInput.removeAttribute("aria-activedescendant");
+            return;
+          }
+          list.forEach(function (it, i) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "search-item" + (i === sSel ? " sel" : "");
+            b.id = "sr-" + i; b.setAttribute("role", "option"); b.setAttribute("aria-selected", i === sSel ? "true" : "false");
+            b.innerHTML = '<span class="search-tag"></span><span class="search-t"></span>' + (it.sub ? '<span class="search-s"></span>' : "");
+            q(".search-tag", b).textContent = it.tag;
+            q(".search-t", b).textContent = it.t;
+            if (it.sub) q(".search-s", b).textContent = it.sub;
+            b.addEventListener("click", function () { choose(i); });
+            b.addEventListener("mousemove", function () { if (sSel !== i) { sSel = i; paintSel(); } });
+            sRes.appendChild(b);
+          });
+          paintSel();
+        }
+        function paintSel() {
+          qa(".search-item", sRes).forEach(function (el, i) {
+            el.classList.toggle("sel", i === sSel);
+            el.setAttribute("aria-selected", i === sSel ? "true" : "false");
+          });
+          if (sSel >= 0) { sInput.setAttribute("aria-activedescendant", "sr-" + sSel); var cur = q("#sr-" + sSel); if (cur) cur.scrollIntoView({ block: "nearest" }); }
+        }
+        function choose(i) {
+          var it = sItems[i]; if (!it) return;
+          closeSearch();
+          if (it.act) it.act();
+          else goView(it.view, it.scroll);
+        }
+        function runSearch() {
+          var raw = sInput.value, nq = norm(raw);
+          var idx = buildIndex();
+          if (!nq) { renderResults(idx.slice(0, 11), ""); return; }
+          var scored = [];
+          idx.forEach(function (it) {
+            var hay = norm(it.t + " " + (it.kw || "") + " " + (it.sub || ""));
+            var pos = hay.indexOf(nq);
+            if (pos >= 0) scored.push({ it: it, score: (norm(it.t).indexOf(nq) === 0 ? 0 : 1) + pos / 1000 });
+          });
+          scored.sort(function (a, b) { return a.score - b.score; });
+          renderResults(scored.slice(0, 12).map(function (x) { return x.it; }), raw.trim());
+        }
+        function openSearch() {
+          if (!ov) return;
+          lastFocus = document.activeElement;
+          ov.hidden = false;
+          document.documentElement.style.overflow = "hidden";
+          runSearch();
+          setTimeout(function () { sInput.focus(); sInput.select(); }, 30);
+        }
+        function closeSearch() {
+          if (!ov) return;
+          ov.hidden = true;
+          document.documentElement.style.overflow = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        if (ov && sInput && sRes) {
+          qa("[data-open-search]").forEach(function (b) { b.addEventListener("click", function () { var d = q("#drawer"); if (d && d.getAttribute("aria-hidden") === "false") { var c = q("#drawer-close"); if (c) c.click(); } openSearch(); }); });
+          qa("[data-search-close]").forEach(function (b) { b.addEventListener("click", closeSearch); });
+          sInput.addEventListener("input", runSearch);
+          sInput.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowDown") { e.preventDefault(); if (sItems.length) { sSel = Math.min(sSel + 1, sItems.length - 1); paintSel(); } }
+            else if (e.key === "ArrowUp") { e.preventDefault(); if (sItems.length) { sSel = Math.max(sSel - 1, 0); paintSel(); } }
+            else if (e.key === "Enter") { e.preventDefault(); choose(sSel); }
+            else if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
+          });
+        }
+
+        /* ---------- اختصارات لوحة المفاتيح (حاسوب) ---------- */
+        document.addEventListener("keydown", function (e) {
+          var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+          if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); openSearch(); return; }
+          if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.key === "/") { e.preventDefault(); openSearch(); return; }
+          var views = { "1": "home", "2": "library", "3": "characters", "4": "interactive", "5": "news", "6": "settings", "١": "home", "٢": "library", "٣": "characters", "٤": "interactive", "٥": "news", "٦": "settings" };
+          if (views[e.key]) { goView(views[e.key]); return; }
+          if (e.key === "t" || e.key === "T" || e.key === "ف") { goView("home", "theater"); }
+        });
+
+        /* ---------- «جديد منذ زيارتك الأخيرة» (محلي) ---------- */
+        (function () {
+          var cards = qa(".news-card");
+          if (!cards.length) return;
+          function keyOf(card) { var h = q("h3", card); var s = h ? h.textContent.trim() : ""; var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return "n" + x; }
+          var seen = lsGet("ac-seen-news", null);
+          var fresh = [];
+          cards.forEach(function (c) { if (!seen || seen.indexOf(keyOf(c)) < 0) fresh.push(c); });
+          var strip = q("#slv-strip"), txt = q("#slv-txt");
+          if (seen && fresh.length && strip && txt) {
+            fresh.forEach(function (c) {
+              c.classList.add("is-new");
+              var h = q("h3", c); if (h && !q(".new-badge", c)) { var bd = document.createElement("span"); bd.className = "new-badge"; bd.textContent = "جديد"; h.appendChild(bd); }
+            });
+            txt.textContent = "منذ زيارتك الأخيرة: " + arNum(fresh.length) + (fresh.length === 1 ? " خبر جديد" : " أخبار جديدة") + " في قسم الأخبار.";
+            strip.hidden = false;
+            var goBtn = q("#slv-go"); if (goBtn) goBtn.addEventListener("click", function () { goView("news", "news"); });
+          }
+          function markSeen() {
+            lsSet("ac-seen-news", cards.map(keyOf));
+            lsSet("ac-last-visit", Date.now());
+            if (strip) strip.hidden = true;
+            cards.forEach(function (c) { c.classList.remove("is-new"); var b = q(".new-badge", c); if (b) b.remove(); });
+          }
+          var x = q("#slv-x"); if (x) x.addEventListener("click", markSeen);
+          var g2 = q("#slv-go"); if (g2) g2.addEventListener("click", function () { setTimeout(markSeen, 1200); });
+          if (!seen) lsSet("ac-seen-news", cards.map(keyOf));
+          lsSet("ac-last-visit", Date.now());
+        })();
+
+        /* ---------- توصيات «مختارات لك» ---------- */
+        function buildReco() {
+            var sec = q("#reco-sec"), row = q("#reco-row");
+            if (!sec || !row) return;
+            var picks = [];
+            var cw = q("#cw-row .cw-card b");
+            if (cw) {
+              var m = cw.textContent.match(/\d+/);
+              if (m) picks.push({ tag: "أكمل المشاهدة", t: cw.textContent.trim(), s: "توقفت في منتصفها — أكمل من حيث وقفت.", act: function () { goView("library", "continue-sec"); } });
+            }
+            var my = lsGet("ac-mylist", []);
+            if (Array.isArray(my) && my.length) {
+              var n0 = my[0];
+              picks.push({ tag: "من قائمتك", t: "الحلقة " + arNum(n0), s: "حفظتها على هذا الجهاز لتعود إليها.", act: function () { goView("library", "library"); flash(q('.ep-card[data-ep="' + n0 + '"]')); } });
+            }
+            var seenChars = lsGet("ac-seen-chars", []);
+            var cards = qa(".char-card");
+            var target = null;
+            cards.forEach(function (c) { var h = q("h3", c); if (h && seenChars.indexOf(h.textContent.trim()) < 0 && !target) target = c; });
+            if (!target && cards.length) target = cards[0];
+            if (target) {
+              var hn = q("h3", target), ps = q("p", target);
+              picks.push({ tag: "شخصية لاكتشافها", t: hn ? hn.textContent.trim() : "الشخصيات", s: ps ? ps.textContent.trim() : "", act: function () { goView("characters", "characters"); setTimeout(function () { target.click(); }, 120); } });
+            }
+            if (!picks.length) {
+              picks.push({ tag: "نقطة البداية", t: "الحلقة ١", s: "بداية الحكاية — تُعرض في موعدها الأسبوعي.", act: function () { goView("library", "library"); flash(q('.ep-card[data-ep="1"]')); } });
+              picks.push({ tag: "تعرّف على البطل", t: "ريان النور", s: "لا يقوى إلا حين يحمي غيره.", act: function () { goView("characters", "characters"); } });
+              picks.push({ tag: "شارك برأيك", t: "سؤال الحارة", s: "استطلاع أسبوعي جديد — اختيارك يبقى على جهازك.", act: function () { goView("interactive", "poll"); } });
+            }
+            row.innerHTML = "";
+            picks.slice(0, 4).forEach(function (p) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "reco-card";
+              b.innerHTML = '<span class="reco-tag"></span><b></b><small></small>';
+              q(".reco-tag", b).textContent = p.tag; q("b", b).textContent = p.t; q("small", b).textContent = p.s || "";
+              b.addEventListener("click", p.act);
+              row.appendChild(b);
+            });
+            sec.hidden = false;
+        }
+        buildReco();
+        window.addEventListener("load", function () { setTimeout(buildReco, 1200); });
+        var recoGrid = q("#char-grid");
+          if (recoGrid) recoGrid.addEventListener("click", function (e) {
+            var card = e.target.closest ? e.target.closest(".char-card") : null;
+            if (!card) return;
+            var h = q("h3", card); if (!h) return;
+            var arr = lsGet("ac-seen-chars", []);
+            var nm = h.textContent.trim();
+            if (arr.indexOf(nm) < 0) { arr.push(nm); lsSet("ac-seen-chars", arr); }
+          });
+        /* ---------- تذكير ذكي: إبراز العدّاد قبل موعدَي الإطلاق بساعة ---------- */
+        (function () {
+          var box = q("#cd-box"); if (!box) return;
+          var TZ = "Asia/Damascus";
+          function tzOffset(date) {
+            var parts = {};
+            new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+            return Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second) - Math.floor(date.getTime() / 1000) * 1000;
+          }
+          function at(y, mo, d) { var g = Date.UTC(y, mo, d, 20, 0, 0); return g - tzOffset(new Date(g)); }
+          var targets = [at(2027, 0, 3), at(2027, 0, 6)], announced = false;
+          function check() {
+            var now = Date.now(), urgent = false;
+            targets.forEach(function (t) { var d = t - now; if (d > 0 && d <= 3600e3) urgent = true; });
+            box.classList.toggle("cd-urgent", urgent);
+            if (urgent && !announced) { announced = true; announce("تبقّى أقل من ساعة على موعد الإطلاق — العدّ التنازلي في المسرح."); }
+            if (!urgent) announced = false;
+          }
+          check(); setInterval(check, 30e3);
+        })();
+
+        /* ---------- الاستطلاع الدوّار: سؤال جديد كل أسبوع ---------- */
+        (function () {
+          var box = q("#poll .poll-box"); if (!box) return;
+          var h = q("h3", box), opts = qa("[data-poll]", box), note = q("#poll-note");
+          if (!h || opts.length < 4) return;
+          var POLLS = [
+            { id: "q1", q: "أي قصة تنتظرها أكثر في الجزء الثاني؟", opts: [["zain", "استعادة زين لذكريات أمه"], ["mira", "مواجهة ميرا وأختها من جديد"], ["sami", "سفينة الفجر فوق السحاب"], ["final", "توازن الفجر في الحلقة الأخيرة"]] },
+            { id: "q2", q: "أي شخصية تريد أن تراها في مقطع خاص قبل الحلقة الأولى؟", opts: [["rayan", "ريان النور"], ["mira2", "ميرا السهم"], ["joud", "جود الحصن"], ["sami2", "سامي الشرارة"]] },
+            { id: "q3", q: "ما أكثر ما تنتظره في الحلقة الأولى؟", opts: [["gate", "افتتاحية بوابة الحارة"], ["zain1st", "أول ظهور للأمير زين"], ["market", "مشهد سوق الحارة"], ["music", "موسيقى الحلقة وافتتاحيتها"]] }
+          ];
+          function isoWeek(d) {
+            var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            var day = (date.getUTCDay() + 6) % 7;
+            date.setUTCDate(date.getUTCDate() - day + 3);
+            var first = new Date(Date.UTC(date.getUTCFullYear(), 0, 4));
+            var fday = (first.getUTCDay() + 6) % 7;
+            first.setUTCDate(first.getUTCDate() - fday + 3);
+            return 1 + Math.round((date - first) / (7 * 864e5));
+          }
+          var target = POLLS[isoWeek(new Date()) % POLLS.length];
+          var map = lsGet("ac-poll-map", {});
+          var cur = lsGet("ac-poll", null);
+          if (cur && map.q1 === undefined) { map.q1 = cur; lsSet("ac-poll-map", map); }
+          if (target.id !== "q1") {
+            h.textContent = target.q;
+            opts.forEach(function (b, i) {
+              if (target.opts[i]) { b.setAttribute("data-poll", target.opts[i][0]); b.textContent = target.opts[i][1]; }
+            });
+            var saved = map[target.id];
+            if (saved) lsSet("ac-poll", saved); else lsDel("ac-poll");
+            opts.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-poll") === saved); });
+            if (note) note.textContent = "سؤال هذا الأسبوع — اختيارك يبقى على جهازك فقط، ويمكنك تغييره متى شئت.";
+          }
+          var optsBox = q("#poll-opts");
+          if (optsBox) optsBox.addEventListener("click", function () {
+            setTimeout(function () {
+              var m2 = lsGet("ac-poll-map", {}), v = lsGet("ac-poll", null);
+              if (v) { m2[target.id] = v; lsSet("ac-poll-map", m2); }
+            }, 0);
+          });
+        })();
+
+        /* ---------- إعدادات: تصدير/استيراد وإعادة ضبط جزئية ---------- */
+        (function () {
+          function acKeys() {
+            var out = [];
+            try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (k.indexOf("ac-") === 0 || k.indexOf("ac_") === 0)) out.push(k); } } catch (e) {}
+            return out;
+          }
+          var exp = q("#set-export");
+          if (exp) exp.addEventListener("click", function () {
+            var data = {};
+            acKeys().forEach(function (k) { try { data[k] = localStorage.getItem(k); } catch (e) {} });
+            var blob = new Blob([JSON.stringify({ app: "anime-class", v: 1, settings: data }, null, 2)], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob); a.download = "anime-class-settings.json";
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+            announce("تم تصدير إعداداتك إلى ملف.");
+          });
+          var imp = q("#set-import-file");
+          if (imp) imp.addEventListener("change", function () {
+            var f = imp.files && imp.files[0]; if (!f) return;
+            var rd = new FileReader();
+            rd.onload = function () {
+              try {
+                var j = JSON.parse(rd.result), s = j && j.settings ? j.settings : j, n = 0;
+                Object.keys(s).forEach(function (k) {
+                  if ((k.indexOf("ac-") === 0 || k.indexOf("ac_") === 0) && typeof s[k] === "string") { try { localStorage.setItem(k, s[k]); n++; } catch (e) {} }
+                });
+                announce("تم استيراد " + arNum(n) + " إعداداً — تُحدَّث الصفحة الآن.");
+                setTimeout(function () { location.reload(); }, 700);
+              } catch (e) { announce("تعذّرت قراءة الملف — تأكد أنه ملف إعدادات أنمي كلاس."); }
+            };
+            rd.readAsText(f);
+          });
+          var GROUPS = {
+            appearance: ["ac-theme", "ac-accent"],
+            icons: ["ac-icons"],
+            bg: ["ac-bgfx", "ac-stars", "ac-weather", "ac-divider", "ac-ornaments", "ac-glow"],
+            sound: [],
+            reading: ["ac-font", "ac-motion"]
+          };
+          qa("[data-grp-reset]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              if (btn.getAttribute("data-armed") !== "1") {
+                btn.setAttribute("data-armed", "1"); btn.classList.add("armed");
+                btn.setAttribute("data-label", btn.textContent);
+                btn.textContent = "متأكد؟ اضغط مرة أخرى لإعادة ضبط هذه المجموعة";
+                setTimeout(function () { if (btn.getAttribute("data-armed") === "1") { btn.removeAttribute("data-armed"); btn.classList.remove("armed"); btn.textContent = btn.getAttribute("data-label"); } }, 3600);
+                return;
+              }
+              var keys = GROUPS[btn.getAttribute("data-grp-reset")] || [];
+              keys.forEach(lsDel);
+              announce(keys.length ? "أُعيد ضبط المجموعة — تُحدَّث الصفحة الآن." : "لا إعدادات محفوظة لهذه المجموعة على هذا الجهاز.");
+              if (keys.length) setTimeout(function () { location.reload(); }, 600);
+            });
+          });
+        })();
+
+        /* ---------- هيكل تحميل الصور + المشغّل ---------- */
+        (function () {
+          qa("img[loading='lazy']").forEach(function (img) {
+            img.classList.add("ac-img");
+            if (img.complete && img.naturalWidth > 0) img.classList.add("ld");
+            else {
+              img.addEventListener("load", function () { img.classList.add("ld"); });
+              img.addEventListener("error", function () { img.classList.add("ld"); });
+            }
+          });
+          var wrap = q("#player-wrap"), vid = q("#player-video");
+          if (wrap && vid) {
+            var mo = new MutationObserver(function () { if (vid.getAttribute("src")) wrap.classList.add("is-loading"); });
+            mo.observe(vid, { attributes: true, attributeFilter: ["src"] });
+            ["canplay", "loadeddata", "error"].forEach(function (ev) { vid.addEventListener(ev, function () { wrap.classList.remove("is-loading"); }); });
+          }
+        })();
+      })();
+    </script>
+</body>
 </html>
