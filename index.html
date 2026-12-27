@@ -10,6 +10,25 @@
         document.documentElement.classList.add("ac-ownapp");
       }
     </script>
+    <script>
+      /* ترحيل الثيم لمرة واحدة (٢٠٢٦-١٢-٢٧، بأمر حمودة): أي تفضيل ثيم
+         محفوظ من جلسة قديمة (مثل «رملي» الفاتح الباهت) يُستبدل بالثيم
+         الاندماجي الافتراضي («ليلي») عند أول تحميل بعد هذا التحديث،
+         فيرى كل زائر عائد الهوية الرسمية فوراً على أي نطاق. الثيمات
+         كلها تبقى متاحة من الإعدادات، ومن يختار ثيماً بعد الترحيل
+         يُحفَظ اختياره ولا يُمسّ أبداً. يعمل هنا مبكراً قبل رسم
+         الصفحة وقبل سكربت المظهر الرئيسي الذي يقرأ «ac-theme»،
+         وبنفس صيغة التخزين (JSON) التي يستخدمها store(). */
+      (function () {
+        try {
+          var MIGK = "ac-theme-migv", MIGV = "fusion-2026-12-27";
+          if (localStorage.getItem(MIGK) !== JSON.stringify(MIGV)) {
+            localStorage.setItem("ac-theme", JSON.stringify("night"));
+            localStorage.setItem(MIGK, JSON.stringify(MIGV));
+          }
+        } catch (e) {}
+      })();
+    </script>
 <meta name="google-site-verification" content="Zpv-RfkSFHEDZd9iAFFLpZVq3DWKFEv1OrpEDS3BvyM" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -1184,15 +1203,11 @@
       .block { content-visibility: auto; contain-intrinsic-size: auto 640px; }
       /* العدّاد: احتواء التخطيط والرسم داخل صندوقه فقط */
       .cd-box { contain: layout style; }
-      /* جوال: تخفيف ضبابية الزجاج فوق الفنّ المتحرك واستبدالها بخلفية شبه معتمة */
-      @media (max-width: 860px) {
-        .g-chip, .hero-alt, .cd-cell, .wx-chip { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-        .g-chip { background: rgba(9,14,26,.74); }
-        .hero-alt { background: rgba(9,14,26,.72); }
-        .cd-cell { background: rgba(9,14,26,.78); }
-        .wx-chip { background: rgba(9,14,26,.78); }
-        .topbar { backdrop-filter: blur(6px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
-      }
+      /* جوال: لا تخفيف لضبابية الزجاج ولا خلفيات أكثف — تكافؤ بصري
+         كامل مع الحاسوب (قرار ٢٠٢٦-١٢-٢٧): الرقائق والشريط العلوي
+         يرثان قيم الحاسوب كما هي. خط الدفاع الوحيد عن سلاسة التمرير
+         هو نظام fx-scroll الذي يطفئ الضبابية والحركات أثناء التمرير
+         النشط فقط، فتعود كاملة عند توقّفه. */
 
 
       /* ——— حماية أسفل كل الصفحات من الشريط السفلي الثابت ——— */
@@ -1438,18 +1453,10 @@
         box-shadow: 0 4px 14px -4px rgba(232,37,92,.65);
       }
 
-      /* جوال: ضبابية أخفّ وخلفية أكثف للبطاقات (نفس منطق تخفيف الزجاج القائم) */
-      @media (max-width: 860px) {
-        html[data-theme="night"] .ep-card, html[data-theme="night"] .char-card, html[data-theme="night"] .back-card,
-        html[data-theme="night"] .news-card, html[data-theme="night"] .follow-card, html[data-theme="night"] .poll-box,
-        html[data-theme="night"] .prev-card, html[data-theme="night"] .explore-card, html[data-theme="night"] .owner-card,
-        html[data-theme="night"] .char-detail {
-          -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-          background: linear-gradient(180deg, rgba(52,34,102,.66), rgba(22,12,48,.78));
-        }
-        html[data-theme="night"] .g-chip, html[data-theme="night"] .hero-alt,
-        html[data-theme="night"] .cd-cell, html[data-theme="night"] .wx-chip { background: rgba(20,10,44,.78); }
-      }
+      /* جوال: بطاقات الاندماجي بزجاجها الكامل (ضبابية ١٠px وتشبّع
+         ١٫٣٥ وتدرّج شفاف) مطابقة للحاسوب تماماً — أُزيل تخفيف
+         الضبابية والخلفية الأكثف (قرار التكافؤ ٢٠٢٦-١٢-٢٧)، ويبقى
+         إطفاء الضبابية أثناء التمرير النشط من نظام fx-scroll وحده. */
 
       /* ============================================================
          تدقيق الاندماجي (٢٠٢٦-١٢-٢٧): سدّ فجوات النموذج المرجعي —
@@ -3158,13 +3165,13 @@
         wxParts = [];
         var w = window.innerWidth, h = window.innerHeight, i, n;
         if (wxMode === "snow") {
-          n = Math.min(90, Math.max(34, Math.floor(w / 14))); if (w < 861) n = Math.round(n * .6);
+          n = Math.min(90, Math.max(34, Math.floor(w / 14)));
           for (i = 0; i < n; i++) {
             var sz = 7 + Math.random() * 15;
             wxParts.push({ x: Math.random() * w, y: Math.random() * h, sz: sz, s: .25 + (sz / 22) * .75 + Math.random() * .25, ph: Math.random() * 6.28, sw: .3 + Math.random() * .9, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .012, spr: Math.floor(Math.random() * 6), a: .3 + (sz / 22) * .65 });
           }
         } else if (wxMode === "rain") {
-          n = Math.min(130, Math.max(50, Math.floor(w / 10))); if (w < 861) n = Math.round(n * .6);
+          n = Math.min(130, Math.max(50, Math.floor(w / 10)));
           for (i = 0; i < n; i++) wxParts.push({ x: Math.random() * w, y: Math.random() * h, l: 11 + Math.random() * 12, s: 9 + Math.random() * 7 });
         }
       }
@@ -3490,7 +3497,7 @@
         function pStop() { pActive = false; if (heroArt) heroArt.style.transform = ""; if (heroArch) { heroArch.style.removeProperty("--pax"); heroArch.style.removeProperty("--pay"); } tx = 0; ty = 0; cx = 0; cy = 0; pLastT = ""; pLastX = null; pLastY = null; }
         var pCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
         window.addEventListener("scroll", function () {
-          if (reduce() || pCoarse || window.innerWidth < 861) return;
+          if (reduce()) return;
           var y = window.scrollY || 0;
           if (y < window.innerHeight * 1.2) { ty = Math.min(26, y * .05); pStart(); }
         }, { passive: true });
@@ -3519,7 +3526,7 @@
         function sBuild() {
           stars = [];
           var bm = bgfxMul();
-          var nCap = W < 861 ? 52 : 90;
+          var nCap = 90;
           var n = Math.round(Math.min(nCap, Math.max(36, Math.floor(W / 14))) * starDensity());
           for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: (.008 + Math.random() * .02) * bm, dr: (.02 + Math.random() * .06) * bm });
         }
