@@ -5,7 +5,7 @@
 <script>
 /* ===== حارس النسخة — أول سطر تنفيذي: بناء جديد يصفّر إرث المظهر ويفرض الليلي ===== */
 (function () {
-  var BUILD = "2026-12-27-rebuild3";
+  var BUILD = "2026-12-27-rebuild5";
   try {
     var prev = localStorage.getItem("ac2_build");
     if (prev !== BUILD) {
@@ -670,6 +670,83 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
 .chrome-bar .wrap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .chrome-bar p { margin: 0; flex: 1; min-width: 200px; }
 @media (max-width: 640px) { .ep-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .char-grid { grid-template-columns: repeat(2, 1fr); } .owner-card { padding: 19px; } }
+/* ---------- دفتر نور الشام ---------- */
+.nb-promo { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 20px; }
+.nb-promo .nb-promo-ic { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+  background: #1E1233; border: 1px solid rgba(212, 175, 55, .5); color: #F0CD85; }
+.nb-promo h3 { margin: 0 0 4px; font-size: 1.12rem; }
+.nb-promo p { margin: 0; color: #AEB6C6; line-height: 1.8; font-size: .92rem; }
+.nb-promo .btn { flex: 0 0 auto; }
+@media (max-width: 560px) { .nb-promo { flex-wrap: wrap; } .nb-promo .btn { width: 100%; } }
+.nb-stage { perspective: 1500px; max-width: 560px; margin: 8px auto 0; }
+.nb-closed { text-align: center; padding: 18px 0 6px; }
+.nb-cover-btn { border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-block;
+  transform-origin: right center; -webkit-transform-origin: right center; }
+.nb-cover-btn.opening { animation: nbOpen .95s cubic-bezier(.5, .05, .3, 1) forwards; }
+@keyframes nbOpen {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  55% { opacity: 1; }
+  100% { transform: rotateY(155deg); opacity: 0; }
+}
+.nb-cover-frame { display: block; border-radius: 14px 22px 22px 14px; padding: 7px;
+  background: linear-gradient(150deg, #2A1A47, #1E1233 55%, #2A1A47);
+  border: 1px solid rgba(212, 175, 55, .65);
+  box-shadow: 0 34px 70px -22px rgba(0, 0, 0, .9), 0 0 44px -8px rgba(123, 79, 208, .45), inset 0 1px 0 rgba(217, 222, 232, .14);
+  animation: nbFloat 4.6s ease-in-out infinite; }
+@keyframes nbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.nb-cover-frame img { display: block; width: min(330px, 74vw); height: auto; border-radius: 9px 16px 16px 9px; }
+.nb-open-hint { display: inline-block; margin-top: 16px; color: #F0CD85; font-weight: 700; font-size: .95rem;
+  border: 1px solid rgba(212, 175, 55, .5); border-radius: 999px; padding: 7px 18px; background: rgba(30, 18, 51, .65); }
+.nb-open { animation: nbIn .5s ease both; }
+@keyframes nbIn { from { opacity: 0; transform: scale(.965); } to { opacity: 1; transform: scale(1); } }
+.nb-book { position: relative; border-radius: 14px 20px 20px 14px; min-height: 480px;
+  background: linear-gradient(160deg, #221340, #180C2C 60%, #1E1233);
+  border: 1px solid rgba(212, 175, 55, .5);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .88), inset 0 1px 0 rgba(217, 222, 232, .1), inset -14px 0 28px -18px rgba(0, 0, 0, .8);
+  padding: 26px 24px 30px; overflow: hidden; }
+.nb-book::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 12px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, .28), rgba(212, 175, 55, 0)); pointer-events: none; }
+.nb-page { transform-origin: right center; -webkit-transform-origin: right center; }
+.nb-page.out-next { animation: nbOutNext .24s ease-in forwards; }
+.nb-page.in-next { animation: nbInNext .34s ease-out both; }
+.nb-page.out-prev { animation: nbOutPrev .24s ease-in forwards; }
+.nb-page.in-prev { animation: nbInPrev .34s ease-out both; }
+@keyframes nbOutNext { to { transform: rotateY(-16deg) translateX(-14px); opacity: 0; } }
+@keyframes nbInNext { from { transform: rotateY(13deg) translateX(10px); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes nbOutPrev { to { transform: rotateY(16deg) translateX(14px); opacity: 0; } }
+@keyframes nbInPrev { from { transform: rotateY(-13deg) translateX(-10px); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+.nb-page h3 { margin: 0 0 12px; font-size: 1.25rem; color: #F0CD85; }
+.nb-page p { line-height: 2; color: #E7EAF1; margin: 0 0 12px; }
+.nb-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; margin-top: 16px; }
+.nb-hero { text-align: center; }
+.nb-hero img { width: 76px; height: 76px; object-fit: cover; border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, .65); box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .8); background: #1E1233; }
+.nb-hero span { display: block; margin-top: 7px; font-size: .85rem; font-weight: 700; color: #D9DEE8; }
+.nb-idx { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+.nb-idx-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; cursor: pointer;
+  padding: 11px 14px; border-radius: 13px; border: 1px solid rgba(212, 175, 55, .28);
+  background: rgba(30, 18, 51, .55); color: #E7EAF1; font: inherit; font-weight: 700; transition: border-color .18s ease, background .18s ease; }
+.nb-idx-row:hover, .nb-idx-row:active { border-color: rgba(212, 175, 55, .7); background: rgba(42, 26, 71, .7); }
+.nb-idx-row .nb-st { margin-inline-start: auto; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; white-space: nowrap; }
+.nb-st.lock { color: #AEB6C6; border: 1px solid rgba(174, 182, 198, .4); }
+.nb-st.open { color: #0B241B; background: #0FBF8A; }
+.nb-lock-box { text-align: center; padding: 34px 10px 10px; }
+.nb-lock-ic { width: 74px; height: 74px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center;
+  background: #1E1233; border: 1px solid rgba(212, 175, 55, .5); color: #F0CD85; }
+.nb-lock-box .nb-date { color: #F0CD85; font-weight: 800; font-size: 1.05rem; line-height: 1.9; }
+.nb-lock-box p { color: #AEB6C6; }
+.nb-ch-art { width: 100%; height: auto; border-radius: 12px; margin: 0 0 14px; border: 1px solid rgba(212, 175, 55, .35); }
+.nb-nav { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.nb-ind { margin: 0 auto; color: #AEB6C6; font-size: .88rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .bottomnav { padding: 9px 6px 7px; }
+  .bn-item { min-width: 0; flex: 1 1 0; font-size: .66rem; padding: 5px 1px; }
+  .nb-book { min-height: 430px; padding: 22px 17px 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-cover-frame { animation: none; }
+  .nb-cover-btn.opening, .nb-page.out-next, .nb-page.in-next, .nb-page.out-prev, .nb-page.in-prev, .nb-open { animation-duration: .01s; }
+}
 </style>
 </head>
 <body>
@@ -771,6 +848,19 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
         <button class="btn ghost sm" id="launch-remind-x" type="button">لاحقاً</button>
       </div>
     </div>
+
+    <section class="block" id="notebook-promo">
+      <div class="wrap">
+        <div class="nb-promo glass">
+          <span class="nb-promo-ic" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5s2.5-1.5 5-1.5c1.7 0 3 .5 5 1.5 2-1 3.3-1.5 5-1.5 2.5 0 5 1.5 5 1.5v13s-2.5-1.5-5-1.5c-1.7 0-3 .5-5 1.5-2-1-3.3-1.5-5-1.5C4.5 16.5 2 18 2 18z"/><path d="M12 5.5v13"/></svg></span>
+          <div>
+            <h3>دفتر نور الشام</h3>
+            <p>دفتر المسلسل التفاعلي: كل حلقة تنزل تُفتح صفحتها هنا بأحداثها ورسومها — وما لم ينزل بعد يبقى مقفلاً بلا حرق.</p>
+          </div>
+          <button class="btn gold" type="button" data-nav="notebook">افتح الدفتر</button>
+        </div>
+      </div>
+    </section>
 
     <section class="block" id="owner">
       <div class="wrap">
@@ -971,6 +1061,39 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   </div>
 
   <!-- ================= الإعدادات والحساب ================= -->
+  <!-- ================= دفتر نور الشام ================= -->
+  <div class="view" id="view-notebook">
+    <section class="block" id="notebook">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="star-ic" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="6"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g></svg>
+          <h2>دفتر نور الشام</h2><span class="sec-count">فصل جديد مع كل حلقة</span>
+        </div>
+        <p class="sec-desc">الدفتر الرسمي المرافق للمسلسل: افتحه وتصفّحه صفحة صفحة. كل حلقة تنزل تُفتح صفحتها هنا بأحداثها ورسومها في يوم نزولها نفسه — وما لم ينزل بعد يبقى مقفلاً، فلا حرق أبداً.</p>
+        <div class="nb-stage" id="nb-stage">
+          <div class="nb-closed" id="nb-closed">
+            <button class="nb-cover-btn" id="nb-open" type="button" aria-label="فتح دفتر نور الشام">
+              <span class="nb-cover-frame"><img id="nb-cover-img" data-src="assets/notebook-cover.webp" alt="غلاف دفتر نور الشام" /></span>
+              <span class="nb-open-hint">اضغط لفتح الدفتر</span>
+            </button>
+          </div>
+          <div class="nb-open" id="nb-openwrap" hidden>
+            <div class="nb-book" id="nb-book">
+              <div class="nb-page" id="nb-page"></div>
+            </div>
+            <div class="nb-nav">
+              <button class="btn sm" id="nb-prev" type="button">السابق</button>
+              <span class="nb-ind" id="nb-ind" aria-live="polite"></span>
+              <button class="btn sm" id="nb-next" type="button">التالي</button>
+              <button class="btn sm ghost" id="nb-close" type="button">إغلاق الدفتر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="dam-divider" aria-hidden="true"><i></i><span class="dam-star"></span><i></i></div>
+  </div>
+
   <div class="view" id="view-settings">
     <section class="block" id="account-sec">
       <div class="wrap">
@@ -1080,6 +1203,10 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 15.2c2.3.2 4.2 1.7 4.9 4.8"/></svg>
     الشخصيات
   </button>
+  <button class="bn-item" type="button" data-nav="notebook">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5s2.5-1.5 5-1.5c1.7 0 3 .5 5 1.5 2-1 3.3-1.5 5-1.5 2.5 0 5 1.5 5 1.5v13s-2.5-1.5-5-1.5c-1.7 0-3 .5-5 1.5-2-1-3.3-1.5-5-1.5C4.5 16.5 2 18 2 18z"/><path d="M12 5.5v13"/></svg>
+    الدفتر
+  </button>
   <button class="bn-item" type="button" data-nav="settings">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
     الإعدادات
@@ -1097,6 +1224,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     <button type="button" data-nav="home">الرئيسية</button>
     <button type="button" data-nav="library">المكتبة والمشغّل</button>
     <button type="button" data-nav="characters">الشخصيات</button>
+    <button type="button" data-nav="notebook">دفتر نور الشام</button>
     <button type="button" data-nav="interactive">سؤال الحارة</button>
     <button type="button" data-nav="news">الأخبار والأسئلة الشائعة</button>
     <button type="button" data-nav="settings">المنصة التفاعلية والإعدادات</button>
@@ -1184,7 +1312,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   window.AC2 = { $: $, $$: $$, arN: arN, ar2: ar2, esc: esc, lsGet: lsGet, lsSet: lsSet, lsDel: lsDel, toast: toast };
 
   /* ---------- التنقّل بين الواجهات ---------- */
-  var VIEWS = ["home", "library", "characters", "interactive", "news", "settings"];
+  var VIEWS = ["home", "library", "characters", "interactive", "news", "settings", "notebook"];
   function showView(name, gotoId) {
     VIEWS.forEach(function (v) {
       var el = $("#view-" + v); if (el) el.classList.toggle("on", v === name);
@@ -1313,7 +1441,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   /* ---------- مدير التمرير الواحد + كنفس النجوم والطقس ---------- */
   var starCv = $("#star-canvas"), wxCv = $("#wx-canvas");
   var sctx = starCv.getContext("2d"), wctx = wxCv.getContext("2d");
-  var stars = [], drops = [], W = 0, H = 0, scrolling = false, scrollT = null, rafId = null;
+  var stars = [], drops = [], W = 0, H = 0, rafId = null;
   function sizeCanvas() {
     W = window.innerWidth; H = window.innerHeight;
     [starCv, wxCv].forEach(function (c) { c.width = W; c.height = H; });
@@ -1344,7 +1472,7 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
     }
     wctx.clearRect(0, 0, W, H);
     var mode = wxMode();
-    if (mode !== "off" && !scrolling) {
+    if (mode !== "off") {
       for (var j = 0; j < drops.length; j++) {
         var d = drops[j];
         if (mode === "snow") {
@@ -1362,12 +1490,6 @@ html[data-motion="off"] * { animation-duration: .001s !important; transition-dur
   }
   sizeCanvas(); window.addEventListener("resize", sizeCanvas);
   rafId = requestAnimationFrame(drawFrame);
-  window.addEventListener("scroll", function () {
-    scrolling = true;
-    document.body.classList.add("fx-scroll");
-    clearTimeout(scrollT);
-    scrollT = setTimeout(function () { scrolling = false; document.body.classList.remove("fx-scroll"); }, 140);
-  }, { passive: true });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
     else if (!rafId) rafId = requestAnimationFrame(drawFrame);
@@ -1988,7 +2110,7 @@ window.AC2_DATA = (function () {
   window.AC2_DATA.CHARACTERS.forEach(function (c, i) { INDEX.push({ t: c.name, s: c.role, kind: "شخصية", go: function () { A.showView("characters"); setTimeout(function () { window.AC2.openChar(i); }, 80); } }); });
   window.AC2_DATA.NEWS.forEach(function (n) { INDEX.push({ t: n.title, s: n.tag, kind: "خبر", go: function () { A.showView("news", "news"); } }); });
   for (var e2 = 1; e2 <= 24; e2++) (function (n) { INDEX.push({ t: "الحلقة " + A.arN(n), s: n <= 12 ? "الجزء الأول" : "الجزء الثاني", kind: "حلقة", go: function () { A.showView("library", "library"); } }); })(e2);
-  [["المسرح", "home", "theater"], ["المالك — تريستان الخليلي", "home", "owner"], ["مكتبة الحلقات", "library", "library"], ["المشغّل", "library", "player-sec"], ["الشخصيات", "characters", "characters"], ["سؤال الحارة", "interactive", "poll"], ["الأخبار", "news", "news"], ["الأسئلة الشائعة", "news", "faq"], ["المنصة التفاعلية والإعدادات", "settings", "account-sec"], ["تحميل التطبيق", "home", "app-sec"], ["تابعنا", "home", "follow"]].forEach(function (s) {
+  [["المسرح", "home", "theater"], ["المالك — تريستان الخليلي", "home", "owner"], ["مكتبة الحلقات", "library", "library"], ["المشغّل", "library", "player-sec"], ["الشخصيات", "characters", "characters"], ["سؤال الحارة", "interactive", "poll"], ["الأخبار", "news", "news"], ["الأسئلة الشائعة", "news", "faq"], ["المنصة التفاعلية والإعدادات", "settings", "account-sec"], ["دفتر نور الشام", "notebook", "notebook"], ["تحميل التطبيق", "home", "app-sec"], ["تابعنا", "home", "follow"]].forEach(function (s) {
     INDEX.push({ t: s[0], s: "قسم في المنصة", kind: "قسم", go: (function (v, g) { return function () { A.showView(v, g); }; })(s[1], s[2]) });
   });
   function renderSearch(q) {
@@ -2025,6 +2147,168 @@ window.AC2_DATA = (function () {
     A.$("#tune-btn-txt").textContent = lbl;
   }
   A.$("#tune-btn").addEventListener("click", toggleTune);
+})();
+</script>
+<script>
+/* ================= دفتر نور الشام =================
+   بنية البيانات الواحدة لفصول الدفتر: نشر فصل أي حلقة = ملء خاناتها هنا
+   (open/text/arts) ثم إعادة نشر index.html — الإجراء الكامل في NOTEBOOK-PUBLISHING.md.
+   الفصول كلها فارغة ومقفلة الآن؛ الفتح الزمني محسوب من مواعيد النزول. */
+(function () {
+  "use strict";
+  var A = window.AC2; if (!A) return;
+  var $ = A.$;
+
+  /* لكل حلقة: open = نُشر فصلها يدوياً، text = نص الأحداث (HTML)، arts = روابط رسوم الحلقة */
+  var NOTEBOOK_CHAPTERS = [
+    { n: 1, open: false, text: "", arts: [] }, { n: 2, open: false, text: "", arts: [] },
+    { n: 3, open: false, text: "", arts: [] }, { n: 4, open: false, text: "", arts: [] },
+    { n: 5, open: false, text: "", arts: [] }, { n: 6, open: false, text: "", arts: [] },
+    { n: 7, open: false, text: "", arts: [] }, { n: 8, open: false, text: "", arts: [] },
+    { n: 9, open: false, text: "", arts: [] }, { n: 10, open: false, text: "", arts: [] },
+    { n: 11, open: false, text: "", arts: [] }, { n: 12, open: false, text: "", arts: [] },
+    { n: 13, open: false, text: "", arts: [] }, { n: 14, open: false, text: "", arts: [] },
+    { n: 15, open: false, text: "", arts: [] }, { n: 16, open: false, text: "", arts: [] },
+    { n: 17, open: false, text: "", arts: [] }, { n: 18, open: false, text: "", arts: [] },
+    { n: 19, open: false, text: "", arts: [] }, { n: 20, open: false, text: "", arts: [] },
+    { n: 21, open: false, text: "", arts: [] }, { n: 22, open: false, text: "", arts: [] },
+    { n: 23, open: false, text: "", arts: [] }, { n: 24, open: false, text: "", arts: [] }
+  ];
+  var NB_HEROES = [
+    { name: "ريان النور", img: "assets/nb-avatar-rayan.webp" },
+    { name: "ميرا السهم", img: "assets/nb-avatar-mira.webp" },
+    { name: "جود الحصن", img: "assets/nb-avatar-joud.webp" },
+    { name: "سامي الشرارة", img: "assets/nb-avatar-sami.webp" },
+    { name: "الأمير زين", img: "assets/nb-avatar-zain.webp" },
+    { name: "الحكيم ناصر", img: "assets/nb-avatar-nasser.webp" },
+    { name: "إمبراطور الكسوف", img: "assets/nb-avatar-emperor.webp" }
+  ];
+
+  /* موعد نزول الحلقة ١: الأربعاء ٢٠٢٧-٠١-٠٦ ٢٠:٠٠ بتوقيت الشام، ثم أسبوعياً */
+  function damascusUTC(y, mo, d, h, mi) {
+    var guess = Date.UTC(y, mo - 1, d, h, mi, 0);
+    var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Damascus", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" });
+    var parts = {}; fmt.formatToParts(new Date(guess)).forEach(function (p) { parts[p.type] = +p.value; });
+    var asUTC = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+    return guess - (asUTC - guess);
+  }
+  var NB_BASE = damascusUTC(2027, 1, 6, 20, 0);
+  function nbRelease(n) { return NB_BASE + (n - 1) * 7 * 864e5; }
+  function nbDateStr(ms) {
+    return new Intl.DateTimeFormat("ar", { timeZone: "Asia/Damascus", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(ms));
+  }
+  function nbReleased(n) { return Date.now() >= nbRelease(n); }
+  function nbPublished(ch) { return !!(ch.open && (ch.text || (ch.arts && ch.arts.length))); }
+
+  var LOCK_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg>';
+
+  function pageIntro() {
+    var h = "<h3>عن هذا الدفتر</h3>" +
+      "<p>هذا دفتر «نور الشام: ملوك الظلال» الرسمي، يرافق المسلسل حلقةً بحلقة: في يوم نزول كل حلقة تُفتح صفحتها هنا، فتقرأ أحداثها كما عُرضت وتشاهد رسومها — فصلاً يكتمل باكتمال الموسم.</p>" +
+      "<p>صفحات الحلقات التي لم تنزل بعد مقفلة بمواعيدها؛ لا شيء هنا يسبق عرضه على الشاشة.</p>" +
+      "<h3 style=\"margin-top:20px\">أبطال الحكاية</h3><div class=\"nb-heroes\">";
+    NB_HEROES.forEach(function (hr) {
+      h += "<div class=\"nb-hero\"><img loading=\"lazy\" src=\"" + hr.img + "\" alt=\"" + A.esc(hr.name) + "\" /><span>" + A.esc(hr.name) + "</span></div>";
+    });
+    return h + "</div>";
+  }
+  function idxRow(n) {
+    var ch = NOTEBOOK_CHAPTERS[n - 1];
+    var st = nbPublished(ch)
+      ? "<span class=\"nb-st open\">مفتوح</span>"
+      : "<span class=\"nb-st lock\">يُفتح " + A.esc(nbDateStr(nbRelease(n))) + "</span>";
+    return "<button class=\"nb-idx-row\" type=\"button\" data-nb-ch=\"" + n + "\"><span>الحلقة " + A.arN(n) + "</span>" + st + "</button>";
+  }
+  function pageIndex(from, to, title) {
+    var h = "<h3>" + title + "</h3><div class=\"nb-idx\">";
+    for (var n = from; n <= to; n++) h += idxRow(n);
+    return h + "</div>";
+  }
+  function pageChapter(n) {
+    var ch = NOTEBOOK_CHAPTERS[n - 1];
+    var head = "<h3>الحلقة " + A.arN(n) + "</h3>";
+    if (nbPublished(ch)) {
+      var h = head;
+      (ch.arts || []).forEach(function (src) { h += "<img class=\"nb-ch-art\" loading=\"lazy\" src=\"" + A.esc(src) + "\" alt=\"رسم من الحلقة " + A.arN(n) + "\" />"; });
+      return h + "<div class=\"nb-ch-text\">" + ch.text + "</div>";
+    }
+    if (!nbReleased(n)) {
+      return head + "<div class=\"nb-lock-box\"><div class=\"nb-lock-ic\">" + LOCK_SVG + "</div>" +
+        "<p class=\"nb-date\">يُفتح مع نزول الحلقة<br />" + A.esc(nbDateStr(nbRelease(n))) + " — ٢٠:٠٠ بتوقيت الشام</p>" +
+        "<p>أحداث هذه الحلقة ورسومها تصل إلى الدفتر يوم نزولها، لا قبل ذلك.</p></div>";
+    }
+    return head + "<div class=\"nb-lock-box\"><div class=\"nb-lock-ic\">" + LOCK_SVG + "</div>" +
+      "<p class=\"nb-date\">نزلت الحلقة — صفحتها تُنشر في الدفتر قريباً</p>" +
+      "<p>شاهد الحلقة الآن في مكتبة المنصة، وستجد أحداثها ورسومها هنا فور نشرها.</p>" +
+      "<button class=\"btn gold\" type=\"button\" data-nav=\"library\">إلى المكتبة</button></div>";
+  }
+
+  /* الصفحات: ٠ تعريف — ١ فهرس ١–١٢ — ٢ فهرس ١٣–٢٤ — ٣..٢٦ فصول الحلقات */
+  var PAGES = [
+    function () { return pageIntro(); },
+    function () { return pageIndex(1, 12, "فهرس الحلقات — الجزء الأول"); },
+    function () { return pageIndex(13, 24, "فهرس الحلقات — الجزء الثاني"); }
+  ];
+  NOTEBOOK_CHAPTERS.forEach(function (ch) { PAGES.push(function () { return pageChapter(ch.n); }); });
+
+  var closedEl = $("#nb-closed"), openWrap = $("#nb-openwrap"), pageEl = $("#nb-page"),
+      indEl = $("#nb-ind"), prevBtn = $("#nb-prev"), nextBtn = $("#nb-next"),
+      coverImg = $("#nb-cover-img"), bookEl = $("#nb-book");
+  if (!closedEl || !pageEl) return;
+  var cur = Math.min(Math.max(A.lsGet("ac2_nb_page", 0), 0), PAGES.length - 1);
+  var opened = false, turning = false, coverLoaded = false;
+
+  function loadCover() {
+    if (coverLoaded || !coverImg) return; coverLoaded = true;
+    var src = coverImg.getAttribute("data-src"); if (src) coverImg.src = src;
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-nav=\"notebook\"]") : null;
+    if (t) loadCover();
+  });
+
+  function render() {
+    pageEl.innerHTML = PAGES[cur]();
+    indEl.textContent = "صفحة " + A.arN(cur + 1) + " من " + A.arN(PAGES.length);
+    prevBtn.disabled = cur <= 0; nextBtn.disabled = cur >= PAGES.length - 1;
+    A.lsSet("ac2_nb_page", cur);
+    pageEl.querySelectorAll("[data-nb-ch]").forEach(function (b) {
+      b.addEventListener("click", function () { goTo(2 + (+b.getAttribute("data-nb-ch")), true); });
+    });
+  }
+  function goTo(idx, forward) {
+    if (turning || idx === cur || idx < 0 || idx >= PAGES.length) return;
+    turning = true;
+    var dir = typeof forward === "boolean" ? forward : idx > cur;
+    pageEl.classList.add(dir ? "out-next" : "out-prev");
+    setTimeout(function () {
+      cur = idx; render();
+      pageEl.classList.remove("out-next", "out-prev");
+      pageEl.classList.add(dir ? "in-next" : "in-prev");
+      setTimeout(function () { pageEl.classList.remove("in-next", "in-prev"); turning = false; }, 350);
+    }, 240);
+  }
+  prevBtn.addEventListener("click", function () { goTo(cur - 1, false); });
+  nextBtn.addEventListener("click", function () { goTo(cur + 1, true); });
+  $("#nb-open").addEventListener("click", function () {
+    if (opened) return; opened = true; loadCover();
+    var btn = this; btn.classList.add("opening"); btn.disabled = true;
+    setTimeout(function () {
+      closedEl.hidden = true; openWrap.hidden = false; render();
+    }, 900);
+  });
+  $("#nb-close").addEventListener("click", function () {
+    opened = false; openWrap.hidden = true; closedEl.hidden = false;
+    var btn = $("#nb-open"); btn.classList.remove("opening"); btn.disabled = false;
+  });
+  var tx = null;
+  bookEl.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+  bookEl.addEventListener("touchend", function (e) {
+    if (tx == null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (dx > 48) goTo(cur + 1, true);        /* سحب يميناً: الصفحة التالية (تقليب عربي) */
+    else if (dx < -48) goTo(cur - 1, false); /* سحب يساراً: الصفحة السابقة */
+  }, { passive: true });
 })();
 </script>
 </body>
