@@ -111,11 +111,12 @@
       @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/font-ibm-plex-sans-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
       :root {
-        --bg: #070b16; --bg2: #0b1120; --panel: #101828; --panel2: #0d1424;
-        --ink: #eef2f8; --muted: #a7b3c7; --line: #26314a;
-        --emerald: #1fd68a; --emerald-deep: #0d9d63; --violet: #9a6bff; --gold: #d9a94f; --gold2: #f0cd85;
-        --chip: #16203a; --shadow: rgba(0,0,0,.45);
-        --mosaic-a: #14213d; --mosaic-b: #1fd68a; --mosaic-c: #d9a94f; --mosaic-d: #9a6bff;
+        /* الثيم الاندماجي (الافتراضي «ليلي»): بنفسجي منتصف-ليلي، نص عاجي دافئ، عمق فيروزي */
+        --bg: #0d0619; --bg2: #1a0b36; --panel: #1e1139; --panel2: #170b2e;
+        --ink: #f4ead6; --muted: #b6a8cf; --line: #3b2a63;
+        --emerald: #2fe8c0; --emerald-deep: #0ea47e; --violet: #a06bff; --gold: #d9a94f; --gold2: #f0cd85;
+        --chip: #251647; --shadow: rgba(4,1,14,.55);
+        --mosaic-a: #1c1038; --mosaic-b: #2fe8c0; --mosaic-c: #d9a94f; --mosaic-d: #a06bff;
       }
       [data-theme="dawn"] {
         --bg: #f4efe4; --bg2: #efe7d6; --panel: #fffdf6; --panel2: #faf5e9;
@@ -1244,6 +1245,106 @@
       body.fs-lock .chrome-bar { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .chrome-open-btn, .chrome-bar-x { transition: none; } }
       html[data-motion="reduce"] .chrome-open-btn, html[data-motion="reduce"] .chrome-bar-x { transition: none; }
+
+      /* ============================================================
+         الثيم الاندماجي — الهوية البصرية الرئيسية للمنصة، مطبّقة على
+         الثيم الافتراضي («ليلي»/:root) فقط: قاعدة بنفسجية منتصف-ليلية،
+         بوستر يذوب في الخلفية، بطاقات زجاج مُثلج، إطارات ذهبية هندسية
+         رفيعة، عمق فيروزي شفقي، توهج نيون واحد لزر التشغيل الرئيسي،
+         وشارة قرمزية وحيدة لعناصر «جديد» على بطاقات الحلقات.
+         بقية الثيمات والتخصيصات (الألوان/الأيقونات) تبقى كما هي.
+         ============================================================ */
+
+      /* خلفية الصفحة: سماء بنفسجية عميقة مع شفق فيروزي خفيف */
+      html[data-theme="night"] body { background:
+        url("assets/bg-pattern-1.svg") 0 0 / 110px 110px repeat,
+        radial-gradient(1200px 560px at 50% -140px, color-mix(in srgb, var(--violet) 24%, transparent), transparent 64%),
+        radial-gradient(880px 460px at 88% 20%, rgba(47,232,200,.10), transparent 60%),
+        radial-gradient(1000px 620px at 8% 88%, color-mix(in srgb, var(--violet) 12%, transparent), transparent 62%),
+        linear-gradient(180deg, var(--bg2), var(--bg) 380px); background-color: var(--bg); }
+
+      /* المسرح: هالة بنفسجية أعمق ولمسة فيروزية جانبية */
+      html[data-theme="night"] .theater-sec { background:
+        radial-gradient(1150px 520px at 50% -100px, color-mix(in srgb, var(--violet) 26%, transparent), transparent 66%),
+        radial-gradient(700px 340px at 86% 30%, rgba(47,232,200,.08), transparent 62%),
+        linear-gradient(var(--bg2), var(--bg)); }
+      html[data-theme="night"] .theater-sec .series-log { color: #ddd2ef; }
+
+      /* ذوبان البوستر: حجاب أعمق من الأسفل + ذيل تدرّجي يلتحم بخلفية الصفحة */
+      html[data-theme="night"] .coming-veil { background: linear-gradient(180deg, rgba(13,6,30,.34), rgba(13,6,30,.62) 52%, rgba(11,4,25,.93)); }
+      html[data-theme="night"] .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 2; pointer-events: none;
+        background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 88%, transparent)); }
+
+      /* إطار المسرح: حدّ ذهبي أقوى، توهج بنفسجي خفيف، وزوايا هندسية ذهبية رفيعة */
+      html[data-theme="night"] .stage { border-color: color-mix(in srgb, var(--gold) 68%, var(--line));
+        box-shadow: 0 34px 80px var(--shadow), 0 0 0 6px color-mix(in srgb, var(--gold) 9%, transparent), 0 0 44px -12px color-mix(in srgb, var(--violet) 45%, transparent), inset 0 0 0 1px rgba(0,0,0,.35); }
+      html[data-theme="night"] .stage::before { content: ""; position: absolute; inset: 10px; z-index: 5; pointer-events: none; opacity: .85; background-repeat: no-repeat;
+        background:
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 top 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 top 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) left 0 bottom 0 / 2px 26px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 26px 2px,
+          linear-gradient(var(--gold2), var(--gold2)) right 0 bottom 0 / 2px 26px; }
+
+      /* بطاقات زجاج مُثلج: تدرّج بنفسجي شفاف + ضبابية مضبوطة + حدّ ذهبي خفيف */
+      html[data-theme="night"] .ep-card, html[data-theme="night"] .char-card, html[data-theme="night"] .back-card,
+      html[data-theme="night"] .news-card, html[data-theme="night"] .follow-card, html[data-theme="night"] .poll-box,
+      html[data-theme="night"] .prev-card, html[data-theme="night"] .explore-card, html[data-theme="night"] .owner-card,
+      html[data-theme="night"] .char-detail {
+        background: linear-gradient(180deg, rgba(64,42,120,.42), rgba(26,14,54,.55));
+        -webkit-backdrop-filter: blur(10px) saturate(1.35); backdrop-filter: blur(10px) saturate(1.35);
+        border-color: color-mix(in srgb, var(--gold) 34%, var(--line));
+        box-shadow: 0 14px 34px -18px var(--shadow), inset 0 1px 0 rgba(255,244,214,.10);
+      }
+      /* أداء التمرير: إطفاء ضبابية البطاقات أثناء التمرير النشط (نظام fx-scroll القائم) */
+      html.fx-scroll[data-theme="night"] .ep-card, html.fx-scroll[data-theme="night"] .char-card,
+      html.fx-scroll[data-theme="night"] .back-card, html.fx-scroll[data-theme="night"] .news-card,
+      html.fx-scroll[data-theme="night"] .follow-card, html.fx-scroll[data-theme="night"] .poll-box,
+      html.fx-scroll[data-theme="night"] .prev-card, html.fx-scroll[data-theme="night"] .explore-card,
+      html.fx-scroll[data-theme="night"] .owner-card, html.fx-scroll[data-theme="night"] .char-detail {
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+
+      /* الرقائق الزجاجية القائمة بلون بنفسجي ليلي بدل الأزرق */
+      html[data-theme="night"] .g-chip, html[data-theme="night"] .cd-cell, html[data-theme="night"] .wx-chip { background: rgba(22,11,48,.55); }
+      html[data-theme="night"] .hero-alt { background: rgba(22,11,48,.5); }
+      html[data-theme="night"] .cd-num { color: #fbf3df; }
+      html[data-theme="night"] .cd-lab { color: #c0b2da; }
+
+      /* زر التشغيل الرئيسي: توهج نيون فيروزي/زمردي واحد مدروس (يبقى ملء الزر لنظام لون الأزرار المخصص) */
+      html[data-theme="night"] .hero-play {
+        box-shadow: 0 0 0 2px rgba(47,232,200,.55), 0 0 26px -2px rgba(47,232,200,.75),
+          0 0 54px -6px color-mix(in srgb, var(--violet) 65%, transparent),
+          0 16px 38px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.35);
+      }
+      html[data-theme="night"] .hero-play:hover {
+        box-shadow: 0 0 0 2px rgba(47,232,200,.8), 0 0 34px 0 rgba(47,232,200,.85),
+          0 0 64px -4px color-mix(in srgb, var(--violet) 70%, transparent),
+          0 20px 44px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.35);
+      }
+
+      /* الشارة القرمزية الوحيدة: عناصر «جديد» على بطاقات الحلقات فقط */
+      html[data-theme="night"] .ep-card .status.new {
+        color: #fff; background: linear-gradient(90deg, #c21746, #e8255c);
+        border-color: color-mix(in srgb, #ff4d79 55%, transparent); font-weight: 800;
+        box-shadow: 0 4px 14px -4px rgba(232,37,92,.65);
+      }
+
+      /* جوال: ضبابية أخفّ وخلفية أكثف للبطاقات (نفس منطق تخفيف الزجاج القائم) */
+      @media (max-width: 860px) {
+        html[data-theme="night"] .ep-card, html[data-theme="night"] .char-card, html[data-theme="night"] .back-card,
+        html[data-theme="night"] .news-card, html[data-theme="night"] .follow-card, html[data-theme="night"] .poll-box,
+        html[data-theme="night"] .prev-card, html[data-theme="night"] .explore-card, html[data-theme="night"] .owner-card,
+        html[data-theme="night"] .char-detail {
+          -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+          background: linear-gradient(180deg, rgba(52,34,102,.66), rgba(22,12,48,.78));
+        }
+        html[data-theme="night"] .g-chip, html[data-theme="night"] .hero-alt,
+        html[data-theme="night"] .cd-cell, html[data-theme="night"] .wx-chip { background: rgba(20,10,44,.78); }
+      }
     </style>
     <style>
       /* ——— المجتمع والعضوية (تحسين تدريجي: لا يظهر إلا عند توفر الخلفية) ——— */
