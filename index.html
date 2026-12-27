@@ -929,6 +929,22 @@
       .accent-grid button:hover { background: var(--chip); }
       .accent-grid button.on { background: color-mix(in srgb, var(--emerald) 14%, var(--chip)); border-color: color-mix(in srgb, var(--emerald) 55%, var(--line)); font-weight: 700; }
 
+      /* ——— صفوف الإعدادات الموحّدة: أيقونة + اسم + وصف + تحكم بمحاذاة ثابتة ——— */
+      .set-group h3 { display: flex; align-items: center; gap: 10px; }
+      .set-group h3::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+      .set-row { display: flex; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+      .set-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+      .set-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--chip); border: 1px solid var(--line); color: var(--gold); }
+      .set-meta { flex: 1 1 auto; min-width: 110px; }
+      .set-meta b { display: block; font-size: .99rem; font-weight: 700; color: var(--ink); }
+      .set-meta small { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+      .set-ctl { flex: 0 1 350px; min-width: 0; }
+      .set-ctl .seg { width: 100%; }
+      .set-row.stack { display: block; }
+      .set-row.stack .set-head { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+      .set-row.stack .set-ctl { width: 100%; }
+      @media (max-width: 680px) { .set-row { flex-wrap: wrap; } .set-ctl { flex: 1 1 100%; } }
+
       /* ——— تحميل التطبيق: زر بارز بهوية المنصة ——— */
       .app-dl { display: flex; gap: 14px; align-items: flex-start; }
       .app-dl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1242,7 +1258,7 @@
       .ac-msg.ok { color: var(--emerald); }
       .acct-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
       .acct-hello { font-size: 1.05rem; margin: 0 0 8px; }
-      .acct-hello b { color: var(--emerald); }
+      .acct-hello b { color: #fff; }
       .cmt-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
       .cmt { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
       .cmt-head { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
@@ -1260,6 +1276,23 @@
       .ep-panel { position: fixed; z-index: 121; inset-inline: 12px; bottom: 12px; max-height: 86vh; overflow: auto;
         background: var(--panel); border: 1px solid var(--gold); border-radius: 18px; padding: 18px; }
       @media (min-width: 720px) { .ep-panel { inset-inline: auto; width: 620px; left: 50%; transform: translateX(-50%); } }
+
+      /* ——— نافذة الترحيب: أول زيارة فقط ——— */
+      .welcome-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 130; }
+      .welcome-modal { position: fixed; z-index: 131; inset-inline: 16px; top: 50%; transform: translateY(-50%); background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, #fff 3%), var(--panel)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: var(--r-lg); padding: 30px 24px 24px; text-align: center; box-shadow: 0 30px 60px -18px rgba(0,0,0,.55); animation: welcome-in .3s var(--ease); }
+      @media (min-width: 720px) { .welcome-modal { inset-inline: auto; width: 450px; left: 50%; transform: translate(-50%,-50%); } }
+      @keyframes welcome-in { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .welcome-modal { animation: none; } }
+      html[data-motion="reduce"] .welcome-modal { animation: none; }
+      .welcome-x { position: absolute; top: 10px; inset-inline-end: 10px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font-size: 1.25rem; line-height: 1; cursor: pointer; }
+      .welcome-star { color: var(--gold); display: flex; justify-content: center; margin-bottom: 12px; }
+      .welcome-modal h3 { margin: 0 0 10px; font-size: 1.35rem; color: var(--ink); }
+      .welcome-modal p { margin: 0 0 20px; color: var(--muted); line-height: 1.9; font-size: .97rem; }
+      .welcome-actions { display: flex; flex-direction: column; gap: 9px; }
+      .welcome-btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit; }
+      .welcome-btn.primary { background: linear-gradient(90deg, var(--emerald-deep), var(--emerald)); border-color: color-mix(in srgb, var(--gold) 60%, transparent); color: #04160d; }
+      [data-theme="dawn"] .welcome-btn.primary, [data-theme="sand"] .welcome-btn.primary, [data-theme="pearl"] .welcome-btn.primary { color: #fff; }
+      .welcome-btn.ghost { background: none; border-color: transparent; color: var(--muted); font-weight: 400; min-height: 44px; }
       .ep-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
       .ep-panel-head b { font-size: 1.15rem; }
       .ep-panel-close { background: none; border: 1px solid var(--line); color: var(--ink);
@@ -1397,7 +1430,7 @@
             <p class="owner-bio">يؤمن بأنّ للشام حكاياتٍ تستحق أن تُروى للعالم بلغة الأنمي، فأسّس «أنمي كلاس» بيتاً لأعمالٍ عربيةٍ أصيلة تحمل روح دمشق ونورها الذي لا ينطفئ.</p>
             <button class="owner-more" id="owner-more-btn" aria-expanded="false" aria-controls="owner-full">النبذة الكاملة</button>
             <div class="owner-full" id="owner-full" hidden>
-              <p class="owner-bio">يؤمن تريستان الخليلي بأنّ للشام حكاياتٍ تستحق أن تُروى للعالم بلغة الأنمي، فأسّس «أنمي كلاس» لتكون بيتاً لأعمالٍ عربيةٍ أصيلة تحمل روح دمشق: حاراتها وبوّاباتها ونورها الذي لا ينطفئ. ومن هذه الرؤية وُلدت «نور الشام: ملوك الظلال» — حكايةُ مدينةٍ يُسرَق نورُها، وقلوبٍ شابّة ترفض أن تنحني للظلال. هدفه أن تصل الحكاية الشامية إلى كلّ شاشة، بهويةٍ لا تُشبه إلا نفسها.</p>
+              <p class="owner-bio">في حارات دمشق وبوّاباتها وُلدت هذه الرؤية، ومنها خرجت «نور الشام: ملوك الظلال» — حكايةُ مدينةٍ يُسرق نورُها، وقلوبٍ شابّة ترفض أن تنحني للظلال. هدف تريستان أن تصل الحكاية الشامية إلى كلّ شاشةٍ في العالم، بهويةٍ لا تُشبه إلا نفسها، وأن تكبر «أنمي كلاس» بيتاً لكل عملٍ عربيٍّ أصيل.</p>
             </div>
           </div>
         </div>
@@ -1574,100 +1607,145 @@
         <p class="sec-desc">كل ما يخص المنصة وتخصيصك في مكان واحد — تُحفظ اختياراتك على جهازك فقط وتُطبَّق فوراً.</p>
 
         <div class="set-group">
-          <h3>المظهر</h3>
-          <div class="theme-grid">
-            <button data-set-theme="night"><span class="swatch" style="background:#0b1120"></span>ليلي</button>
-            <button data-set-theme="abyss"><span class="swatch" style="background:#050a16"></span>ليلي عميق</button>
-            <button data-set-theme="dawn"><span class="swatch" style="background:#f4efe4"></span>فجر الشام</button>
-            <button data-set-theme="pearl"><span class="swatch" style="background:#f6f4ee"></span>لؤلؤي</button>
-            <button data-set-theme="emerald"><span class="swatch" style="background:#0a2117"></span>زمردي</button>
-            <button data-set-theme="eclipse"><span class="swatch" style="background:#1a1030"></span>كسوف</button>
-            <button data-set-theme="royal"><span class="swatch" style="background:#1f1138"></span>بنفسجي ملكي</button>
-            <button data-set-theme="sand"><span class="swatch" style="background:#f3ead2"></span>رملي</button>
-            <button data-set-theme="harbor"><span class="swatch" style="background:#0a2238"></span>ميناء</button>
+          <h3>المظهر والثيمات</h3>
+          <div class="set-row stack">
+            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span><div class="set-meta"><b>ثيم المنصة</b><small>جوّ الألوان العام للمنصة — يُحفظ اختيارك على جهازك.</small></div></div>
+            <div class="set-ctl">
+              <div class="theme-grid">
+                          <button data-set-theme="night"><span class="swatch" style="background:#0b1120"></span>ليلي</button>
+                          <button data-set-theme="abyss"><span class="swatch" style="background:#050a16"></span>ليلي عميق</button>
+                          <button data-set-theme="dawn"><span class="swatch" style="background:#f4efe4"></span>فجر الشام</button>
+                          <button data-set-theme="pearl"><span class="swatch" style="background:#f6f4ee"></span>لؤلؤي</button>
+                          <button data-set-theme="emerald"><span class="swatch" style="background:#0a2117"></span>زمردي</button>
+                          <button data-set-theme="eclipse"><span class="swatch" style="background:#1a1030"></span>كسوف</button>
+                          <button data-set-theme="royal"><span class="swatch" style="background:#1f1138"></span>بنفسجي ملكي</button>
+                          <button data-set-theme="sand"><span class="swatch" style="background:#f3ead2"></span>رملي</button>
+                          <button data-set-theme="harbor"><span class="swatch" style="background:#0a2238"></span>ميناء</button>
+                        </div>
+            </div>
+          </div>
+          <div class="set-row stack">
+            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6s6.4 6.9 6.4 10.9a6.4 6.4 0 1 1-12.8 0C5.6 10.5 12 3.6 12 3.6z"/></svg></span><div class="set-meta"><b>لون الأزرار</b><small>لون الأزرار واللمسات البارزة في المنصة كلها — يتغيّر فوراً ويُحفظ على جهازك.</small></div></div>
+            <div class="set-ctl">
+              <div class="accent-grid">
+                          <button data-accent-set="default"><span class="swatch" style="background:#1fd68a"></span>زمردي</button>
+                          <button data-accent-set="gold"><span class="swatch" style="background:#dfae4a"></span>ذهبي</button>
+                          <button data-accent-set="azure"><span class="swatch" style="background:#4db8e8"></span>سماوي</button>
+                          <button data-accent-set="violet"><span class="swatch" style="background:#a678ff"></span>بنفسجي</button>
+                          <button data-accent-set="rose"><span class="swatch" style="background:#f2729a"></span>وردي</button>
+                          <button data-accent-set="teal"><span class="swatch" style="background:#2fe8c8"></span>فيروزي</button>
+                          <button data-accent-set="white"><span class="swatch" style="background:#ffffff"></span>أبيض</button>
+                          <button data-accent-set="black"><span class="swatch" style="background:#101216"></span>الأسود الافتراضي</button>
+                        </div>
+              <div class="set-actions"><button class="chip-btn" id="accent-reset">إعادة تعيين اللون الافتراضي</button></div>
+            </div>
           </div>
         </div>
 
         <div class="set-group">
-          <h3>لون الأزرار</h3>
-          <p class="set-note" style="margin:0 0 10px">لون الأزرار واللمسات البارزة في المنصة كلها — يتغيّر فوراً ويُحفظ على جهازك.</p>
-          <div class="accent-grid">
-            <button data-accent-set="default"><span class="swatch" style="background:#1fd68a"></span>زمردي</button>
-            <button data-accent-set="gold"><span class="swatch" style="background:#dfae4a"></span>ذهبي</button>
-            <button data-accent-set="azure"><span class="swatch" style="background:#4db8e8"></span>سماوي</button>
-            <button data-accent-set="violet"><span class="swatch" style="background:#a678ff"></span>بنفسجي</button>
-            <button data-accent-set="rose"><span class="swatch" style="background:#f2729a"></span>وردي</button>
-            <button data-accent-set="teal"><span class="swatch" style="background:#2fe8c8"></span>فيروزي</button>
-            <button data-accent-set="white"><span class="swatch" style="background:#ffffff"></span>أبيض</button>
-            <button data-accent-set="black"><span class="swatch" style="background:#101216"></span>الأسود الافتراضي</button>
+          <h3>الخلفية والطقس</h3>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.7a4.1 4.1 0 0 0 .7-8.13A6.1 6.1 0 0 0 5.6 11.6 3.6 3.6 0 0 0 7 18.5z"/></svg></span>
+            <div class="set-meta"><b>الطقس على الشاشة</b><small>طبقة خفيفة لا تعيق النقر، وتتوقف تلقائياً أثناء تشغيل الفيديو.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="اختيار الطقس">
+                          <button data-wx="off">إيقاف</button>
+                          <button data-wx="snow">ثلج</button>
+                          <button data-wx="rain">مطر</button>
+                        </div>
+            </div>
           </div>
-          <div class="set-actions"><button class="chip-btn" id="accent-reset">إعادة تعيين اللون الافتراضي</button></div>
-        </div>
-
-        <div class="set-group">
-          <h3>الطقس على الشاشة</h3>
-          <div class="seg" role="group" aria-label="اختيار الطقس">
-            <button data-wx="off">إيقاف</button>
-            <button data-wx="snow">ثلج</button>
-            <button data-wx="rain">مطر</button>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h6M14.5 12h6"/><rect x="9.9" y="9.9" width="4.2" height="4.2" transform="rotate(45 12 12)"/></svg></span>
+            <div class="set-meta"><b>نمط الفواصل والزخرفة</b><small>شكل الفواصل والزخارف بين أقسام المنصة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="نمط الفواصل والزخرفة">
+                          <button data-divset="gold">ذهبي هندسي</button>
+                          <button data-divset="stars">نجمي خفيف</button>
+                          <button data-divset="none">بدون</button>
+                        </div>
+            </div>
           </div>
-          <p class="set-note">طبقة خفيفة لا تعيق النقر، وتتوقف تلقائياً أثناء تشغيل الفيديو.</p>
-        </div>
-
-        <div class="set-group">
-          <h3>نغمة المنصة</h3>
-          <button class="tune-btn" id="tune-btn-2" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg><span id="tune-btn-txt-2">تشغيل النغمة</span></button>
-          <p class="set-note">لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</p>
-        </div>
-
-        <div class="set-group">
-          <h3>الخط والحركة</h3>
-          <p class="set-note" style="margin:0 0 6px">حجم الخط</p>
-          <div class="seg" role="group" aria-label="حجم الخط">
-            <button data-fset="normal">عادي</button>
-            <button data-fset="large">كبير</button>
-            <button data-fset="xlarge">أكبر</button>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6"/></svg></span>
+            <div class="set-meta"><b>شدة حركة الخلفية</b><small>سرعة وحيوية حركة خلفية المنصة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="شدة حركة الخلفية">
+                          <button data-bgset="calm">هادئة</button>
+                          <button data-bgset="medium">متوسطة</button>
+                          <button data-bgset="lively">حية</button>
+                        </div>
+            </div>
           </div>
-          <p class="set-note" style="margin:12px 0 6px">الحركة</p>
-          <div class="seg" role="group" aria-label="تقليل الحركة">
-            <button data-mset="auto">طبيعية</button>
-            <button data-mset="reduce">تقليل الحركة</button>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>
+            <div class="set-meta"><b>كثافة حقل النجوم</b><small>عدد النجوم المتناثرة في خلفية المنصة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="كثافة حقل النجوم">
+                          <button data-starset="none">بدون</button>
+                          <button data-starset="low">منخفضة</button>
+                          <button data-starset="medium">متوسطة</button>
+                          <button data-starset="high">عالية</button>
+                        </div>
+            </div>
           </div>
-        </div>
-
-        <div class="set-group">
-          <h3>الزخارف والحركة</h3>
-          <p class="set-note" style="margin:0 0 6px">نمط الفواصل والزخرفة</p>
-          <div class="seg" role="group" aria-label="نمط الفواصل والزخرفة">
-            <button data-divset="gold">ذهبي هندسي</button>
-            <button data-divset="stars">نجمي خفيف</button>
-            <button data-divset="none">بدون</button>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg></span>
+            <div class="set-meta"><b>الزخارف الهندسية الخلفية</b><small>النجوم الهندسية الثمانية خلف المحتوى.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="إظهار الزخارف الهندسية الخلفية">
+                          <button data-ornset="on">ظاهرة</button>
+                          <button data-ornset="off">مخفية</button>
+                        </div>
+            </div>
           </div>
-          <p class="set-note" style="margin:12px 0 6px">شدة حركة الخلفية</p>
-          <div class="seg" role="group" aria-label="شدة حركة الخلفية">
-            <button data-bgset="calm">هادئة</button>
-            <button data-bgset="medium">متوسطة</button>
-            <button data-bgset="lively">حية</button>
-          </div>
-          <p class="set-note" style="margin:12px 0 6px">كثافة حقل النجوم</p>
-          <div class="seg" role="group" aria-label="كثافة حقل النجوم">
-            <button data-starset="none">بدون</button>
-            <button data-starset="low">منخفضة</button>
-            <button data-starset="medium">متوسطة</button>
-            <button data-starset="high">عالية</button>
-          </div>
-          <p class="set-note" style="margin:12px 0 6px">الزخارف الهندسية الخلفية</p>
-          <div class="seg" role="group" aria-label="إظهار الزخارف الهندسية الخلفية">
-            <button data-ornset="on">ظاهرة</button>
-            <button data-ornset="off">مخفية</button>
-          </div>
-          <p class="set-note" style="margin:12px 0 6px">توهج البطاقات</p>
-          <div class="seg" role="group" aria-label="نمط توهج البطاقات">
-            <button data-glowset="gold">ذهبي</button>
-            <button data-glowset="emerald">زمردي</button>
-            <button data-glowset="none">بدون</button>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg></span>
+            <div class="set-meta"><b>توهج البطاقات</b><small>لون التوهج حول حواف البطاقات.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="نمط توهج البطاقات">
+                          <button data-glowset="gold">ذهبي</button>
+                          <button data-glowset="emerald">زمردي</button>
+                          <button data-glowset="none">بدون</button>
+                        </div>
+            </div>
           </div>
           <p class="set-note">تخصيصات بصرية تُطبَّق فوراً على المنصة كلها وتُحفظ على جهازك.</p>
+        </div>
+
+        <div class="set-group">
+          <h3>الصوت</h3>
+          <div class="set-row stack">
+            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg></span><div class="set-meta"><b>نغمة المنصة</b><small>لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</small></div></div>
+            <div class="set-ctl">
+              <button class="tune-btn" id="tune-btn-2" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg><span id="tune-btn-txt-2">تشغيل النغمة</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-group">
+          <h3>القراءة والحركة</h3>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5v-2h15v2M12 4.5v15M8.8 19.5h6.4"/></svg></span>
+            <div class="set-meta"><b>حجم الخط</b><small>حجم نصوص المنصة على الشاشة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="حجم الخط">
+                          <button data-fset="normal">عادي</button>
+                          <button data-fset="large">كبير</button>
+                          <button data-fset="xlarge">أكبر</button>
+                        </div>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.6-6.2 4.2 12.4L16.4 12H21"/></svg></span>
+            <div class="set-meta"><b>الحركة</b><small>تقليل الحركات والانتقالات داخل المنصة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="تقليل الحركة">
+                          <button data-mset="auto">طبيعية</button>
+                          <button data-mset="reduce">تقليل الحركة</button>
+                        </div>
+            </div>
+          </div>
         </div>
 
         <div class="set-group" data-acct-sec hidden>
@@ -1680,7 +1758,7 @@
           <div data-sugg-box></div>
         </div>
 
-        <div class="set-group">
+        <div class="set-group" id="set-app-group">
           <h3>تحميل التطبيق</h3>
           <div class="app-dl">
             <div class="app-dl-main">
@@ -3287,6 +3365,7 @@
 
         /* ---------- الإقلاع: لا شيء يظهر إن غابت الخلفية ---------- */
         api("auth.php?action=me").then(function (j) {
+          if (window.__acWelcomeDecide) window.__acWelcomeDecide(!!(j && j.ok && j.user));
           if (!j || !j.ok) return;
           state.me = j.user || null;
           state.csrf = j.csrf || "";
@@ -3294,9 +3373,24 @@
           renderAcct();
           renderSugg();
           refreshComments();
-        }).catch(function () { /* صفحة ثابتة كاملة بلا مجتمع */ });
+        }).catch(function () { /* صفحة ثابتة كاملة بلا مجتمع */
+          if (window.__acWelcomeDecide) window.__acWelcomeDecide(false);
+        });
       })();
     </script>
+    <!-- نافذة الترحيب: تظهر مرة واحدة عند أول زيارة فقط -->
+    <div class="welcome-scrim" id="welcome-scrim" hidden></div>
+    <div class="welcome-modal" id="welcome-modal" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <button class="welcome-x" id="welcome-x" type="button" aria-label="إغلاق">×</button>
+      <div class="welcome-star" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g></svg></div>
+      <h3 id="welcome-title">أهلاً بك في أنمي كلاس</h3>
+      <p>أنشئ حسابك لتعلّق وتقيّم وتشارك في حديث الحارة — أو تابع كزائر وتصفّح بحرّيتك الكاملة.</p>
+      <div class="welcome-actions">
+        <a class="welcome-btn primary" id="welcome-register" href="https://animeclass.rf.gd/" target="_blank" rel="noopener">إنشاء حساب</a>
+        <button class="welcome-btn" id="welcome-app" type="button">حمّل التطبيق</button>
+        <button class="welcome-btn ghost" id="welcome-guest" type="button">متابعة كزائر</button>
+      </div>
+    </div>
     <!-- نافذة الحلقة: التقييم والتعليقات (تُبنى عند توفر خلفية المجتمع) -->
     <div class="ep-panel-scrim" id="ep-panel-scrim" hidden></div>
     <div class="ep-panel" id="ep-panel" hidden role="dialog" aria-modal="true" aria-labelledby="ep-panel-title">
@@ -3307,5 +3401,61 @@
       <div id="ep-rate"></div>
       <div id="ep-comments"></div>
     </div>
+    <script>
+      /* ---------- نافذة الترحيب: أول زيارة فقط (مفتاح محلي على الجهاز، بلا أي جمع بيانات جديد) ---------- */
+      (function () {
+        "use strict";
+        var KEY = "ac_welcomed_v1";
+        var modal = document.getElementById("welcome-modal");
+        var scrim = document.getElementById("welcome-scrim");
+        if (!modal || !scrim) return;
+        function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }
+        function mark() { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+        if (seen()) return;
+        var decided = false, loggedIn = false, ready = false, shown = false;
+        function show() { if (shown || loggedIn || seen()) return; shown = true; scrim.hidden = false; modal.hidden = false; }
+        function maybe() { if (ready && decided) show(); }
+        function hide() { scrim.hidden = true; modal.hidden = true; }
+        function dismiss() { mark(); hide(); }
+        /* إقلاع نسخة الخادم يبلّغ حالة الدخول: المسجّل لا يرى النافذة أبداً ويُحفظ المفتاح صامتاً */
+        window.__acWelcomeDecide = function (li) {
+          decided = true; loggedIn = !!li;
+          if (loggedIn) { mark(); hide(); return; }
+          maybe();
+        };
+        setTimeout(function () { ready = true; maybe(); }, 800);
+        setTimeout(function () { if (!decided) { decided = true; maybe(); } }, 3000);
+        document.getElementById("welcome-x").addEventListener("click", dismiss);
+        document.getElementById("welcome-guest").addEventListener("click", dismiss);
+        scrim.addEventListener("click", dismiss);
+        document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && shown && !modal.hidden) dismiss(); });
+        var reg = document.getElementById("welcome-register");
+        if (reg && reg.tagName === "A") {
+          reg.addEventListener("click", function () { mark(); hide(); });
+        } else if (reg) {
+          reg.addEventListener("click", function () {
+            dismiss();
+            if (window.showView) window.showView("settings");
+            setTimeout(function () {
+              var box = document.querySelector("#view-settings [data-acct-box]");
+              if (!box) return;
+              var grp = box.closest ? box.closest(".set-group") : null;
+              if (grp) grp.scrollIntoView({ behavior: "smooth", block: "center" });
+              var tab = box.querySelector('[data-tab="register"]');
+              if (tab) tab.click();
+            }, 80);
+          });
+        }
+        var app = document.getElementById("welcome-app");
+        if (app) app.addEventListener("click", function () {
+          dismiss();
+          if (window.showView) window.showView("settings");
+          setTimeout(function () {
+            var g = document.getElementById("set-app-group");
+            if (g) g.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+        });
+      })();
+    </script>
   </body>
 </html>
