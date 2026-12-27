@@ -5,7 +5,7 @@
 <script>
 /* ===== حارس النسخة — أول سطر تنفيذي: بناء جديد يصفّر إرث المظهر ويفرض الليلي ===== */
 (function () {
-  var BUILD = "2026-12-27-rebuild2";
+  var BUILD = "2026-12-27-rebuild3";
   try {
     var prev = localStorage.getItem("ac2_build");
     if (prev !== BUILD) {
@@ -660,7 +660,9 @@ html[dir="rtl"] .drawer { transform: translateX(-110%); } html[dir="rtl"] .drawe
 .toast { position: fixed; bottom: calc(108px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%, 16px); z-index: 990;
   padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: .93rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100vw - 30px); text-align: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-#star-canvas, #wx-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#star-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* كنفس الطقس فوق المحتوى والترويسة والشريط السفلي (900) وتحت الحجاب والنوافذ المنبثقة (950+): الثلج/المطر يتساقط على الصفحة كلها مرئياً ولا يغطي النوافذ */
+#wx-canvas { position: fixed; inset: 0; z-index: 940; pointer-events: none; }
 html[data-motion="off"] * { animation-duration: .001s !important; transition-duration: .001s !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .chrome-bar { display: none; position: relative; z-index: 920; padding: 12px 16px; background: #2E1A5C; color: #F2F4F8; font-size: .9rem; line-height: 1.7; }
