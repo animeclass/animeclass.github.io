@@ -5,7 +5,7 @@
 <script>
 /* ===== حارس النسخة — أول سطر تنفيذي: بناء جديد يصفّر إرث المظهر ويفرض الليلي ===== */
 (function () {
-  var BUILD = "2026-12-27-rebuild1";
+  var BUILD = "2026-12-27-rebuild2";
   try {
     var prev = localStorage.getItem("ac2_build");
     if (prev !== BUILD) {
@@ -259,6 +259,11 @@ a { color: #0FBF8A; }
 .poster-frame::before { top: -8px; inset-inline-start: -8px; }
 .poster-frame::after { bottom: -8px; inset-inline-end: -8px; }
 .poster-frame img { display: block; width: 100%; border-radius: 12px; }
+/* مقاس البوستر على الهاتف: إطار مدمج بنسبة أبعاد ثابتة وارتفاع محدود، حتى لا يبتلع البوستر الشاشة ويدفع العدّاد بعيداً */
+@media (max-width: 640px) {
+  .poster-frame { width: min(300px, 82vw, 46vh); margin-top: 24px; }
+  .poster-frame img { width: 100%; aspect-ratio: 4 / 5; max-height: 54vh; object-fit: cover; object-position: 50% 28%; }
+}
 .poster-tag { position: absolute; bottom: 22px; inset-inline-start: 22px; padding: 5px 14px; border-radius: 999px;
   background: rgba(18, 8, 31, .85); border: 1px solid rgba(212, 175, 55, .6); color: #F0CD85; font-weight: 700; font-size: .85rem;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -310,6 +315,17 @@ a { color: #0FBF8A; }
 .bn-center:active .bn-ring { transform: scale(.93); }
 @media (max-width: 560px) { .th-moon { width: 62px; height: 62px; top: 96px; } .th-lantern.r { display: none; } .acct-chip .acct-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { .th-lantern { animation: none; } .cd-num.flip { animation: none; } }
+/* ---------- خلفية الفرقة المختارة (الوحش بالنص والشخصيات قدّامه) ----------
+   طبقة ثابتة تحت المحتوى عبر body::before، وتعتيم متدرّج بألوان حرفية فقط:
+   أفتح في الأعلى حيث المشهد، ويشتدّ نزولاً حتى يستقرّ بنفسجياً مصمتاً أسفل
+   الشاشة حيث النصوص والبطاقات. الأنماط الاختيارية (body::after) تبقى فوقها. */
+html[data-theme="night"] body::before {
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(123, 79, 208, .13), rgba(123, 79, 208, 0) 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(15, 191, 138, .05), rgba(15, 191, 138, 0) 60%),
+    linear-gradient(180deg, rgba(18, 8, 31, .26) 0%, rgba(18, 8, 31, .44) 30%, rgba(18, 8, 31, .72) 56%, rgba(18, 8, 31, .91) 79%, #12081F 97%),
+    url("assets/bg-ensemble.webp") center top / cover no-repeat #12081F;
+}
 </style>
 <style id="main-css">
 /* ============================================================
@@ -347,6 +363,9 @@ main { padding-bottom: 118px; }
 .view.on { display: block; animation: viewIn .38s var(--ease); }
 @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .block { padding: 46px 0 8px; content-visibility: auto; contain-intrinsic-size: auto 620px; }
+/* إصلاح قصّ عناوين الأقسام تحت الترويسة الثابتة (ارتفاعها 65px): هامش تمرير يعوّضها عند scrollIntoView، وحشوة علوية أكبر لأول قسم في كل واجهة */
+.block, .theater { scroll-margin-top: 84px; }
+.view > .block:first-child { padding-top: 88px; }
 .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .sec-head h2 { margin: 0; font-size: 1.55rem; font-weight: 800; color: var(--txt); }
 .sec-head .star-ic { flex: none; }
