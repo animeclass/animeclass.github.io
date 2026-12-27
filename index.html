@@ -2,6 +2,40 @@
 <html lang="ar" dir="rtl" data-theme="night" data-accent="black">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script>
+      /* حارس النسخة والكاش (٢٠٢٦-١٢-٢٧): هذا المستند لم يحمل أي دفاع
+         كاشي، فتُبقي متصفحات الجوال نسخاً قديمة منه ولا يصلها أي إصلاح
+         لاحق (وسكربتات الترحيل داخل المستند الجديد لا تعمل أبداً على
+         جهازٍ يرسم النسخة المخزّنة). عند أول تحميل لنسخة بناء جديدة:
+         تُصفَّر مفاتيح المظهر والخلفية والطقس والأيقونات المحفوظة
+         (وتبقى بيانات الزائر: قائمتي، الاستطلاع، المشاهَد، المسودات،
+         وأي مفتاح جلسة/عضوية)، ثم إعادة تحميل واحدة بعلامة نسخة في
+         الرابط تكسر كاش المستند والأصول معاً. لا يتكرر لنفس النسخة. */
+      (function () {
+        try {
+          var B = "2026-12-27-bgfix3";
+          if (localStorage.getItem("ac-build") === B) return;
+          var keepNames = { "ac-mylist": 1, "ac-poll": 1, "ac-poll-map": 1, "ac-seen-news": 1, "ac-seen-chars": 1, "ac-last-visit": 1, "ac-sugg-draft": 1, "ac-notif-readall": 1 };
+          var keepRe = /token|session|auth|member|user|live|login/i;
+          var drop = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("ac-") === 0 && !keepNames[k] && !keepRe.test(k)) drop.push(k);
+          }
+          drop.forEach(function (k) { localStorage.removeItem(k); });
+          localStorage.setItem("ac-build", B);
+          if (!sessionStorage.getItem("ac-build-rl")) {
+            sessionStorage.setItem("ac-build-rl", "1");
+            var p = new URLSearchParams(location.search);
+            p.set("acv", B);
+            location.replace(location.pathname + "?" + p.toString() + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script>
       /* كشف تطبيقنا نفسه: من يتصفّح من داخل تطبيق «أنمي كلاس» (لاحقة
          AnimeClassApp في User-Agent) لا يرى أي عنصر «تحميل التطبيق»
@@ -21,7 +55,7 @@
          وبنفس صيغة التخزين (JSON) التي يستخدمها store(). */
       (function () {
         try {
-          var MIGK = "ac-theme-migv", MIGV = "fusion-2026-12-27";
+          var MIGK = "ac-theme-migv", MIGV = "fusion-2026-12-27-2";
           if (localStorage.getItem(MIGK) !== JSON.stringify(MIGV)) {
             localStorage.setItem("ac-theme", JSON.stringify("night"));
             localStorage.setItem(MIGK, JSON.stringify(MIGV));
@@ -1566,6 +1600,21 @@
           background: #fff; clip-path: none; }
         html[data-theme="night"] .tune-chip { bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), 0px)); }
       }
+
+      /* ——— تحصين الخلفية الأصلية (٢٠٢٦-١٢-٢٧، بأمر حمودة): المسرح
+         سينمائي داكن قسراً في كل الثيمات وكل الحالات المحفوظة — البوستر
+         يذوب في البنفسجي الليلي الاندماجي فقط، ولا يملك أي ثيم أو طبقة
+         أو حالة طقس أن يغسله بلون فاتح أبداً. القواعد التالية مقصودة
+         أن تتفوّق على أي قاعدة ثيم سابقة أو لاحقة. ——— */
+      .theater-sec { background:
+        radial-gradient(1150px 520px at 50% -100px, rgba(160,107,255,.26), transparent 66%),
+        radial-gradient(700px 340px at 86% 30%, rgba(47,232,200,.08), transparent 62%),
+        linear-gradient(#1a0b36, #0d0619) !important; }
+      .stage { background: #000 !important; }
+      .hero-art::after { background:
+        linear-gradient(180deg, rgba(13,6,25,.66) 0%, rgba(13,6,25,.42) 26%, rgba(13,6,25,.40) 48%, rgba(13,6,25,.86) 76%, #0d0619 100%),
+        radial-gradient(95% 62% at 50% 26%, transparent 40%, rgba(13,6,25,.55) 100%) !important; }
+      .coming-veil { background: linear-gradient(180deg, rgba(13,6,30,.34), rgba(13,6,30,.62) 52%, rgba(11,4,25,.93)) !important; }
     </style>
     <style>
       /* ——— المجتمع والعضوية (تحسين تدريجي: لا يظهر إلا عند توفر الخلفية) ——— */
@@ -1736,7 +1785,7 @@
     <header class="topbar">
       <div class="wrap topbar-in">
         <button class="brand view-link" data-view="home" aria-label="أنمي كلاس — العودة إلى الرئيسية">
-          <span class="brand-frame"><img src="assets/logo.webp" alt="" width="96" height="96" decoding="async" /></span>
+          <span class="brand-frame"><img src="assets/logo.webp?acv=20261227b" alt="" width="96" height="96" decoding="async" /></span>
           <span class="brand-txt"><span class="brand-name">أنمي كلاس</span></span>
         </button>
         <button class="navbtn view-link on" data-view="home">الرئيسية</button>
@@ -1754,7 +1803,7 @@
     <div class="view active" id="view-home">
     <!-- مسرح الإعلان -->
     <div class="theater-sec" id="theater">
-      <div class="hero-art" aria-hidden="true"><img src="assets/hero-art.webp" alt="" fetchpriority="high" decoding="async" /></div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero-art.webp?acv=20261227b" alt="" fetchpriority="high" decoding="async" /></div>
       <svg class="hero-arches" viewBox="0 0 900 430" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <g fill="none" stroke-linecap="round">
           <path d="M205,430 L205,205 C205,105 275,48 355,40 C435,48 505,105 505,205 L505,430" stroke="#d9a94f" stroke-width="2.6" opacity=".85"/>
@@ -1779,7 +1828,7 @@
               </g>
               <g fill="#d9a94f"><circle cx="50" cy="6" r="2.1"/><circle cx="50" cy="94" r="2.1"/><circle cx="6" cy="50" r="2.1"/><circle cx="94" cy="50" r="2.1"/><circle cx="18.9" cy="18.9" r="1.6"/><circle cx="81.1" cy="18.9" r="1.6"/><circle cx="18.9" cy="81.1" r="1.6"/><circle cx="81.1" cy="81.1" r="1.6"/></g>
             </svg>
-            <img src="assets/logo.webp" alt="" width="148" height="148" decoding="async" />
+            <img src="assets/logo.webp?acv=20261227b" alt="" width="148" height="148" decoding="async" />
           </div>
         </div>
         <div class="badge-row"><span class="show-badge">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span></div>
@@ -1824,7 +1873,7 @@
             <path d="M9.5,56 L9.5,27 C9.5,16.5 29,10.5 50,8.6 C71,10.5 90.5,16.5 90.5,27 L90.5,56" fill="none" stroke="#1fd68a" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity=".8"/>
             <circle cx="50" cy="3.4" r="1.5" fill="#d9a94f" vector-effect="non-scaling-stroke"/>
           </svg>
-          <img class="coming-poster" src="assets/coming-poster.jpg" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" loading="lazy" decoding="async" />
+          <img class="coming-poster" src="assets/coming-poster.jpg?acv=20261227b" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" loading="lazy" decoding="async" />
           <div class="coming-veil">
             <span class="coming-soon">قريباً</span>
             <p class="coming-line">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</p>
@@ -2519,7 +2568,7 @@
         var d = document.createElement("article");
         d.className = "ep-card teaser-card";
         d.innerHTML =
-          '<img src="assets/coming-poster.jpg" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" decoding="async" />' +
+          '<img src="assets/coming-poster.jpg?acv=20261227b" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" decoding="async" />' +
           '<div class="ep-top"><span class="ep-num">إعلان الحلقة الأولى</span><span class="status soon">قريباً</span></div>' +
           "<h3>إعلان «نور الشام: ملوك الظلال»</h3>" +
           '<p class="t-goal">يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام، وتليه الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ في التوقيت نفسه.</p>' +
