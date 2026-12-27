@@ -1259,6 +1259,29 @@
       .acct-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
       .acct-hello { font-size: 1.05rem; margin: 0 0 8px; }
       .acct-hello b { color: #fff; }
+      /* ===== الموجة ب: نظام الأيقونات الموحّد + سلاسة التنقّل =====
+         أيقونات SVG هندسية (شبكة ٢٤، خط ١٫٨) بلون يتحكم به المستخدم:
+         --ac-icon-color (لون)، data-iconstyle (خطي/ممتلئ)،
+         data-iconsize عبر --ac-ic-size (صغير/عادي/كبير). */
+      :root { --ac-ic-size: 23px; }
+      html[data-iconsize="s"] { --ac-ic-size: 19px; }
+      html[data-iconsize="l"] { --ac-ic-size: 28px; }
+      .ac-ic { color: var(--ac-icon-color, currentColor); stroke-width: 1.8; }
+      .tabbar .tab svg.ac-ic, .dnav svg.ac-ic { width: var(--ac-ic-size); height: var(--ac-ic-size); }
+      .set-ic svg.ac-ic { width: calc(var(--ac-ic-size) - 2px); height: calc(var(--ac-ic-size) - 2px); }
+      html[data-iconstyle="filled"] svg.ac-ic path,
+      html[data-iconstyle="filled"] svg.ac-ic circle,
+      html[data-iconstyle="filled"] svg.ac-ic rect,
+      html[data-iconstyle="filled"] svg.ac-ic line,
+      html[data-iconstyle="filled"] svg.ac-ic polyline { fill: currentColor; stroke: none; }
+      .icon-color-input { width: 46px; height: 34px; padding: 2px; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+      /* انتقال العروض: ظهور خفيف سريع بدل قفزة، ويُلغى مع تقليل الحركة */
+      .view.active { animation: acViewIn .16s ease-out; }
+      @keyframes acViewIn { from { opacity: .35; } to { opacity: 1; } }
+      html[data-motion="reduce"] .view.active { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+      img { content-visibility: visible; }
+
       .cmt-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
       .cmt { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
       .cmt-head { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
@@ -1319,7 +1342,7 @@
     <header class="topbar">
       <div class="wrap topbar-in">
         <button class="brand view-link" data-view="home" aria-label="أنمي كلاس — العودة إلى الرئيسية">
-          <span class="brand-frame"><img src="assets/logo.webp" alt="" width="96" height="96" /></span>
+          <span class="brand-frame"><img src="assets/logo.webp" alt="" width="96" height="96" decoding="async" /></span>
           <span class="brand-txt"><span class="brand-name">أنمي كلاس</span></span>
         </button>
         <button class="navbtn view-link on" data-view="home">الرئيسية</button>
@@ -1336,7 +1359,7 @@
     <div class="view active" id="view-home">
     <!-- مسرح الإعلان -->
     <div class="theater-sec" id="theater">
-      <div class="hero-art" aria-hidden="true"><img src="assets/hero-art.webp" alt="" fetchpriority="high" /></div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero-art.webp" alt="" fetchpriority="high" decoding="async" /></div>
       <svg class="hero-arches" viewBox="0 0 900 430" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
         <g fill="none" stroke-linecap="round">
           <path d="M205,430 L205,205 C205,105 275,48 355,40 C435,48 505,105 505,205 L505,430" stroke="#d9a94f" stroke-width="2.6" opacity=".85"/>
@@ -1361,7 +1384,7 @@
               </g>
               <g fill="#d9a94f"><circle cx="50" cy="6" r="2.1"/><circle cx="50" cy="94" r="2.1"/><circle cx="6" cy="50" r="2.1"/><circle cx="94" cy="50" r="2.1"/><circle cx="18.9" cy="18.9" r="1.6"/><circle cx="81.1" cy="18.9" r="1.6"/><circle cx="18.9" cy="81.1" r="1.6"/><circle cx="81.1" cy="81.1" r="1.6"/></g>
             </svg>
-            <img src="assets/logo.webp" alt="" />
+            <img src="assets/logo.webp" alt="" width="148" height="148" decoding="async" />
           </div>
         </div>
         <div class="badge-row"><span class="show-badge">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</span></div>
@@ -1380,9 +1403,9 @@
         </div>
 
         <div class="hero-cta">
-          <button class="hero-play" id="hero-play" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>قريباً</button>
+          <button class="hero-play" id="hero-play" type="button"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.4v7.2L16.2 12z"/></svg>قريباً</button>
           <a class="hero-live" href="https://animeclass.rf.gd/" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة</a>
-          <button class="hero-alt" id="hero-episodes" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>تصفّح الحلقات</button>
+          <button class="hero-alt" id="hero-episodes" type="button"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>تصفّح الحلقات</button>
         </div>
 
         <div class="cd-box" id="cd-box">
@@ -1403,7 +1426,7 @@
             <path d="M9.5,56 L9.5,27 C9.5,16.5 29,10.5 50,8.6 C71,10.5 90.5,16.5 90.5,27 L90.5,56" fill="none" stroke="#1fd68a" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity=".8"/>
             <circle cx="50" cy="3.4" r="1.5" fill="#d9a94f" vector-effect="non-scaling-stroke"/>
           </svg>
-          <img class="coming-poster" src="assets/coming-poster.jpg" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" />
+          <img class="coming-poster" src="assets/coming-poster.jpg" alt="بوستر «نور الشام: ملوك الظلال» الرسمي" loading="lazy" decoding="async" />
           <div class="coming-veil">
             <span class="coming-soon">قريباً</span>
             <p class="coming-line">إعلان الحلقة الأولى: الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام</p>
@@ -1609,7 +1632,7 @@
         <div class="set-group">
           <h3>المظهر والثيمات</h3>
           <div class="set-row stack">
-            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span><div class="set-meta"><b>ثيم المنصة</b><small>جوّ الألوان العام للمنصة — يُحفظ اختيارك على جهازك.</small></div></div>
+            <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg></span><div class="set-meta"><b>ثيم المنصة</b><small>جوّ الألوان العام للمنصة — يُحفظ اختيارك على جهازك.</small></div></div>
             <div class="set-ctl">
               <div class="theme-grid">
                           <button data-set-theme="night"><span class="swatch" style="background:#0b1120"></span>ليلي</button>
@@ -1625,7 +1648,7 @@
             </div>
           </div>
           <div class="set-row stack">
-            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6s6.4 6.9 6.4 10.9a6.4 6.4 0 1 1-12.8 0C5.6 10.5 12 3.6 12 3.6z"/></svg></span><div class="set-meta"><b>لون الأزرار</b><small>لون الأزرار واللمسات البارزة في المنصة كلها — يتغيّر فوراً ويُحفظ على جهازك.</small></div></div>
+            <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6s6.4 6.9 6.4 10.9a6.4 6.4 0 1 1-12.8 0C5.6 10.5 12 3.6 12 3.6z"/></svg></span><div class="set-meta"><b>لون الأزرار</b><small>لون الأزرار واللمسات البارزة في المنصة كلها — يتغيّر فوراً ويُحفظ على جهازك.</small></div></div>
             <div class="set-ctl">
               <div class="accent-grid">
                           <button data-accent-set="default"><span class="swatch" style="background:#1fd68a"></span>زمردي</button>
@@ -1643,9 +1666,50 @@
         </div>
 
         <div class="set-group">
+          <h3>الأيقونات</h3>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg></span>
+            <div class="set-meta"><b>لون الأيقونات</b><small>لون أيقونات التنقّل والإعدادات والأزرار في المنصة كلها.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="لون الأيقونات">
+                          <button data-iconcolor="auto">تلقائي</button>
+                          <button data-iconcolor="gold">ذهبي</button>
+                          <button data-iconcolor="emerald">زمردي</button>
+                          <button data-iconcolor="azure">سماوي</button>
+                          <button data-iconcolor="rose">وردي</button>
+                          <button data-iconcolor="white">أبيض</button>
+                        </div>
+              <div class="set-actions"><label class="set-note" for="icon-custom-color">أو لون مخصص:</label> <input class="icon-color-input" type="color" id="icon-custom-color" value="#d9a94f" aria-label="لون أيقونات مخصص" /></div>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20v-5m5 5V8m5 12v-8"/></svg></span>
+            <div class="set-meta"><b>أسلوب الأيقونات</b><small>خطي خفيف أو ممتلئ بارز — يُطبَّق فوراً على كل الأيقونات.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="أسلوب الأيقونات">
+                          <button data-iconstyle="line">خطي</button>
+                          <button data-iconstyle="filled">ممتلئ</button>
+                        </div>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.8-3.8M11 8.5v5M8.5 11h5"/></svg></span>
+            <div class="set-meta"><b>حجم الأيقونات</b><small>حجم أيقونات التنقّل والإعدادات على الشاشة.</small></div>
+            <div class="set-ctl">
+              <div class="seg" role="group" aria-label="حجم الأيقونات">
+                          <button data-iconsize="s">صغير</button>
+                          <button data-iconsize="m">عادي</button>
+                          <button data-iconsize="l">كبير</button>
+                        </div>
+            </div>
+          </div>
+          <p class="set-note">تخصيصات الأيقونات تُحفظ على جهازك فقط وتُطبَّق فوراً.</p>
+        </div>
+
+        <div class="set-group">
           <h3>الخلفية والطقس</h3>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.7a4.1 4.1 0 0 0 .7-8.13A6.1 6.1 0 0 0 5.6 11.6 3.6 3.6 0 0 0 7 18.5z"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.7a4.1 4.1 0 0 0 .7-8.13A6.1 6.1 0 0 0 5.6 11.6 3.6 3.6 0 0 0 7 18.5z"/></svg></span>
             <div class="set-meta"><b>الطقس على الشاشة</b><small>طبقة خفيفة لا تعيق النقر، وتتوقف تلقائياً أثناء تشغيل الفيديو.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="اختيار الطقس">
@@ -1656,7 +1720,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h6M14.5 12h6"/><rect x="9.9" y="9.9" width="4.2" height="4.2" transform="rotate(45 12 12)"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h6M14.5 12h6"/><rect x="9.9" y="9.9" width="4.2" height="4.2" transform="rotate(45 12 12)"/></svg></span>
             <div class="set-meta"><b>نمط الفواصل والزخرفة</b><small>شكل الفواصل والزخارف بين أقسام المنصة.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="نمط الفواصل والزخرفة">
@@ -1667,7 +1731,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3 17h6"/></svg></span>
             <div class="set-meta"><b>شدة حركة الخلفية</b><small>سرعة وحيوية حركة خلفية المنصة.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="شدة حركة الخلفية">
@@ -1678,7 +1742,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span>
             <div class="set-meta"><b>كثافة حقل النجوم</b><small>عدد النجوم المتناثرة في خلفية المنصة.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="كثافة حقل النجوم">
@@ -1690,7 +1754,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6"/><rect x="7.2" y="7.2" width="9.6" height="9.6" transform="rotate(45 12 12)"/></svg></span>
             <div class="set-meta"><b>الزخارف الهندسية الخلفية</b><small>النجوم الهندسية الثمانية خلف المحتوى.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="إظهار الزخارف الهندسية الخلفية">
@@ -1700,7 +1764,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg></span>
             <div class="set-meta"><b>توهج البطاقات</b><small>لون التوهج حول حواف البطاقات.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="نمط توهج البطاقات">
@@ -1716,9 +1780,9 @@
         <div class="set-group">
           <h3>الصوت</h3>
           <div class="set-row stack">
-            <div class="set-head"><span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg></span><div class="set-meta"><b>نغمة المنصة</b><small>لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</small></div></div>
+            <div class="set-head"><span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg></span><div class="set-meta"><b>نغمة المنصة</b><small>لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</small></div></div>
             <div class="set-ctl">
-              <button class="tune-btn" id="tune-btn-2" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg><span id="tune-btn-txt-2">تشغيل النغمة</span></button>
+              <button class="tune-btn" id="tune-btn-2" aria-pressed="false"><svg class="ac-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg><span id="tune-btn-txt-2">تشغيل النغمة</span></button>
             </div>
           </div>
         </div>
@@ -1726,7 +1790,7 @@
         <div class="set-group">
           <h3>القراءة والحركة</h3>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5v-2h15v2M12 4.5v15M8.8 19.5h6.4"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5v-2h15v2M12 4.5v15M8.8 19.5h6.4"/></svg></span>
             <div class="set-meta"><b>حجم الخط</b><small>حجم نصوص المنصة على الشاشة.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="حجم الخط">
@@ -1737,7 +1801,7 @@
             </div>
           </div>
           <div class="set-row">
-            <span class="set-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.6-6.2 4.2 12.4L16.4 12H21"/></svg></span>
+            <span class="set-ic"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.6-6.2 4.2 12.4L16.4 12H21"/></svg></span>
             <div class="set-meta"><b>الحركة</b><small>تقليل الحركات والانتقالات داخل المنصة.</small></div>
             <div class="set-ctl">
               <div class="seg" role="group" aria-label="تقليل الحركة">
@@ -1762,7 +1826,7 @@
           <h3>تحميل التطبيق</h3>
           <div class="app-dl">
             <div class="app-dl-main">
-              <a class="app-dl-btn" href="https://drive.google.com/file/d/1NyaX2xFWt6jXxhgD0wAo5C1CC7PzDyYl/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>تحميل تطبيق أنمي كلاس</a>
+              <a class="app-dl-btn" href="https://drive.google.com/file/d/1NyaX2xFWt6jXxhgD0wAo5C1CC7PzDyYl/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>تحميل تطبيق أنمي كلاس</a>
               <a class="app-live-btn" href="https://animeclass.rf.gd/" target="_blank" rel="noopener">المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة</a>
               <p class="set-note">قد يطلب المتصفح السماح بتثبيت التطبيقات عند فتح الملف — وافق مرة واحدة وأكمل التثبيت.</p>
             </div>
@@ -1847,12 +1911,12 @@
       <div class="drawer-sec">
         <h3>التنقّل</h3>
         <nav class="drawer-nav" aria-label="أقسام المنصة">
-          <button class="dnav view-link on" data-view="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
-          <button class="dnav view-link" data-view="library"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>الحلقات</button>
-          <button class="dnav view-link" data-view="characters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.3 2.8 4.7"/></svg>الشخصيات</button>
-          <button class="dnav view-link" data-view="interactive" data-scroll="poll"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 20v-5m5 5V8m5 12v-8"/></svg>سؤال الحارة</button>
-          <button class="dnav view-link" data-view="news"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M8 9h7M8 13h7M8 17h4"/></svg>الأخبار والأسئلة</button>
-          <button class="dnav" id="drawer-bot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg>مساعد المنصة</button>
+          <button class="dnav view-link on" data-view="home"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+          <button class="dnav view-link" data-view="library"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg>الحلقات</button>
+          <button class="dnav view-link" data-view="characters"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.3 2.8 4.7"/></svg>الشخصيات</button>
+          <button class="dnav view-link" data-view="interactive" data-scroll="poll"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 20v-5m5 5V8m5 12v-8"/></svg>سؤال الحارة</button>
+          <button class="dnav view-link" data-view="news"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M8 9h7M8 13h7M8 17h4"/></svg>الأخبار والأسئلة</button>
+          <button class="dnav" id="drawer-bot"><svg class="ac-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg>مساعد المنصة</button>
         </nav>
       </div>
 
@@ -1865,7 +1929,7 @@
         <h3>تحميل التطبيق</h3>
         <div class="app-dl">
           <div class="app-dl-main">
-            <a class="app-dl-btn" href="https://drive.google.com/file/d/1NyaX2xFWt6jXxhgD0wAo5C1CC7PzDyYl/view?usp=drivesdk" target="_blank" rel="noopener"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>تحميل تطبيق أنمي كلاس</a>
+            <a class="app-dl-btn" href="https://drive.google.com/file/d/1NyaX2xFWt6jXxhgD0wAo5C1CC7PzDyYl/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="ac-ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16"/></svg>تحميل تطبيق أنمي كلاس</a>
               <a class="app-live-btn" href="https://animeclass.rf.gd/" target="_blank" rel="noopener">المنصة التفاعلية — تسجيل الدخول والتعليقات والمشاهدة</a>
             <p class="set-note">قد يطلب المتصفح السماح بتثبيت التطبيقات عند فتح الملف — وافق مرة واحدة وأكمل التثبيت.</p>
           </div>
@@ -1899,7 +1963,7 @@
 
       <div class="drawer-sec">
         <h3>نغمة المنصة</h3>
-        <button class="tune-btn" id="tune-btn" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.5.4V5.8L20 3v12.5a3.5 3.5 0 1 1-2-3.16V6.1L9 8.2z"/></svg><span id="tune-btn-txt">تشغيل النغمة</span></button>
+        <button class="tune-btn" id="tune-btn" aria-pressed="false"><svg class="ac-ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.2L20 4v11.2"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="15.4" r="2.6"/></svg><span id="tune-btn-txt">تشغيل النغمة</span></button>
         <p class="set-note">لحن آلي هادئ بلا كلام، يعمل بحلقة سلسة. لا يبدأ أبداً من تلقاء نفسه، ويتوقف فوراً عند تشغيل أي فيديو.</p>
       </div>
 
@@ -1932,10 +1996,10 @@
 
     <!-- شريط سفلي ثابت للجوال -->
     <nav class="tabbar" aria-label="التنقل السفلي">
-      <button class="tab view-link on" data-view="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
-      <button class="tab view-link" data-view="library"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg><span>المكتبة</span></button>
-      <button class="tab view-link" data-view="characters"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.3 2.8 4.7"/></svg><span>الشخصيات</span></button>
-      <button class="tab view-link" data-view="settings" id="tab-settings" aria-label="فتح إعدادات المنصة"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
+      <button class="tab view-link on" data-view="home"><svg class="ac-ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+      <button class="tab view-link" data-view="library"><svg class="ac-ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/></svg><span>المكتبة</span></button>
+      <button class="tab view-link" data-view="characters"><svg class="ac-ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.6.7 2.5 2.3 2.8 4.7"/></svg><span>الشخصيات</span></button>
+      <button class="tab view-link" data-view="settings" id="tab-settings" aria-label="فتح إعدادات المنصة"><svg class="ac-ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span>الإعدادات</span></button>
     </nav>
 
     <script>
@@ -2006,7 +2070,7 @@
         var d = document.createElement("article");
         d.className = "ep-card teaser-card";
         d.innerHTML =
-          '<img src="assets/coming-poster.jpg" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" />' +
+          '<img src="assets/coming-poster.jpg" alt="بوستر إعلان «نور الشام: ملوك الظلال»" loading="lazy" decoding="async" />' +
           '<div class="ep-top"><span class="ep-num">إعلان الحلقة الأولى</span><span class="status soon">قريباً</span></div>' +
           "<h3>إعلان «نور الشام: ملوك الظلال»</h3>" +
           '<p class="t-goal">يُعرض يوم الأحد ٣ كانون الثاني ٢٠٢٧ — ٢٠:٠٠ بتوقيت الشام، وتليه الحلقة الأولى يوم الأربعاء ٦ كانون الثاني ٢٠٢٧ في التوقيت نفسه.</p>' +
@@ -2348,7 +2412,7 @@
           $$(".char-card", charGrid).forEach(function (x) { x.classList.remove("on"); });
           b.classList.add("on");
           charDetail.className = "char-detail open";
-          charDetail.innerHTML = '<img src="' + c.img + '" alt="صورة ' + c.name + '" /><div><h3>' + c.name + '</h3><p class="role">' + c.role + "</p><p>" + c.bio + '</p><p class="moves">' + c.moves + "</p>" +
+          charDetail.innerHTML = '<img src="' + c.img + '" alt="صورة ' + c.name + '" loading="lazy" decoding="async" /><div><h3>' + c.name + '</h3><p class="role">' + c.role + "</p><p>" + c.bio + '</p><p class="moves">' + c.moves + "</p>" +
             '<div class="char-facts">' +
               '<div class="char-fact"><b>القدرات</b>' + c.power + "</div>" +
               '<div class="char-fact"><b>العلاقات</b>' + c.rel + "</div>" +
@@ -2401,7 +2465,10 @@
           var t = document.getElementById(scrollId);
           if (t) { setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30); return; }
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        var de = document.documentElement, prevSb = de.style.scrollBehavior;
+        de.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        de.style.scrollBehavior = prevSb;
       }
       $$(".view-link").forEach(function (b) {
         b.addEventListener("click", function () { showView(b.getAttribute("data-view"), b.getAttribute("data-scroll")); });
@@ -3455,6 +3522,60 @@
             if (g) g.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 80);
         });
+      })();
+    </script>
+    <script>
+      "use strict";
+      /* ---------- الموجة ب: تخصيص الأيقونات (محلي بالكامل) ----------
+         يُحفظ في ac-icons: {color, custom, style, size}. اللون «auto»
+         يعني لون النص المحيط كما صُمّمت المنصة أصلاً. */
+      (function () {
+        var KEY = "ac-icons";
+        var COLORS = { gold: "#d9a94f", emerald: "#1fd68a", azure: "#4db8e8", rose: "#f2729a", white: "#ffffff" };
+        var cfg = { color: "auto", custom: "#d9a94f", style: "line", size: "m" };
+        try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) cfg = Object.assign(cfg, s); } catch (e) {}
+        var root = document.documentElement;
+        function mark(attr, val) {
+          Array.prototype.forEach.call(document.querySelectorAll("[" + attr + "]"), function (b) {
+            b.classList.toggle("on", b.getAttribute(attr) === val);
+          });
+        }
+        function apply() {
+          if (cfg.style === "filled") root.setAttribute("data-iconstyle", "filled");
+          else root.removeAttribute("data-iconstyle");
+          if (cfg.size === "m") root.removeAttribute("data-iconsize");
+          else root.setAttribute("data-iconsize", cfg.size);
+          if (cfg.color === "auto") root.style.removeProperty("--ac-icon-color");
+          else if (cfg.color === "custom") root.style.setProperty("--ac-icon-color", cfg.custom);
+          else if (COLORS[cfg.color]) root.style.setProperty("--ac-icon-color", COLORS[cfg.color]);
+          mark("data-iconcolor", cfg.color);
+          mark("data-iconstyle", cfg.style);
+          mark("data-iconsize", cfg.size);
+          var inp = document.getElementById("icon-custom-color");
+          if (inp) inp.value = cfg.custom;
+          try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("[data-iconcolor]"), function (b) {
+          b.addEventListener("click", function () { cfg.color = b.getAttribute("data-iconcolor"); apply(); });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-iconstyle]"), function (b) {
+          b.addEventListener("click", function () { cfg.style = b.getAttribute("data-iconstyle"); apply(); });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-iconsize]"), function (b) {
+          b.addEventListener("click", function () { cfg.size = b.getAttribute("data-iconsize"); apply(); });
+        });
+        var inp = document.getElementById("icon-custom-color");
+        if (inp) inp.addEventListener("input", function () { cfg.custom = inp.value; cfg.color = "custom"; apply(); });
+        apply();
+
+        /* ---------- سلاسة: فكّ ترميز صور الأقسام الخلفية في وقت الخمول ----------
+           حتى يكون أوّل تنقّل لكل قسم لحظياً بلا انتظار رسم الصور. */
+        var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 300); };
+        idle(function () {
+          Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+            if (img.decode) img.decode().catch(function () {});
+          });
+        }, { timeout: 2500 });
       })();
     </script>
   </body>
