@@ -1052,6 +1052,27 @@
       @media (prefers-reduced-motion: reduce) {
         .hero-art img, .mosaic, .dam-star, .hero-arches { animation: none !important; }
       }
+      /* ——— أداء التمرير: إيقاف اللوحات والحركات الثقيلة أثناء التمرير النشط ——— */
+      html.fx-scroll .hero-art img, html.fx-scroll .mosaic, html.fx-scroll .dam-star, html.fx-scroll .hero-arches { animation-play-state: paused !important; }
+      html.fx-scroll .mosaic, html.fx-scroll .tabbar::before, html.fx-scroll .drawer::before,
+      html.fx-scroll .ep-card::before, html.fx-scroll .char-card::before, html.fx-scroll .back-card::before,
+      html.fx-scroll .news-card::before, html.fx-scroll .prev-card::before, html.fx-scroll .explore-card::before,
+      html.fx-scroll .follow-card::before, html.fx-scroll .poll-box::before, html.fx-scroll .owner-card::before,
+      html.fx-scroll .char-detail::before, html.fx-scroll .bot-panel::before { animation-play-state: paused; }
+      /* أقسام بعيدة عن الشاشة: تخطّي رسمها حتى تقترب من منطقة العرض */
+      .block { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+      /* العدّاد: احتواء التخطيط والرسم داخل صندوقه فقط */
+      .cd-box { contain: layout style; }
+      /* جوال: تخفيف ضبابية الزجاج فوق الفنّ المتحرك واستبدالها بخلفية شبه معتمة */
+      @media (max-width: 860px) {
+        .g-chip, .hero-alt, .cd-cell, .wx-chip { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+        .g-chip { background: rgba(9,14,26,.74); }
+        .hero-alt { background: rgba(9,14,26,.72); }
+        .cd-cell { background: rgba(9,14,26,.78); }
+        .wx-chip { background: rgba(9,14,26,.78); }
+        .topbar { backdrop-filter: blur(6px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
+      }
+
 
       /* ——— حماية أسفل كل الصفحات من الشريط السفلي الثابت ——— */
       @media (max-width: 860px) {
@@ -2550,18 +2571,19 @@
         wxParts = [];
         var w = window.innerWidth, h = window.innerHeight, i, n;
         if (wxMode === "snow") {
-          n = Math.min(90, Math.max(34, Math.floor(w / 14)));
+          n = Math.min(90, Math.max(34, Math.floor(w / 14))); if (w < 861) n = Math.round(n * .6);
           for (i = 0; i < n; i++) {
             var sz = 7 + Math.random() * 15;
             wxParts.push({ x: Math.random() * w, y: Math.random() * h, sz: sz, s: .25 + (sz / 22) * .75 + Math.random() * .25, ph: Math.random() * 6.28, sw: .3 + Math.random() * .9, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .012, spr: Math.floor(Math.random() * 6), a: .3 + (sz / 22) * .65 });
           }
         } else if (wxMode === "rain") {
-          n = Math.min(130, Math.max(50, Math.floor(w / 10)));
+          n = Math.min(130, Math.max(50, Math.floor(w / 10))); if (w < 861) n = Math.round(n * .6);
           for (i = 0; i < n; i++) wxParts.push({ x: Math.random() * w, y: Math.random() * h, l: 11 + Math.random() * 12, s: 9 + Math.random() * 7 });
         }
       }
       function wxFrame() {
         if (!wxRunning) return;
+        if (window.__acScrolling) { wxRaf = requestAnimationFrame(wxFrame); return; }
         var dpr = Math.min(window.devicePixelRatio || 1, 1.5), w = window.innerWidth, h = window.innerHeight, i, p;
         wxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         wxCtx.clearRect(0, 0, w, h);
@@ -2713,8 +2735,11 @@
           }
           var diff = Math.max(0, target - nowMs);
           var d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
-          elD.textContent = arNum(pad2(d)); elH.textContent = arNum(pad2(h));
-          elM.textContent = arNum(pad2(m)); elS.textContent = arNum(pad2(s));
+          var vD = arNum(pad2(d)), vH = arNum(pad2(h)), vM = arNum(pad2(m)), vS = arNum(pad2(s));
+          if (elD.textContent !== vD) elD.textContent = vD;
+          if (elH.textContent !== vH) elH.textContent = vH;
+          if (elM.textContent !== vM) elM.textContent = vM;
+          if (elS.textContent !== vS) elS.textContent = vS;
         }
         try { tick(); setInterval(tick, 1000); }
         catch (e) { box.style.display = "none"; }
@@ -2844,24 +2869,41 @@
         function starDensity() { var v = fxVal("ac-stars", "medium"); return v === "none" ? 0 : v === "low" ? .5 : v === "high" ? 1.7 : 1; }
         function bgfxMul() { var v = fxVal("ac-bgfx", "medium"); return v === "calm" ? .45 : v === "lively" ? 1.7 : 1; }
         function reduce() { return typeof motionReduced === "function" ? motionReduced() : false; }
+        /* حالة التمرير العامة: تقرأها اللوحات والحركات لتخفيف الرسم أثناء التمرير النشط */
+        if (!window.__acScrollMgr) {
+          window.__acScrollMgr = true; window.__acScrolling = false;
+          var acScrollT = null;
+          window.addEventListener("scroll", function () {
+            window.__acScrolling = true;
+            document.documentElement.classList.add("fx-scroll");
+            if (acScrollT) clearTimeout(acScrollT);
+            acScrollT = setTimeout(function () { window.__acScrolling = false; document.documentElement.classList.remove("fx-scroll"); }, 160);
+          }, { passive: true });
+        }
         /* بارالاكس خفيف على صورة المسرح مع التمرير والمؤشر */
         var tx = 0, ty = 0, cx = 0, cy = 0, pActive = false;
+        var pLastT = "", pLastX = null, pLastY = null;
         function pLoop() {
           if (!pActive) return;
           cx += (tx - cx) * .06; cy += (ty - cy) * .06;
           var m = bgfxMul();
-          if (heroArt) heroArt.style.transform = "translate3d(" + (cx * m).toFixed(2) + "px," + (cy * m).toFixed(2) + "px,0) scale(1.05)";
+          var tStr = "translate3d(" + (cx * m).toFixed(2) + "px," + (cy * m).toFixed(2) + "px,0) scale(1.05)";
+          if (heroArt && tStr !== pLastT) { heroArt.style.transform = tStr; pLastT = tStr; }
           /* طبقة الأقواس أبعد: تتحرك بثلث سرعة الفنّ فتتعمّق المسافة بين الطبقات */
           if (heroArch) {
-            heroArch.style.setProperty("--pax", (cx * m * .32).toFixed(2) + "px");
-            heroArch.style.setProperty("--pay", (cy * m * .32).toFixed(2) + "px");
+            var ax = (cx * m * .32).toFixed(2), ay = (cy * m * .32).toFixed(2);
+            if (ax !== pLastX) { heroArch.style.setProperty("--pax", ax + "px"); pLastX = ax; }
+            if (ay !== pLastY) { heroArch.style.setProperty("--pay", ay + "px"); pLastY = ay; }
           }
+          /* استقرار: حين يبلغ التحويل هدفه تتوقف الحلقة بدل الدوران الأبدي */
+          if (Math.abs(tx - cx) < .05 && Math.abs(ty - cy) < .05) { pActive = false; return; }
           requestAnimationFrame(pLoop);
         }
         function pStart() { if (!pActive && !reduce() && heroArt) { pActive = true; requestAnimationFrame(pLoop); } }
-        function pStop() { pActive = false; if (heroArt) heroArt.style.transform = ""; if (heroArch) { heroArch.style.removeProperty("--pax"); heroArch.style.removeProperty("--pay"); } tx = 0; ty = 0; cx = 0; cy = 0; }
+        function pStop() { pActive = false; if (heroArt) heroArt.style.transform = ""; if (heroArch) { heroArch.style.removeProperty("--pax"); heroArch.style.removeProperty("--pay"); } tx = 0; ty = 0; cx = 0; cy = 0; pLastT = ""; pLastX = null; pLastY = null; }
+        var pCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
         window.addEventListener("scroll", function () {
-          if (reduce()) return;
+          if (reduce() || pCoarse || window.innerWidth < 861) return;
           var y = window.scrollY || 0;
           if (y < window.innerHeight * 1.2) { ty = Math.min(26, y * .05); pStart(); }
         }, { passive: true });
@@ -2890,11 +2932,13 @@
         function sBuild() {
           stars = [];
           var bm = bgfxMul();
-          var n = Math.round(Math.min(90, Math.max(36, Math.floor(W / 14))) * starDensity());
+          var nCap = W < 861 ? 52 : 90;
+          var n = Math.round(Math.min(nCap, Math.max(36, Math.floor(W / 14))) * starDensity());
           for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: (.008 + Math.random() * .02) * bm, dr: (.02 + Math.random() * .06) * bm });
         }
         function sFrame() {
           if (!sRun) return;
+          if (window.__acScrolling) { sRaf = requestAnimationFrame(sFrame); return; }
           ctx.clearRect(0, 0, W, H);
           var sy = (window.scrollY || 0) * .12 % (H + 6);
           for (var i = 0; i < stars.length; i++) {
